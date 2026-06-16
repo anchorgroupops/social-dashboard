@@ -217,6 +217,37 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
 @media(max-width:768px){.sidebar{display:none}.main{padding:16px}.cta{flex-direction:column;gap:14px;text-align:center}.local-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.stats{grid-template-columns:1fr 1fr}}
 
+/* MARKET INTELLIGENCE (Goal #8) */
+.mi-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
+.mi-headline{font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--nvy);line-height:1.3;margin-bottom:10px}
+.mi-badge{display:inline-block;padding:4px 12px;border-radius:12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:12px}
+.mi-badge.correcting{background:#fef2f2;color:#b91c1c}
+.mi-badge.stabilizing{background:#fffbeb;color:#92400e}
+.mi-badge.appreciating{background:#f0fdf4;color:#15803d}
+.mi-badge.strong{background:#eff6ff;color:#1d4ed8}
+.mi-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.mi-talking-pt{background:var(--bg);border-left:3px solid var(--nvy);border-radius:0 6px 6px 0;padding:12px 14px;font-size:13px;line-height:1.5}
+.mi-talking-pt strong{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:4px}
+.mi-opp-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.mi-opp-item{background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:12px 14px}
+.mi-opp-item .prio{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:6px}
+.prio.HIGH{background:#fef2f2;color:#b91c1c}.prio.MEDIUM{background:#fffbeb;color:#92400e}.prio.LOW{background:#f1f5f9;color:var(--mut)}
+.mi-score-bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:4px}
+.mi-score-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--nvy),#60a5fa)}
+.mi-action-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;counter-reset:action}
+.mi-action-list li{counter-increment:action;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;padding:10px 14px;background:var(--bg);border-radius:8px}
+.mi-action-list li::before{content:counter(action);min-width:22px;height:22px;background:var(--nvy);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.mi-predict-box{background:linear-gradient(135deg,#0a1f35,#1e3a5f);color:#fff;border-radius:var(--r);padding:18px 20px}
+.mi-predict-box h4{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;opacity:.7;margin-bottom:6px;text-transform:uppercase;letter-spacing:.7px}
+.mi-predict-box p{font-size:15px;line-height:1.4;margin:0}
+.invest-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.invest-score{font-family:'Sora',sans-serif;font-size:42px;font-weight:800;color:var(--nvy);line-height:1}
+.invest-label{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.7px}
+.invest-thesis{background:#eff6ff;border-left:3px solid var(--nvy);border-radius:0 8px 8px 0;padding:14px 16px;font-size:13px;line-height:1.6;margin:14px 0}
+.invest-row{display:flex;gap:10px;margin-bottom:8px;font-size:13px}
+.invest-row-label{font-weight:700;color:var(--nvy);min-width:140px;flex-shrink:0}
+@media(max-width:768px){.mi-grid{grid-template-columns:1fr}}
+
 /* NURTURING LAYER (Goal #7) */
 .score-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:24px;box-shadow:var(--sh);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;margin-bottom:20px}
 .score-gauge{text-align:center;min-width:100px}
@@ -308,6 +339,7 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
       <div class="tab" onclick="document.getElementById('sched-section').scrollIntoView({behavior:'smooth'})">Schedule</div>
       <div class="tab" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence()">🧠 Intelligence</div>
       <div class="tab" onclick="document.getElementById('nurture-section').scrollIntoView({behavior:'smooth'})">🎯 Nurturing</div>
+      <div class="tab" onclick="document.getElementById('market-intel-section').scrollIntoView({behavior:'smooth'})">📊 Market Intel</div>
     </div>
     <div class="live-dot"><span class="dot"></span>Live</div>
   </nav>
@@ -339,6 +371,11 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
       <div class="sb-item" onclick="document.getElementById('nurture-section').scrollIntoView({behavior:'smooth'});switchNurture('sequences',document.querySelectorAll('#nurture-section .intel-tab')[1])"><span class="sb-icon">📧</span>Sequences</div>
       <div class="sb-item" onclick="document.getElementById('nurture-section').scrollIntoView({behavior:'smooth'});switchNurture('trigger',document.querySelectorAll('#nurture-section .intel-tab')[2])"><span class="sb-icon">⚡</span>Behavior Triggers</div>
       <div class="sb-item" onclick="document.getElementById('nurture-section').scrollIntoView({behavior:'smooth'});switchNurture('pipeline',document.querySelectorAll('#nurture-section .intel-tab')[3])"><span class="sb-icon">🏗</span>Pipeline View</div>
+      <div class="sb-sec">Market Intel</div>
+      <div class="sb-item" onclick="document.getElementById('market-intel-section').scrollIntoView({behavior:'smooth'});switchMarket('report',document.querySelector('#market-intel-section .intel-tab'))"><span class="sb-icon">📈</span>Market Report</div>
+      <div class="sb-item" onclick="document.getElementById('market-intel-section').scrollIntoView({behavior:'smooth'});switchMarket('competitor',document.querySelectorAll('#market-intel-section .intel-tab')[1])"><span class="sb-icon">🔍</span>Competitor Intel</div>
+      <div class="sb-item" onclick="document.getElementById('market-intel-section').scrollIntoView({behavior:'smooth'});switchMarket('buyers',document.querySelectorAll('#market-intel-section .intel-tab')[2])"><span class="sb-icon">🧠</span>Buyer Analytics</div>
+      <div class="sb-item" onclick="document.getElementById('market-intel-section').scrollIntoView({behavior:'smooth'});switchMarket('scanner',document.querySelectorAll('#market-intel-section .intel-tab')[3])"><span class="sb-icon">💎</span>Opportunity Scan</div>
     </aside>
 
     <main class="main">
@@ -820,6 +857,133 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
           <div class="pipeline-kanban" id="pipeline-kanban"></div>
           <div style="padding:14px 18px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);font-size:13px;color:var(--mut)">
             💡 <strong>How it works:</strong> Leads you log in Lead Attribution appear here automatically. Click a lead to advance their pipeline stage — this calls anchor-pipeline, creates a FUB task, and logs the progression. <a href="#" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence('leads')" style="color:var(--nvy);font-weight:600">Log a lead →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARKET INTELLIGENCE (Goal #8) -->
+      <div id="market-intel-section" style="margin-bottom:28px">
+        <div class="section-hd">
+          <div class="section-title">📊 Market Intelligence System</div>
+          <div style="font-size:12px;color:var(--mut)">Daily briefings that make The Anchor Group the agent who sees around corners.</div>
+        </div>
+        <div class="intel-tabs">
+          <button class="intel-tab on" onclick="switchMarket('report',this)">📈 Market Report</button>
+          <button class="intel-tab" onclick="switchMarket('competitor',this)">🔍 Competitor Intel</button>
+          <button class="intel-tab" onclick="switchMarket('buyers',this)">🧠 Buyer Analytics</button>
+          <button class="intel-tab" onclick="switchMarket('scanner',this)">💎 Opportunity Scanner</button>
+        </div>
+
+        <!-- 8a: Market Report -->
+        <div id="mi-report" class="intel-panel on">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:16px">
+            <div>
+              <label class="form-label">Report Type</label>
+              <select id="mi-report-type" class="form-input">
+                <option value="weekly">Weekly Digest</option>
+                <option value="monthly">Monthly Deep Dive</option>
+                <option value="daily">Daily Flash</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Price Min</label>
+              <input id="mi-price-min" class="form-input" type="number" value="200000" placeholder="200000">
+            </div>
+            <div>
+              <label class="form-label">Price Max</label>
+              <input id="mi-price-max" class="form-input" type="number" value="600000" placeholder="600000">
+            </div>
+            <button class="btn btn-primary" id="mi-report-btn" onclick="generateMarketReport()" style="padding:10px 20px;font-family:'Sora',sans-serif;font-weight:700">📈 Generate →</button>
+          </div>
+          <div id="mi-report-out">
+            <div style="text-align:center;padding:40px;color:var(--mut)">
+              <div style="font-size:32px;margin-bottom:10px">📊</div>
+              <div style="font-weight:700;margin-bottom:6px">Market Intelligence Briefing</div>
+              <div style="font-size:13px">Click "Generate" for your weekly Palm Coast market briefing — competitor talking points, neighborhood spotlight, and price predictions included.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8b: Competitor Intel -->
+        <div id="mi-competitor" class="intel-panel">
+          <div style="display:flex;gap:10px;align-items:end;margin-bottom:16px;flex-wrap:wrap">
+            <div>
+              <label class="form-label">Focus Area</label>
+              <select id="mi-focus-area" class="form-input">
+                <option value="all">All Intelligence</option>
+                <option value="listings">Listing Opportunities</option>
+                <option value="pricing">Pricing Strategies</option>
+                <option value="social">Social Media Gaps</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="mi-comp-btn" onclick="generateCompetitorIntel()" style="padding:10px 20px;font-family:'Sora',sans-serif;font-weight:700">🔍 Analyze →</button>
+          </div>
+          <div id="mi-comp-out">
+            <div style="text-align:center;padding:40px;color:var(--mut)">
+              <div style="font-size:32px;margin-bottom:10px">🔍</div>
+              <div style="font-weight:700;margin-bottom:6px">Competitive Intelligence</div>
+              <div style="font-size:13px">Identify what competitors miss — stale listings, pricing gaps, and social media opportunities. Click Analyze to run the full scan.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8c: Buyer Analytics -->
+        <div id="mi-buyers" class="intel-panel">
+          <div style="display:flex;gap:10px;align-items:end;margin-bottom:16px;flex-wrap:wrap">
+            <div>
+              <label class="form-label">Time Window</label>
+              <select id="mi-time-window" class="form-input">
+                <option value="7">Last 7 Days</option>
+                <option value="30" selected>Last 30 Days</option>
+                <option value="90">Last 90 Days</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="mi-buyers-btn" onclick="generateBuyerAnalytics()" style="padding:10px 20px;font-family:'Sora',sans-serif;font-weight:700">🧠 Analyze →</button>
+          </div>
+          <div id="mi-buyers-out">
+            <div style="text-align:center;padding:40px;color:var(--mut)">
+              <div style="font-size:32px;margin-bottom:10px">🧠</div>
+              <div style="font-weight:700;margin-bottom:6px">Buyer Behavior Intelligence</div>
+              <div style="font-size:13px">Understand what buyers are searching, where they're looking, and what signals predict purchase decisions. Palm Coast behavioral data updated weekly.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8d: Opportunity Scanner -->
+        <div id="mi-scanner" class="intel-panel">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:16px;flex-wrap:wrap">
+            <div>
+              <label class="form-label">Budget</label>
+              <input id="mi-budget" class="form-input" type="number" value="350000" placeholder="350000">
+            </div>
+            <div>
+              <label class="form-label">Investment Type</label>
+              <select id="mi-inv-type" class="form-input">
+                <option value="rental">Long-Term Rental</option>
+                <option value="flip">Fix & Flip</option>
+                <option value="all">All Types</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Risk Tolerance</label>
+              <select id="mi-risk" class="form-input">
+                <option value="conservative">Conservative</option>
+                <option value="moderate" selected>Moderate</option>
+                <option value="aggressive">Aggressive</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Horizon (years)</label>
+              <input id="mi-horizon" class="form-input" type="number" value="5" min="1" max="20">
+            </div>
+            <button class="btn btn-primary" id="mi-scan-btn" onclick="generateOpportunityScanner()" style="padding:10px 20px;font-family:'Sora',sans-serif;font-weight:700">💎 Scan →</button>
+          </div>
+          <div id="mi-scanner-out">
+            <div style="text-align:center;padding:40px;color:var(--mut)">
+              <div style="font-size:32px;margin-bottom:10px">💎</div>
+              <div style="font-weight:700;margin-bottom:6px">Investment Opportunity Scanner</div>
+              <div style="font-size:13px">AI identifies undervalued properties, emerging neighborhoods, and best-fit strategies for investor clients. Set criteria and click Scan.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -1523,6 +1687,195 @@ function onAgentChange(){
 
 // Initialize lead stats on load
 updateLeadStats();
+
+// ── GOAL #8: MARKET INTELLIGENCE ─────────────────────────────────────────────
+const MARKET_REPORT_URL='https://n8n.joelycannoli.com/webhook/anchor-market-report';
+const COMPETITOR_URL='https://n8n.joelycannoli.com/webhook/anchor-competitor-monitor';
+const BUYER_ANALYTICS_URL='https://n8n.joelycannoli.com/webhook/anchor-buyer-analytics';
+const OPPORTUNITY_URL='https://n8n.joelycannoli.com/webhook/anchor-opportunity-scanner';
+
+function switchMarket(panel,btn){
+  document.querySelectorAll('#market-intel-section .intel-tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('#market-intel-section .intel-panel').forEach(p=>p.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  const el=document.getElementById('mi-'+panel);
+  if(el)el.classList.add('on');
+}
+
+async function generateMarketReport(){
+  const btn=document.getElementById('mi-report-btn');
+  const out=document.getElementById('mi-report-out');
+  btn.disabled=true;btn.textContent='Generating...';
+  out.innerHTML='<div style="text-align:center;padding:40px;color:var(--mut)"><div class="spin"></div><p>Calling Ollama for AI market analysis...</p></div>';
+  try{
+    const r=await fetch(MARKET_REPORT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      report_type:document.getElementById('mi-report-type').value,
+      price_min:parseInt(document.getElementById('mi-price-min').value)||200000,
+      price_max:parseInt(document.getElementById('mi-price-max').value)||600000,
+      agent_name:'The Anchor Group'
+    })});
+    const d=await r.json();
+    const mom=(d.market_momentum||'STABILIZING').toLowerCase();
+    const actions=(d.agent_action_items||[]);
+    out.innerHTML=`
+      <div class="mi-card">
+        <span class="mi-badge ${mom}">${d.market_momentum||'STABILIZING'}</span>
+        <span style="margin-left:8px;font-size:12px;color:var(--mut)">Health Score: <strong>${d.health_score||'—'}/100</strong></span>
+        <div class="mi-headline">${esc(d.headline||'Market Intelligence Report')}</div>
+        <p style="font-size:13px;line-height:1.6;color:var(--txt);margin:0 0 16px">${esc(d.market_summary||'')}</p>
+        <div style="background:#f0fdf4;border-left:3px solid #16a34a;border-radius:0 8px 8px 0;padding:12px 14px;margin-bottom:16px">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#15803d;margin-bottom:4px">Opportunity of the Week</div>
+          <div style="font-size:13px;line-height:1.5">${esc(d.opportunity_of_the_week||'')}</div>
+        </div>
+        <div class="mi-grid">
+          <div class="mi-talking-pt"><strong>Buyer Talking Point</strong>${esc(d.buyer_talking_point||'')}</div>
+          <div class="mi-talking-pt"><strong>Seller Talking Point</strong>${esc(d.seller_talking_point||'')}</div>
+        </div>
+        ${d.investor_insight&&d.investor_insight!=='N/A'?`<div class="mi-talking-pt" style="margin-top:14px;border-left-color:#f59e0b"><strong>Investor Insight</strong>${esc(d.investor_insight)}</div>`:''}
+        <div class="mi-grid" style="margin-top:14px">
+          <div>
+            <div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:8px">Neighborhood Spotlight</div>
+            <div style="font-size:13px;line-height:1.5">${esc(d.neighborhood_spotlight||'')}</div>
+          </div>
+          <div class="mi-predict-box">
+            <h4>Price Prediction (30-90 days)</h4>
+            <p>${esc(d.price_prediction||'Analysis pending')}</p>
+          </div>
+        </div>
+        ${actions.length?`<div style="margin-top:16px"><div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:8px">Your Action Items This Week</div><ul class="mi-action-list">${actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`:''}
+        <div style="margin-top:12px;font-size:11px;color:var(--mut)">Generated ${new Date(d.generated_at||Date.now()).toLocaleString()} · Model: ${d.model_used||'built-in'}</div>
+      </div>`;
+  }catch(e){out.innerHTML=`<div class="error-msg">Failed: ${esc(e.message)}</div>`;}
+  btn.disabled=false;btn.textContent='📈 Generate →';
+}
+
+async function generateCompetitorIntel(){
+  const btn=document.getElementById('mi-comp-btn');
+  const out=document.getElementById('mi-comp-out');
+  btn.disabled=true;btn.textContent='Analyzing...';
+  out.innerHTML='<div style="text-align:center;padding:30px;color:var(--mut)"><div class="spin"></div><p>Running competitive landscape analysis...</p></div>';
+  try{
+    const r=await fetch(COMPETITOR_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      focus_area:document.getElementById('mi-focus-area').value,
+      agent_name:'The Anchor Group'
+    })});
+    const d=await r.json();
+    const opps=d.opportunities||[];
+    const highOpps=opps.filter(o=>o.priority==='HIGH');
+    const medOpps=opps.filter(o=>o.priority==='MEDIUM');
+    out.innerHTML=`
+      <div class="mi-card">
+        <span class="mi-badge strong">${esc(d.competitive_position||'ANALYZING')}</span>
+        <div class="mi-headline" style="margin-top:8px">We Have ${d.high_priority||0} High-Priority Opportunities Right Now</div>
+        <div class="mi-grid" style="margin-bottom:16px">
+          <div>
+            <div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:8px">Our Advantages</div>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px">
+              ${(d.key_advantages||[]).map(a=>`<li style="font-size:13px;display:flex;gap:6px"><span style="color:#16a34a;font-weight:700">✓</span>${esc(a)}</li>`).join('')}
+            </ul>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:8px">Market Gaps to Exploit</div>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px">
+              ${(d.market_gaps_to_exploit||[]).map(g=>`<li style="font-size:13px;display:flex;gap:6px"><span style="color:#f59e0b;font-weight:700">→</span>${esc(g)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+        ${highOpps.length?`<div style="margin-bottom:14px"><div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:#b91c1c;margin-bottom:8px">High Priority Actions</div><ul class="mi-opp-list">${highOpps.map(o=>`<li class="mi-opp-item"><span class="prio HIGH">HIGH</span><div style="font-weight:700;font-size:13px">${esc(o.type||o.platform||'')}</div><div style="font-size:12px;color:var(--mut)">${esc(o.action||o.our_advantage||'')}</div>${o.volume?`<div style="font-size:11px;color:var(--mut);margin-top:4px">~${o.volume} properties · ~${o.potential_leads||0} potential leads</div>`:''}</li>`).join('')}</ul></div>`:''}
+        ${medOpps.length?`<div><div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:#92400e;margin-bottom:8px">Medium Priority</div><ul class="mi-opp-list">${medOpps.slice(0,4).map(o=>`<li class="mi-opp-item"><span class="prio MEDIUM">MED</span><div style="font-weight:700;font-size:13px">${esc(o.type||o.platform||'')}</div><div style="font-size:12px;color:var(--mut)">${esc(o.action||o.our_advantage||o.competitor_activity||'')}</div></li>`).join('')}</ul></div>`:''}
+        ${d.top_action_this_week?`<div style="background:#eff6ff;border-radius:8px;padding:14px;margin-top:14px"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--nvy);margin-bottom:4px">Top Action This Week</div><div style="font-size:13px;font-weight:600">${esc(d.top_action_this_week)}</div></div>`:''}
+      </div>`;
+  }catch(e){out.innerHTML=`<div class="error-msg">Failed: ${esc(e.message)}</div>`;}
+  btn.disabled=false;btn.textContent='🔍 Analyze →';
+}
+
+async function generateBuyerAnalytics(){
+  const btn=document.getElementById('mi-buyers-btn');
+  const out=document.getElementById('mi-buyers-out');
+  btn.disabled=true;btn.textContent='Analyzing...';
+  out.innerHTML='<div style="text-align:center;padding:30px;color:var(--mut)"><div class="spin"></div><p>Processing buyer behavioral data...</p></div>';
+  try{
+    const r=await fetch(BUYER_ANALYTICS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      time_window_days:parseInt(document.getElementById('mi-time-window').value)||30,
+      agent_name:'The Anchor Group'
+    })});
+    const d=await r.json();
+    const topOpps=d.top_opportunities||[];
+    const signals=d.behavioral_signals||[];
+    const hotspots=d.geographic_hotspots||[];
+    const scores=d.demand_scores||[];
+    const pred=d.predictions||{};
+    out.innerHTML=`
+      <div class="mi-card">
+        <div class="mi-headline">Buyer Intelligence — ${d.time_window_days||30}-Day Window</div>
+        <div class="mi-grid">
+          <div>
+            <div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:10px">Property Demand Index</div>
+            ${scores.slice(0,5).map(s=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>${esc(s.type)}</span><span style="font-weight:700;color:var(--nvy)">${s.score}</span></div><div class="mi-score-bar"><div class="mi-score-fill" style="width:${s.score}%"></div></div></div>`).join('')}
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:10px">Geographic Hotspots</div>
+            ${hotspots.map(h=>`<div style="background:var(--bg);border-radius:8px;padding:10px 12px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;font-size:13px">${esc(h.area)}</span><span style="font-family:Sora;font-weight:800;color:var(--nvy)">${h.interest_index}</span></div><div style="font-size:11px;color:var(--mut);margin-top:2px">${esc(h.primary_buyer_type)}</div></div>`).join('')}
+          </div>
+        </div>
+        <div style="margin-top:16px"><div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:10px">Top Intelligence Opportunities</div><ul class="mi-action-list">${topOpps.map(o=>`<li>${esc(o.insight)}<div style="margin-top:6px;font-size:11px;font-weight:700;color:var(--nvy)">→ ${esc(o.action)}</div></li>`).join('')}</ul></div>
+        <div style="margin-top:16px"><div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:10px">Behavioral Signal Decoder</div>
+          ${signals.slice(0,4).map(s=>`<div style="background:var(--bg);border-radius:8px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:10px"><div><div style="font-weight:700;font-size:12px">${esc(s.signal)}</div><div style="font-size:12px;color:var(--mut);margin-top:2px">${esc(s.meaning)}</div><div style="font-size:11px;color:var(--nvy);font-weight:600;margin-top:4px">→ ${esc(s.action)}</div></div><span class="prio ${s.urgency||'LOW'}">${s.urgency||'LOW'}</span></div>`).join('')}
+        </div>
+        <div class="mi-grid" style="margin-top:14px">
+          ${pred.short_term_30d?`<div class="mi-predict-box"><h4>Next 30 Days</h4><p>${esc(pred.short_term_30d.predicted_velocity)}</p><p style="margin-top:6px;opacity:.8;font-size:12px">${esc(pred.short_term_30d.inventory_outlook)}</p></div>`:''}
+          ${pred.medium_term_90d?`<div class="mi-predict-box"><h4>Next 90 Days</h4><p>${esc(pred.medium_term_90d.driver)}</p><p style="margin-top:6px;opacity:.8;font-size:12px">Best opp: ${esc(pred.medium_term_90d.best_opportunity)}</p></div>`:''}
+        </div>
+      </div>`;
+  }catch(e){out.innerHTML=`<div class="error-msg">Failed: ${esc(e.message)}</div>`;}
+  btn.disabled=false;btn.textContent='🧠 Analyze →';
+}
+
+async function generateOpportunityScanner(){
+  const btn=document.getElementById('mi-scan-btn');
+  const out=document.getElementById('mi-scanner-out');
+  btn.disabled=true;btn.textContent='Scanning... (~60s)';
+  out.innerHTML='<div style="text-align:center;padding:40px;color:var(--mut)"><div class="spin"></div><p>AI analyzing Palm Coast investment opportunities...</p><p style="font-size:12px;margin-top:8px;opacity:.7">Ollama generating personalized investment brief — takes ~60 seconds</p></div>';
+  try{
+    const r=await fetch(OPPORTUNITY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      budget:parseInt(document.getElementById('mi-budget').value)||350000,
+      investment_type:document.getElementById('mi-inv-type').value,
+      risk_tolerance:document.getElementById('mi-risk').value,
+      time_horizon_years:parseInt(document.getElementById('mi-horizon').value)||5,
+      investor_name:'Investor Client',
+      agent_name:'The Anchor Group'
+    })});
+    const d=await r.json();
+    const top=d.top_recommendation||{};
+    const brief=d.ai_investment_brief||{};
+    const emerging=d.emerging_neighborhoods||[];
+    const recs=d.all_recommendations||[];
+    out.innerHTML=`
+      <div class="mi-card">
+        <div style="display:flex;gap:24px;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap">
+          <div class="invest-card" style="min-width:180px;text-align:center;flex-shrink:0">
+            <div class="invest-score">${top.score||'—'}</div>
+            <div class="invest-label">Opportunity Score</div>
+            <div style="margin-top:8px;font-size:13px;font-weight:700;color:var(--nvy)">${esc(top.neighborhood||'See below')}</div>
+            <div style="font-size:11px;color:var(--mut);margin-top:2px">${esc(top.strategy||'')}</div>
+            ${top.gross_yield_pct?`<div style="margin-top:10px;font-size:12px"><span style="font-weight:700;color:#16a34a">${top.gross_yield_pct}%</span> gross yield</div>`:''}
+            ${top.appreciation_5yr_pct?`<div style="font-size:12px"><span style="font-weight:700;color:var(--nvy)">${top.appreciation_5yr_pct}%</span> 5yr appreciation</div>`:''}
+          </div>
+          <div style="flex:1;min-width:200px">
+            ${brief.investment_thesis?`<div class="invest-thesis">${esc(brief.investment_thesis)}</div>`:''}
+            ${brief.specific_property_target?`<div class="invest-row"><span class="invest-row-label">Target Property</span><span style="flex:1;font-size:13px">${esc(brief.specific_property_target)}</span></div>`:''}
+            ${brief.negotiation_strategy?`<div class="invest-row"><span class="invest-row-label">Negotiation Play</span><span style="flex:1;font-size:13px">${esc(brief.negotiation_strategy)}</span></div>`:''}
+            ${brief.exit_plan?`<div class="invest-row"><span class="invest-row-label">Exit Plan</span><span style="flex:1;font-size:13px">${esc(brief.exit_plan)}</span></div>`:''}
+            ${brief.risk_warning?`<div style="background:#fef2f2;border-radius:8px;padding:10px 14px;margin-top:8px;font-size:12px"><strong style="color:#b91c1c">Watch Out:</strong> ${esc(brief.risk_warning)}</div>`:''}
+          </div>
+        </div>
+        ${recs.length>1?`<div style="margin-bottom:16px"><div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:10px">All Opportunities Ranked</div><ul class="mi-opp-list">${recs.map(rec=>`<li class="mi-opp-item"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;font-size:13px">${esc(rec.neighborhood)} — ${esc(rec.strategy)}</span><span style="font-family:Sora;font-weight:800;color:var(--nvy);font-size:16px">${rec.score}</span></div><div style="font-size:12px;color:var(--mut);margin-top:4px">${esc(rec.reason)}</div>${rec.gross_yield_pct?`<div style="font-size:11px;margin-top:4px;color:var(--nvy);font-weight:600">${rec.gross_yield_pct}% yield · ${rec.appreciation_5yr_pct}% 5yr appreciation · ${esc(rec.risk)} risk</div>`:''}${rec.roi_estimate?`<div style="font-size:11px;margin-top:4px;color:var(--nvy);font-weight:600">Est. ROI: ${esc(rec.roi_estimate)} in ${rec.flip_timeline_months} months</div>`:''}</li>`).join('')}</ul></div>`:''}
+        ${emerging.length?`<div><div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:10px">Emerging Neighborhoods — Move First</div><ul class="mi-opp-list">${emerging.map(n=>`<li class="mi-opp-item"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;font-size:13px">${esc(n.area)}</span><span style="font-size:11px;font-weight:700;background:#f0fdf4;color:#16a34a;padding:2px 8px;border-radius:10px">${esc(n.timing)}</span></div><div style="font-size:12px;color:var(--mut);margin-top:4px">${esc(n.why_emerging)}</div><div style="font-size:11px;font-weight:600;color:var(--nvy);margin-top:4px">Best entry: ${esc(n.best_entry)}</div></li>`).join('')}</ul></div>`:''}
+        <div style="margin-top:12px;font-size:11px;color:var(--mut)">Generated ${new Date(d.generated_at||Date.now()).toLocaleString()} · Model: ${d.model_used||'built-in'}</div>
+      </div>`;
+  }catch(e){out.innerHTML=`<div class="error-msg">Failed: ${esc(e.message)}</div>`;}
+  btn.disabled=false;btn.textContent='💎 Scan →';
+}
 
 // ── GOAL #7: NURTURING LAYER ─────────────────────────────────────────────────
 const SCORE_URL='https://n8n.joelycannoli.com/webhook/anchor-score';
