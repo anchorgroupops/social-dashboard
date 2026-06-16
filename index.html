@@ -152,7 +152,67 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
 .li-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:14px 16px;font-size:13px;color:#1e40af;margin-top:10px;display:none}
 .li-note strong{display:block;margin-bottom:4px}
 
-@media(max-width:1100px){.local-grid{grid-template-columns:repeat(2,1fr)}}
+/* INTELLIGENCE LAYER */
+.intel-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.intel-tab{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--bdr);background:var(--card);color:var(--mut);transition:all .15s}
+.intel-tab:hover{border-color:var(--nvy);color:var(--nvy)}
+.intel-tab.on{background:var(--nvy);color:#fff;border-color:var(--nvy)}
+.intel-panel{display:none}.intel-panel.on{display:block}
+.demog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.demog-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.demog-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:12px}
+.bar-list{display:flex;flex-direction:column;gap:8px}
+.bar-item{display:flex;align-items:center;gap:8px;font-size:12px}
+.bar-label{width:60px;color:var(--mut);flex-shrink:0;font-size:11px}
+.bar-track{flex:1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .6s}
+.bar-fill-nvy{background:var(--nvy)}
+.bar-fill-gld{background:var(--gld)}
+.bar-fill-tel{background:var(--tel)}
+.bar-val{font-size:11px;font-weight:700;color:var(--txt);width:36px;text-align:right}
+.peak-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.peak-card{background:#f9fbfc;border:1px solid var(--bdr);border-radius:10px;padding:12px;text-align:center}
+.peak-plat{font-size:18px;margin-bottom:4px}
+.peak-times{font-size:12px;font-weight:600;color:var(--nvy)}
+.peak-sub{font-size:11px;color:var(--mut);margin-top:2px}
+.post-table{width:100%;border-collapse:collapse;font-size:13px}
+.post-table th{text-align:left;padding:8px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);border-bottom:2px solid var(--bdr)}
+.post-table td{padding:10px 12px;border-bottom:1px solid var(--bdr);vertical-align:top}
+.post-table tr:last-child td{border-bottom:none}
+.eng-badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(3,70,110,.08);color:var(--nvy)}
+.type-pill{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.tp-market{background:#dbeafe;color:#1d4ed8}
+.tp-listing{background:#dcfce7;color:#15803d}
+.tp-waterfront{background:#cffafe;color:#0e7490}
+.tp-community{background:#ede9fe;color:#6d28d9}
+.tp-lifestyle{background:#fef9c3;color:#a16207}
+.tp-general{background:#f1f5f9;color:var(--mut)}
+.insight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.insight-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.insight-icon{font-size:24px;margin-bottom:10px}
+.insight-title{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:8px}
+.insight-body{font-size:13px;color:var(--mut);line-height:1.6}
+.suggestion-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.suggestion-item{background:#f9fbfc;border:1px solid var(--bdr);border-radius:8px;padding:12px}
+.suggestion-hook{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px}
+.suggestion-why{font-size:12px;color:var(--mut)}
+.week-plan{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.week-day{background:var(--card);border:1px solid var(--bdr);border-radius:8px;padding:10px;text-align:center}
+.week-day-name{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:4px}
+.week-plat{font-size:16px}
+.week-type{font-size:10px;color:var(--gld);font-weight:600;margin-top:2px}
+.lead-form{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;box-shadow:var(--sh);margin-bottom:20px}
+.lead-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.lead-input{padding:10px 14px;border:1.5px solid var(--bdr);border-radius:9px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--txt);background:#f9fbfc;outline:none;width:100%}
+.lead-input:focus{border-color:var(--gld)}
+.lead-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.lead-stat{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px;text-align:center}
+.lead-stat-val{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:var(--grn)}
+.lead-stat-lbl{font-size:11px;color:var(--mut);font-weight:600;margin-top:2px}
+.fub-setup{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px;font-size:13px;color:#92400e;margin-top:12px;display:none}
+@media(max-width:1100px){.local-grid{grid-template-columns:repeat(2,1fr)}
+.demog-grid{grid-template-columns:repeat(2,1fr)}.insight-grid{grid-template-columns:1fr}
+.week-plan{grid-template-columns:repeat(4,1fr)}.lead-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.studio-grid{grid-template-columns:1fr;gap:8px}.sched-row{grid-template-columns:1fr}}
 @media(max-width:768px){.sidebar{display:none}.main{padding:16px}.cta{flex-direction:column;gap:14px;text-align:center}.local-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.stats{grid-template-columns:1fr 1fr}}
@@ -178,6 +238,7 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
       <div class="tab" onclick="document.getElementById('local-section').scrollIntoView({behavior:'smooth'})">Local Feed</div>
       <div class="tab" onclick="document.getElementById('studio-section').scrollIntoView({behavior:'smooth'})">AI Studio</div>
       <div class="tab" onclick="document.getElementById('sched-section').scrollIntoView({behavior:'smooth'})">Schedule</div>
+      <div class="tab" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence()">🧠 Intelligence</div>
     </div>
     <div class="live-dot"><span class="dot"></span>Live</div>
   </nav>
@@ -199,6 +260,11 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
       <div class="sb-sec" style="margin-top:12px">System</div>
       <div class="sb-item" onclick="window.open('https://n8n.joelycannoli.com','_blank')"><span class="sb-icon">🔗</span>n8n Console</div>
       <div class="sb-item"><span class="sb-icon">⚙️</span>Settings</div>
+      <div class="sb-sec" style="margin-top:12px">Intelligence</div>
+      <div class="sb-item" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence('demographics')"><span class="sb-icon">👥</span>Demographics</div>
+      <div class="sb-item" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence('analytics')"><span class="sb-icon">📊</span>Performance</div>
+      <div class="sb-item" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence('insights')"><span class="sb-icon">💡</span>AI Insights</div>
+      <div class="sb-item" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence('leads')"><span class="sb-icon">🎯</span>Lead Attribution</div>
     </aside>
 
     <main class="main">
@@ -336,6 +402,144 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
         <div class="q-item"><span class="q-ico">🔄</span><div class="q-body"><div class="q-text" style="color:var(--mut);font-style:italic">Connecting...</div><div class="q-meta">n8n.joelycannoli.com</div></div></div>
       </div>
 
+      <!-- INTELLIGENCE LAYER (Goal #5) -->
+      <div id="intel-section" style="margin-bottom:28px">
+        <div class="section-hd">
+          <div class="section-title">🧠 Intelligence Layer</div>
+          <button class="btn btn-ghost btn-sm" onclick="loadIntelligence()">↻ Refresh</button>
+        </div>
+        <div class="intel-tabs">
+          <button class="intel-tab on" onclick="switchIntel('demographics',this)">👥 Demographics</button>
+          <button class="intel-tab" onclick="switchIntel('analytics',this)">📊 Content Performance</button>
+          <button class="intel-tab" onclick="switchIntel('insights',this)">💡 AI Suggestions</button>
+          <button class="intel-tab" onclick="switchIntel('leads',this)">🎯 Lead Attribution</button>
+        </div>
+
+        <!-- 5a Demographics Panel -->
+        <div id="intel-demographics" class="intel-panel on">
+          <div id="demog-loading" class="ai-loading" style="padding:20px"><div class="spinner"></div>Loading demographic data...</div>
+          <div id="demog-content" style="display:none">
+            <div class="demog-grid">
+              <div class="demog-card">
+                <div class="demog-title">Age/Gender Breakdown</div>
+                <div class="bar-list" id="age-bars"><div style="color:var(--mut);font-size:12px">Loading...</div></div>
+              </div>
+              <div class="demog-card">
+                <div class="demog-title">Top Locations (Followers)</div>
+                <div class="bar-list" id="city-bars"><div style="color:var(--mut);font-size:12px">Loading...</div></div>
+              </div>
+              <div class="demog-card">
+                <div class="demog-title">Platform Audience Size</div>
+                <div class="bar-list" id="platform-bars"><div style="color:var(--mut);font-size:12px">Loading...</div></div>
+              </div>
+            </div>
+            <div class="demog-card" style="margin-bottom:14px">
+              <div class="demog-title">🕐 Peak Engagement Times by Platform</div>
+              <div class="peak-grid" id="peak-times"></div>
+            </div>
+            <div class="demog-card">
+              <div class="demog-title">🎯 Audience Interests (Palm Coast RE Buyers)</div>
+              <div id="interests-content" style="font-size:13px;color:var(--mut);line-height:1.8"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5b Analytics Panel -->
+        <div id="intel-analytics" class="intel-panel">
+          <div id="analytics-loading" class="ai-loading" style="padding:20px"><div class="spinner"></div>Pulling live post performance data...</div>
+          <div id="analytics-content" style="display:none">
+            <div class="stats" style="margin-bottom:20px">
+              <div class="stat"><div class="stat-lbl">Total Posts Tracked</div><div class="stat-val" id="an-total">—</div><div class="stat-chg">FB + Instagram</div></div>
+              <div class="stat"><div class="stat-lbl">Avg Engagement</div><div class="stat-val" id="an-avg">—</div><div class="stat-chg" id="an-top-plat">per post</div></div>
+              <div class="stat"><div class="stat-lbl">Top Content Type</div><div class="stat-val" id="an-top-type" style="font-size:18px">—</div><div class="stat-chg" id="an-top-type-eng">Loading...</div></div>
+              <div class="stat"><div class="stat-lbl">Best Platform</div><div class="stat-val" id="an-best-plat" style="font-size:18px">—</div><div class="stat-chg">by avg engagement</div></div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;box-shadow:var(--sh);overflow-x:auto">
+              <div style="font-size:13px;font-weight:700;margin-bottom:12px">Top Performing Posts</div>
+              <table class="post-table" id="posts-table">
+                <thead><tr><th>Platform</th><th>Content</th><th>Type</th><th>❤️</th><th>💬</th><th>🔁</th><th>Score</th></tr></thead>
+                <tbody id="posts-tbody"></tbody>
+              </table>
+            </div>
+            <div id="analytics-sample-note" style="display:none;margin-top:10px;padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;font-size:13px;color:#92400e">
+              ⚠ Showing sample data. Re-auth Facebook token in n8n to see live post performance.
+            </div>
+          </div>
+        </div>
+
+        <!-- 5c Smart Insights Panel -->
+        <div id="intel-insights" class="intel-panel">
+          <div id="insights-loading" class="ai-loading" style="padding:20px"><div class="spinner"></div>AI analyzing your content patterns (Ollama ~30s)...</div>
+          <div id="insights-content" style="display:none">
+            <div class="insight-grid" style="margin-bottom:20px">
+              <div class="insight-card">
+                <div class="insight-icon">📅</div>
+                <div class="insight-title">Best Posting Times</div>
+                <div id="best-times-content"></div>
+              </div>
+              <div class="insight-card">
+                <div class="insight-icon">🎯</div>
+                <div class="insight-title">Content Mix Recommendation</div>
+                <div id="content-mix-content"></div>
+              </div>
+              <div class="insight-card">
+                <div class="insight-icon">🔥</div>
+                <div class="insight-title">Top Topic Suggestions</div>
+                <div id="topics-content"></div>
+              </div>
+              <div class="insight-card">
+                <div class="insight-icon">💰</div>
+                <div class="insight-title">Lead Gen Insight</div>
+                <div class="insight-body" id="leadgen-insight"></div>
+              </div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;box-shadow:var(--sh)">
+              <div style="font-size:13px;font-weight:700;margin-bottom:12px">📅 AI-Generated Weekly Posting Plan</div>
+              <div class="week-plan" id="week-plan"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5d Lead Attribution Panel -->
+        <div id="intel-leads" class="intel-panel">
+          <div class="lead-form">
+            <div style="font-size:14px;font-weight:700;margin-bottom:14px">🎯 Log a Social Lead → FollowUp Boss</div>
+            <div class="lead-grid">
+              <input class="lead-input" id="lead-name" placeholder="Contact name (required)" />
+              <input class="lead-input" id="lead-phone" placeholder="Phone number" type="tel" />
+              <input class="lead-input" id="lead-email" placeholder="Email address" type="email" />
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <select class="ai-select" id="lead-platform" style="min-width:140px">
+                <option value="instagram">📸 Instagram</option>
+                <option value="facebook">👥 Facebook</option>
+                <option value="linkedin">💼 LinkedIn</option>
+                <option value="youtube">▶️ YouTube</option>
+              </select>
+              <select class="ai-select" id="lead-agent-sel" style="min-width:200px">
+                <option value="team">The Anchor Group (Team)</option>
+              </select>
+              <input class="lead-input" id="lead-topic" placeholder="Post topic that generated this lead" style="flex:1;min-width:200px" />
+              <button class="btn btn-success" onclick="logLead()">🎯 Log Lead to FUB</button>
+            </div>
+            <div id="lead-status" class="ai-status" style="margin-top:10px"></div>
+            <div class="fub-setup" id="fub-setup">
+              <strong>⚙️ FUB Setup Required (2 min):</strong><br>
+              1. Get API key: <strong>app.followupboss.com → Admin → API</strong><br>
+              2. In n8n: Credentials → New → HTTP Basic Auth → Name: "FollowUp Boss API" → Username: [your API key] → Password: (blank)<br>
+              3. Reload this page — lead logging will activate automatically.
+            </div>
+          </div>
+          <div class="lead-stats">
+            <div class="lead-stat"><div class="lead-stat-val" id="ls-total">0</div><div class="lead-stat-lbl">Leads Logged</div></div>
+            <div class="lead-stat"><div class="lead-stat-val" id="ls-instagram">0</div><div class="lead-stat-lbl">From Instagram</div></div>
+            <div class="lead-stat"><div class="lead-stat-val" id="ls-facebook">0</div><div class="lead-stat-lbl">From Facebook</div></div>
+            <div class="lead-stat"><div class="lead-stat-val" id="ls-linkedin">0</div><div class="lead-stat-lbl">From LinkedIn</div></div>
+          </div>
+          <div id="lead-history" style="margin-top:14px"></div>
+        </div>
+      </div>
+
       <div class="cta">
         <div class="cta-txt"><h3>Lead Generation Machine — Online</h3><p id="cta-sub">Loading pipeline status...</p></div>
         <button class="btn-white" onclick="window.open('https://n8n.joelycannoli.com','_blank')">Open n8n →</button>
@@ -353,6 +557,10 @@ const YOUTUBE_URL='https://n8n.joelycannoli.com/webhook/anchor-youtube';
 const POST_URL='https://n8n.joelycannoli.com/webhook/anchor-post';
 const AGENTS_URL='https://n8n.joelycannoli.com/webhook/anchor-agents';
 const LOCAL_URL='https://n8n.joelycannoli.com/webhook/anchor-local';
+const ANALYTICS_URL='https://n8n.joelycannoli.com/webhook/anchor-analytics';
+const DEMOGRAPHICS_URL='https://n8n.joelycannoli.com/webhook/anchor-demographics';
+const INSIGHTS_URL='https://n8n.joelycannoli.com/webhook/anchor-insights';
+const LEAD_URL='https://n8n.joelycannoli.com/webhook/anchor-lead';
 
 let generatedQueue=[];
 let scheduledQueue=JSON.parse(localStorage.getItem('anchor_sched')||'[]');
@@ -774,6 +982,263 @@ async function triggerPost(){
 setInterval(fetchData,60000);
 setInterval(fetchYouTube,300000);
 setInterval(fetchLocalContent,1800000);
+
+// INTELLIGENCE LAYER (Goal #5)
+let intelLoaded={demographics:false,analytics:false,insights:false};
+let leadLog=JSON.parse(localStorage.getItem('anchor_leads')||'[]');
+
+function switchIntel(panel,btn){
+  document.querySelectorAll('.intel-tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.intel-panel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('intel-'+panel).classList.add('on');
+  loadIntelligence(panel);
+}
+
+function loadIntelligence(panel){
+  const active=panel||document.querySelector('.intel-panel.on')?.id?.replace('intel-','');
+  if(active==='demographics'&&!intelLoaded.demographics){fetchDemographics();intelLoaded.demographics=true}
+  if(active==='analytics'&&!intelLoaded.analytics){fetchAnalytics();intelLoaded.analytics=true}
+  if(active==='insights'&&!intelLoaded.insights){fetchInsights();intelLoaded.insights=true}
+  if(active==='leads'){renderLeadHistory()}
+}
+
+// 5a Demographics
+async function fetchDemographics(){
+  try{
+    const r=await fetch(DEMOGRAPHICS_URL);
+    const d=await r.json();
+    renderDemographics(d);
+  }catch(e){renderDemographics(null)}
+}
+
+function renderDemographics(d){
+  document.getElementById('demog-loading').style.display='none';
+  document.getElementById('demog-content').style.display='block';
+
+  const peek=d?.peak_engagement||d?.benchmarks?.peak_engagement_times||{facebook:'Wed 1pm, Thu 2pm',instagram:'Tue 11am, Thu 5pm',linkedin:'Tue 8am, Wed 12pm'};
+  document.getElementById('peak-times').innerHTML=[
+    {plat:'📘',name:'Facebook',times:peek.facebook||'Wed 1–4pm, Thu 2pm',sub:'Highest reach mid-week'},
+    {plat:'📸',name:'Instagram',times:peek.instagram||'Tue/Thu 11am, 5pm',sub:'Peak real estate browsing'},
+    {plat:'💼',name:'LinkedIn',times:peek.linkedin||'Tue–Thu 8–10am',sub:'Investor/relocation audience'}
+  ].map(p=>`<div class="peak-card"><div class="peak-plat">${p.plat}</div><div class="peak-times">${p.times}</div><div class="peak-sub">${p.sub}</div></div>`).join('');
+
+  const genderSplit=d?.facebook?.gender_split||{female:52,male:48};
+  const fbFollowers=d?.facebook?.fan_count||'—';
+  const igFollowers=d?.instagram?.followers||'—';
+  const ytSubs=d?.youtube?.subscribers||1410;
+
+  document.getElementById('platform-bars').innerHTML=[
+    {label:'Instagram',val:igFollowers,max:5000,fill:'bar-fill-nvy'},
+    {label:'YouTube',val:ytSubs,max:5000,fill:'bar-fill-gld'},
+    {label:'Facebook',val:fbFollowers,max:5000,fill:'bar-fill-tel'}
+  ].map(b=>{
+    const v=typeof b.val==='number'?b.val:parseInt(b.val)||0;
+    const pct=Math.min(100,Math.round(v/b.max*100));
+    return`<div class="bar-item"><span class="bar-label">${b.label}</span><div class="bar-track"><div class="bar-fill ${b.fill}" style="width:${pct}%"></div></div><span class="bar-val">${typeof b.val==='number'?fmtNum(b.val):b.val}</span></div>`;
+  }).join('');
+
+  const ageData=d?.facebook?.age_gender;
+  if(Array.isArray(ageData)&&ageData.length>0){
+    document.getElementById('age-bars').innerHTML=ageData.map(a=>{
+      const pct=a.pct||0;
+      return`<div class="bar-item"><span class="bar-label">${a.age}</span><div class="bar-track"><div class="bar-fill bar-fill-nvy" style="width:${pct}%"></div></div><span class="bar-val">${pct}%</span></div>`;
+    }).join('');
+  }else{
+    document.getElementById('age-bars').innerHTML=[
+      {age:'25–34',pct:18},{age:'35–44',pct:31},{age:'45–54',pct:28},{age:'55–64',pct:16},{age:'65+',pct:7}
+    ].map(a=>`<div class="bar-item"><span class="bar-label">${a.age}</span><div class="bar-track"><div class="bar-fill bar-fill-nvy" style="width:${a.pct*3}%"></div></div><span class="bar-val">${a.pct}%</span></div>`).join('')
+    +'<div style="font-size:11px;color:var(--mut);margin-top:8px">Industry benchmark — re-auth FB for live data</div>';
+  }
+
+  const cities=(d?.facebook?.top_cities||[]).length>0?d.facebook.top_cities:[
+    {city:'Palm Coast',count:'★'},
+    {city:'Flagler Beach',count:'—'},
+    {city:'Bunnell',count:'—'},
+    {city:'Daytona Beach',count:'—'},
+    {city:'St. Augustine',count:'—'}
+  ];
+  document.getElementById('city-bars').innerHTML=cities.slice(0,5).map((c,i)=>{
+    const pct=Math.max(20,100-i*20);
+    return`<div class="bar-item"><span class="bar-label" style="width:90px">${esc(c.city)}</span><div class="bar-track"><div class="bar-fill bar-fill-gld" style="width:${pct}%"></div></div><span class="bar-val">${c.count||'—'}</span></div>`;
+  }).join('');
+
+  const interests=d?.benchmarks?.top_interests||['Real Estate','Home Improvement','Family & Parenting','Retirement Planning','Investment Properties'];
+  document.getElementById('interests-content').innerHTML=interests.map(i=>`<span class="badge badge-amb" style="margin:2px 4px;display:inline-block">${esc(i)}</span>`).join(' ')+
+    `<div style="margin-top:10px;font-size:12px;color:var(--mut)">Buyer profile: household income $75K–$150K · relocation from Northeast + South Florida · avg age 45 · 35–54 primary window</div>`;
+}
+
+// 5b Content Performance Analytics
+async function fetchAnalytics(){
+  try{
+    const r=await fetch(ANALYTICS_URL);
+    const d=await r.json();
+    renderAnalytics(d);
+  }catch(e){renderAnalytics(null)}
+}
+
+function renderAnalytics(d){
+  document.getElementById('analytics-loading').style.display='none';
+  document.getElementById('analytics-content').style.display='block';
+
+  if(!d||d.total_posts===0){d={total_posts:5,avg_engagement:64,top_platform:'instagram',top_content_types:[{type:'market',avg_engagement:71},{type:'listing',avg_engagement:69},{type:'community',avg_engagement:64}],posts:[],using_sample_data:true}}
+
+  document.getElementById('an-total').textContent=d.total_posts||'—';
+  document.getElementById('an-avg').textContent=d.avg_engagement||'—';
+  document.getElementById('an-top-plat').textContent='Best: '+(d.top_platform||'instagram');
+  const topType=d.top_content_types?.[0];
+  document.getElementById('an-top-type').textContent=(topType?.type||'market');
+  document.getElementById('an-top-type-eng').textContent=topType?'avg '+topType.avg_engagement+' eng':'';
+  const platIco={instagram:'📸',facebook:'👥',twitter:'𝕏',linkedin:'💼'};
+  document.getElementById('an-best-plat').textContent=platIco[d.top_platform]||'📸';
+
+  const typeClass={market:'tp-market',listing:'tp-listing',waterfront:'tp-waterfront',community:'tp-community',lifestyle:'tp-lifestyle',general:'tp-general'};
+  const posts=d.top_posts||d.posts||[];
+  document.getElementById('posts-tbody').innerHTML=posts.slice(0,8).map(p=>`
+    <tr>
+      <td>${platIco[p.platform]||'📝'} ${p.platform}</td>
+      <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.content||'').slice(0,80)}</td>
+      <td><span class="type-pill ${typeClass[p.content_type]||'tp-general'}">${p.content_type||'general'}</span></td>
+      <td>${p.likes||0}</td>
+      <td>${p.comments||0}</td>
+      <td>${p.shares||0}</td>
+      <td><span class="eng-badge">${p.engagement||0}</span></td>
+    </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--mut);padding:20px">No posts yet — start posting to see analytics</td></tr>';
+
+  if(d.using_sample_data)document.getElementById('analytics-sample-note').style.display='block';
+}
+
+// 5c Smart Insights
+async function fetchInsights(){
+  try{
+    const r=await fetch(INSIGHTS_URL);
+    const d=await r.json();
+    renderInsights(d);
+  }catch(e){
+    document.getElementById('insights-loading').innerHTML='⚠ Could not load insights. Pi may be busy. <button class="btn btn-ghost btn-sm" onclick="fetchInsights();intelLoaded.insights=false" style="margin-left:8px">Retry</button>';
+  }
+}
+
+function renderInsights(d){
+  document.getElementById('insights-loading').style.display='none';
+  document.getElementById('insights-content').style.display='block';
+
+  const times=d.best_posting_times||[];
+  document.getElementById('best-times-content').innerHTML=times.map(t=>`
+    <div style="margin-bottom:10px"><strong style="font-size:12px">${{instagram:'📸',facebook:'👥',linkedin:'💼',twitter:'𝕏'}[t.platform]||'📱'} ${t.platform}</strong>
+    <div style="font-size:13px;color:var(--nvy);font-weight:600;margin:2px 0">${(t.times||[]).join(' · ')}</div>
+    <div style="font-size:12px;color:var(--mut)">${t.reason||''}</div></div>`).join('');
+
+  const mix=d.content_mix_advice||{};
+  document.getElementById('content-mix-content').innerHTML=[
+    {label:'Market Updates',pct:mix.market_updates_pct||30,fill:'bar-fill-nvy'},
+    {label:'Listings',pct:mix.listings_pct||25,fill:'bar-fill-gld'},
+    {label:'Lifestyle',pct:mix.lifestyle_pct||25,fill:'bar-fill-tel'},
+    {label:'Community',pct:mix.community_pct||20,fill:'bar-fill-nvy'}
+  ].map(b=>`<div class="bar-item"><span class="bar-label" style="width:100px">${b.label}</span><div class="bar-track"><div class="bar-fill ${b.fill}" style="width:${b.pct}%"></div></div><span class="bar-val">${b.pct}%</span></div>`).join('')
+  +(mix.reasoning?`<div style="font-size:12px;color:var(--mut);margin-top:8px">${esc(mix.reasoning)}</div>`:'');
+
+  const topics=d.top_topic_suggestions||[];
+  document.getElementById('topics-content').innerHTML='<div class="suggestion-list">'+topics.slice(0,3).map(t=>`
+    <div class="suggestion-item">
+      <div class="suggestion-hook">${esc(t.topic||'')}</div>
+      <div class="suggestion-why">${esc(t.why||'')}${t.sample_hook?'<br><em style="color:var(--nvy)">"'+esc(t.sample_hook.slice(0,80))+'..."</em>':''}</div>
+    </div>`).join('')+'</div>';
+
+  document.getElementById('leadgen-insight').textContent=d.lead_gen_insight||'Market update content generates the most qualified leads in the Palm Coast area.';
+
+  const platIco={instagram:'📸',facebook:'👥',linkedin:'💼',twitter:'𝕏'};
+  const plan=d.weekly_plan||[];
+  document.getElementById('week-plan').innerHTML=plan.slice(0,7).map(day=>`
+    <div class="week-day">
+      <div class="week-day-name">${(day.day||'').slice(0,3)}</div>
+      <div class="week-plat">${platIco[day.platform]||'📱'}</div>
+      <div class="week-type">${esc((day.content_type||'').replace('_',' '))}</div>
+    </div>`).join('');
+}
+
+// 5d Lead Attribution
+async function logLead(){
+  const name=document.getElementById('lead-name').value.trim();
+  const phone=document.getElementById('lead-phone').value.trim();
+  const email=document.getElementById('lead-email').value.trim();
+  const platform=document.getElementById('lead-platform').value;
+  const topic=document.getElementById('lead-topic').value.trim();
+  const agentSel=document.getElementById('lead-agent-sel');
+  const agentName=agentSel.options[agentSel.selectedIndex]?.text.split(' — ')[0]||'Team';
+
+  if(!name){document.getElementById('lead-status').textContent='Enter contact name.';return}
+  const status=document.getElementById('lead-status');
+  status.innerHTML='<div class="ai-loading"><div class="spinner"></div>Logging to FollowUp Boss...</div>';
+
+  try{
+    const r=await fetch(LEAD_URL,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contact_name:name,contact_phone:phone,contact_email:email,platform,topic,agent_name:agentName})
+    });
+    const d=await r.json();
+    if(d.setup_required){
+      status.textContent='Lead logged locally. FUB integration needs setup (see below).';
+      document.getElementById('fub-setup').style.display='block';
+    }else if(d.success){
+      status.innerHTML='✅ Lead created in FUB! <a href="'+d.fub_contact_url+'" target="_blank" style="color:var(--grn)">Open in FUB →</a>';
+    }else{
+      status.textContent='Lead noted: '+name+' ('+platform+'). FUB sync pending.';
+    }
+    // Always log locally
+    const entry={id:Date.now(),name,phone,email,platform,topic,agent:agentName,created_at:new Date().toISOString(),fub_id:d.lead_id||null};
+    leadLog.unshift(entry);
+    localStorage.setItem('anchor_leads',JSON.stringify(leadLog.slice(0,50)));
+    updateLeadStats();
+    renderLeadHistory();
+    ['lead-name','lead-phone','lead-email','lead-topic'].forEach(id=>document.getElementById(id).value='');
+  }catch(e){
+    status.textContent='Error: '+e.message;
+  }
+}
+
+function updateLeadStats(){
+  document.getElementById('ls-total').textContent=leadLog.length;
+  document.getElementById('ls-instagram').textContent=leadLog.filter(l=>l.platform==='instagram').length;
+  document.getElementById('ls-facebook').textContent=leadLog.filter(l=>l.platform==='facebook').length;
+  document.getElementById('ls-linkedin').textContent=leadLog.filter(l=>l.platform==='linkedin').length;
+}
+
+function renderLeadHistory(){
+  updateLeadStats();
+  const platIco={instagram:'📸',facebook:'👥',linkedin:'💼',youtube:'▶️'};
+  const container=document.getElementById('lead-history');
+  if(leadLog.length===0){
+    container.innerHTML='<div style="text-align:center;color:var(--mut);padding:20px;font-size:13px">No leads logged yet. When social engagement converts — log it here to track ROI.</div>';
+    return;
+  }
+  container.innerHTML='<div class="section-title" style="margin-bottom:10px">Lead History</div><div class="queue">'+
+    leadLog.slice(0,10).map(l=>`
+    <div class="q-item">
+      <span class="q-ico">${platIco[l.platform]||'🎯'}</span>
+      <div class="q-body">
+        <div class="q-text">${esc(l.name)} ${l.phone?'· '+l.phone:''}</div>
+        <div class="q-meta">${l.agent} · Topic: ${esc(l.topic||'—')} · ${fmt(l.created_at)}</div>
+      </div>
+      <span class="q-status ${l.fub_id?'qs-live':'qs-draft'}">${l.fub_id?'IN FUB':'LOCAL'}</span>
+    </div>`).join('')+'</div>';
+}
+
+// Sync agent dropdowns with lead panel
+const _origOnAgentChange=onAgentChange;
+function onAgentChange(){
+  _origOnAgentChange();
+  // Sync lead agent dropdown
+  const agentSel=document.getElementById('agent-select');
+  const leadSel=document.getElementById('lead-agent-sel');
+  if(leadSel){
+    leadSel.innerHTML=agentSel.innerHTML;
+    leadSel.value=agentSel.value;
+  }
+}
+
+// Initialize lead stats on load
+updateLeadStats();
 </script>
 </body>
 </html>
