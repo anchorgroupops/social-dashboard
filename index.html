@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anchor · Social Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--nvy:#03466e;--nvy-l:#054f80;--gld:#157676;--gld-l:#1d9090;--tel:#89ced1;--red:#E05252;--grn:#3CB371;--amb:#F59E0B;--bg:#EFF4F7;--card:#fff;--txt:#1A2540;--mut:#64748B;--bdr:#dde6ec;--sh:0 1px 3px rgba(0,0,0,.04),0 4px 14px rgba(3,70,110,.08);--r:12px;--sbw:230px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* AUTH */
+#auth{position:fixed;inset:0;background:var(--nvy);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .35s}
+#auth.out{opacity:0;pointer-events:none}
+.auth-box{background:#fff;border-radius:20px;padding:48px 40px;width:100%;max-width:360px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.auth-logo{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--nvy);margin-bottom:6px}
+.auth-sub{color:var(--mut);font-size:13px;margin-bottom:32px}
+.auth-inp{width:100%;padding:14px 16px;border:1.5px solid var(--bdr);border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;outline:none;transition:border-color .2s;color:var(--txt);background:#f9fbfc}
+.auth-inp:focus{border-color:var(--nvy)}
+.auth-btn{margin-top:14px;width:100%;padding:14px;background:var(--nvy);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;transition:background .2s}
+.auth-btn:hover{background:var(--nvy-l)}
+.auth-err{margin-top:10px;color:var(--red);font-size:13px;min-height:18px}
+
+/* LAYOUT */
+#app{display:none;min-height:100vh}
+#app.on{display:flex;flex-direction:column}
+nav{background:var(--nvy);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Sora',sans-serif;font-size:17px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.nav-brand span{color:var(--tel)}
+.nav-tabs{display:flex;gap:4px}
+.tab{padding:7px 14px;border-radius:7px;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.tab:hover,.tab.on{background:rgba(255,255,255,.12);color:#fff}
+.live-dot{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.5);font-size:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--grn);box-shadow:0 0 6px var(--grn)}
+
+.shell{display:flex;flex:1}
+.sidebar{width:var(--sbw);min-width:var(--sbw);background:var(--card);border-right:1px solid var(--bdr);padding:20px 0;display:flex;flex-direction:column;gap:1px}
+.sb-sec{padding:14px 18px 4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--mut)}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;color:var(--mut);font-size:13px;font-weight:500;border-left:3px solid transparent;transition:all .15s}
+.sb-item:hover{color:var(--txt);background:#f5f8fa}
+.sb-item.on{color:var(--nvy);border-left-color:var(--nvy);background:rgba(3,70,110,.05);font-weight:600}
+.sb-icon{font-size:15px;width:18px;text-align:center}
+
+.main{flex:1;padding:28px;overflow-y:auto}
+h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt);margin-bottom:6px}
+.page-sub{color:var(--mut);font-size:13px;margin-bottom:24px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.stat{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.stat-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:8px}
+.stat-val{font-family:'Sora',sans-serif;font-size:30px;font-weight:800;color:var(--nvy);margin-bottom:2px}
+.stat-chg{font-size:12px;color:var(--grn)}
+.stat-chg.dn{color:var(--red)}
+
+/* PLATFORMS */
+.section-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--txt)}
+.btn{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-primary{background:var(--nvy);color:#fff}
+.btn-primary:hover{background:var(--nvy-l)}
+.btn-ghost{background:transparent;color:var(--mut);border:1.5px solid var(--bdr)}
+.btn-ghost:hover{border-color:var(--nvy);color:var(--nvy)}
+
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.platform{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.plat-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.plat-name{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;color:var(--txt)}
+.plat-ico{font-size:18px}
+.badge{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-off{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
+.badge-on{background:#f0fdf4;color:var(--grn);border:1px solid #bbf7d0}
+.plat-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bdr);font-size:13px}
+.plat-row:last-child{border-bottom:none}
+.plat-k{color:var(--mut)}
+.plat-v{font-weight:600;color:var(--txt)}
+
+/* QUEUE */
+.queue{display:flex;flex-direction:column;gap:10px}
+.q-item{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:16px;display:flex;align-items:center;gap:14px;box-shadow:var(--sh)}
+.q-ico{font-size:22px}
+.q-body{flex:1}
+.q-text{font-size:13px;font-weight:500;color:var(--txt);margin-bottom:3px}
+.q-meta{font-size:12px;color:var(--mut)}
+.q-status{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap}
+.qs-draft{background:#f1f5f9;color:var(--mut)}
+.qs-sched{background:#fffbeb;color:var(--amb)}
+.qs-live{background:#f0fdf4;color:var(--grn)}
+
+/* CTA */
+.cta{margin-top:24px;padding:20px 24px;background:linear-gradient(135deg,var(--nvy),var(--gld));border-radius:var(--r);color:#fff;display:flex;align-items:center;justify-content:space-between}
+.cta-txt h3{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px}
+.cta-txt p{font-size:13px;opacity:.8}
+.btn-white{background:#fff;color:var(--nvy);font-weight:700;padding:10px 20px;border-radius:8px;border:none;cursor:pointer;font-family:'Sora',sans-serif;font-size:13px;white-space:nowrap}
+
+/* MOBILE */
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.platforms{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.sidebar{display:none}.main{padding:16px}.cta{flex-direction:column;gap:14px;text-align:center}}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.platforms{grid-template-columns:1fr}.nav-tabs{display:none}}
+</style>
+</head>
+<body>
+
+<div id="auth">
+  <div class="auth-box">
+    <div class="auth-logo">Anchor<span style="color:var(--gld)">.</span></div>
+    <div class="auth-sub">Social Command Center</div>
+    <input type="password" class="auth-inp" id="pw" placeholder="Password" autocomplete="current-password">
+    <button class="auth-btn" onclick="login()">Enter</button>
+    <div class="auth-err" id="err"></div>
+  </div>
+</div>
+
+<div id="app">
+  <nav>
+    <div class="nav-brand">Anchor<span>Social</span></div>
+    <div class="nav-tabs">
+      <div class="tab on">Overview</div>
+      <div class="tab">Schedule</div>
+      <div class="tab">Analytics</div>
+      <div class="tab">AI Studio</div>
+    </div>
+    <div class="live-dot"><span class="dot"></span>Live</div>
+  </nav>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sb-sec">Command</div>
+      <div class="sb-item on"><span class="sb-icon">⚡</span>Overview</div>
+      <div class="sb-item"><span class="sb-icon">📅</span>Content Queue</div>
+      <div class="sb-item"><span class="sb-icon">📊</span>Analytics</div>
+      <div class="sb-item"><span class="sb-icon">🤖</span>AI Generate</div>
+      <div class="sb-item"><span class="sb-icon">🗓️</span>Calendar</div>
+      <div class="sb-sec" style="margin-top:12px">Platforms</div>
+      <div class="sb-item"><span class="sb-icon">𝕏</span>X / Twitter</div>
+      <div class="sb-item"><span class="sb-icon">📸</span>Instagram</div>
+      <div class="sb-item"><span class="sb-icon">💼</span>LinkedIn</div>
+      <div class="sb-item"><span class="sb-icon">▶️</span>YouTube</div>
+      <div class="sb-item"><span class="sb-icon">🎵</span>TikTok</div>
+      <div class="sb-sec" style="margin-top:12px">System</div>
+      <div class="sb-item"><span class="sb-icon">🔗</span>Integrations</div>
+      <div class="sb-item"><span class="sb-icon">⚙️</span>Settings</div>
+    </aside>
+
+    <main class="main">
+      <h1>Social Command Center</h1>
+      <p class="page-sub">Your automated content pipeline. Connect platforms → Generate → Ship.</p>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-lbl">Total Reach</div><div class="stat-val">—</div><div class="stat-chg">Connect platforms</div></div>
+        <div class="stat"><div class="stat-lbl">Posts This Week</div><div class="stat-val">0</div><div class="stat-chg">Queue content →</div></div>
+        <div class="stat"><div class="stat-lbl">Engagement Rate</div><div class="stat-val">—</div><div class="stat-chg">Awaiting data</div></div>
+        <div class="stat"><div class="stat-lbl">AI Generated</div><div class="stat-val">0</div><div class="stat-chg">Start creating →</div></div>
+      </div>
+
+      <div class="section-hd"><div class="section-title">Platform Status</div><button class="btn btn-ghost">+ Connect</button></div>
+      <div class="platforms">
+        <div class="platform">
+          <div class="plat-hd"><div class="plat-name"><span class="plat-ico">𝕏</span>X / Twitter</div><span class="badge badge-off">Disconnected</span></div>
+          <div class="plat-row"><span class="plat-k">Followers</span><span class="plat-v">—</span></div>
+          <div class="plat-row"><span class="plat-k">Posts/month</span><span class="plat-v">—</span></div>
+          <div class="plat-row"><span class="plat-k">Impressions</span><span class="plat-v">—</span></div>
+        </div>
+        <div class="platform">
+          <div class="plat-hd"><div class="plat-name"><span class="plat-ico">📸</span>Instagram</div><span class="badge badge-off">Disconnected</span></div>
+          <div class="plat-row"><span class="plat-k">Followers</span><span class="plat-v">—</span></div>
+          <div class="plat-row"><span class="plat-k">Posts/month</span><span class="plat-v">—</span></div>
+          <div class="plat-row"><span class="plat-k">Avg Reach</span><span class="plat-v">—</span></div>
+        </div>
+        <div class="platform">
+          <div class="plat-hd"><div class="plat-name"><span class="plat-ico">💼</span>LinkedIn</div><span class="badge badge-off">Disconnected</span></div>
+          <div class="plat-row"><span class="plat-k">Connections</span><span class="plat-v">—</span></div>
+          <div class="plat-row"><span class="plat-k">Posts/month</span><span class="plat-v">—</span></div>
+          <div class="plat-row"><span class="plat-k">Impressions</span><span class="plat-v">—</span></div>
+        </div>
+      </div>
+
+      <div class="section-hd"><div class="section-title">Content Queue</div><button class="btn btn-primary">+ New Post</button></div>
+      <div class="queue">
+        <div class="q-item">
+          <span class="q-ico">🤖</span>
+          <div class="q-body">
+            <div class="q-text" style="color:var(--mut);font-style:italic">No content queued yet. Connect your platforms and use AI Generate to build your first batch.</div>
+            <div class="q-meta">Connect → Generate → Schedule → Ship</div>
+          </div>
+          <button class="btn btn-primary" style="font-size:12px">Generate Now</button>
+        </div>
+      </div>
+
+      <div class="cta">
+        <div class="cta-txt"><h3>Connect Your First Platform</h3><p>Every automated post compounds. One platform fully automated beats five half-done.</p></div>
+        <button class="btn-white">Connect Now →</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const K='anchor_social';const P='Anchor98';
+function login(){const v=document.getElementById('pw').value;if(v===P){sessionStorage.setItem(K,'1');show()}else{const e=document.getElementById('err');e.textContent='Incorrect password.';document.getElementById('pw').value='';document.getElementById('pw').focus();setTimeout(()=>e.textContent='',3e3)}}
+function show(){document.getElementById('auth').classList.add('out');document.getElementById('app').classList.add('on');setTimeout(()=>document.getElementById('auth').style.display='none',400)}
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+if(sessionStorage.getItem(K)){document.getElementById('auth').style.display='none';document.getElementById('app').classList.add('on')}else{document.getElementById('pw').focus()}
+document.querySelectorAll('.tab,.sb-item').forEach(el=>el.addEventListener('click',function(){this.closest('nav,aside')?.querySelectorAll('.tab,.sb-item').forEach(i=>i.classList.remove('on'));this.classList.add('on')}));
+</script>
+</body>
+</html>
