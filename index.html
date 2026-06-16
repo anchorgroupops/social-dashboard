@@ -216,6 +216,74 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.studio-grid{grid-template-columns:1fr;gap:8px}.sched-row{grid-template-columns:1fr}}
 @media(max-width:768px){.sidebar{display:none}.main{padding:16px}.cta{flex-direction:column;gap:14px;text-align:center}.local-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.stats{grid-template-columns:1fr 1fr}}
+
+/* NURTURING LAYER (Goal #7) */
+.score-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:24px;box-shadow:var(--sh);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;margin-bottom:20px}
+.score-gauge{text-align:center;min-width:100px}
+.score-num{font-family:'Sora',sans-serif;font-size:52px;font-weight:800;line-height:1}
+.score-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-top:4px}
+.tier-badge{display:inline-block;padding:6px 16px;border-radius:20px;font-size:15px;font-weight:800;margin-top:8px}
+.tier-hot{background:#fef2f2;color:#b91c1c;border:2px solid #fca5a5}
+.tier-warm{background:#fffbeb;color:#92400e;border:2px solid #fde68a}
+.tier-cold{background:#eff6ff;color:#1d4ed8;border:2px solid #bfdbfe}
+.tier-unq{background:#f1f5f9;color:var(--mut);border:2px solid var(--bdr)}
+.score-details{flex:1}
+.score-breakdown{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.score-row{display:flex;align-items:center;gap:10px;font-size:12px}
+.score-row-label{width:120px;color:var(--mut);flex-shrink:0}
+.score-bar-track{flex:1;height:6px;background:var(--bg);border-radius:3px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:3px;background:var(--nvy);transition:width .5s}
+.score-row-val{font-size:11px;font-weight:700;color:var(--txt);width:28px;text-align:right}
+.score-actions{display:flex;flex-direction:column;gap:6px}
+.score-action{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--txt);padding:8px 12px;background:#f9fbfc;border:1px solid var(--bdr);border-radius:8px}
+.score-form{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;box-shadow:var(--sh);margin-bottom:20px}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.score-input{padding:10px 14px;border:1.5px solid var(--bdr);border-radius:9px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--txt);background:#f9fbfc;outline:none;width:100%}
+.score-input:focus{border-color:var(--nvy)}
+/* SEQUENCES */
+.seq-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.seq-step{display:flex;gap:14px;padding:14px;background:var(--card);border:1px solid var(--bdr);border-radius:10px}
+.seq-day{flex-shrink:0;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--nvy),var(--gld));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:11px;font-weight:700;text-align:center;line-height:1.2}
+.seq-body{flex:1}
+.seq-action{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:3px}
+.seq-detail{font-size:12px;color:var(--mut);line-height:1.55;margin-bottom:5px}
+.seq-meta{display:flex;gap:12px;font-size:11px;color:var(--mut)}
+.seq-badge{padding:2px 8px;border-radius:5px;font-size:10px;font-weight:700;text-transform:uppercase}
+.sb-call{background:#fef2f2;color:var(--red)}
+.sb-text{background:#f0fdf4;color:var(--grn)}
+.sb-email{background:#eff6ff;color:#1d4ed8}
+.sb-dm{background:#fdf4ff;color:#7e22ce}
+.sb-market{background:#fff7ed;color:#c2410c}
+/* TRIGGER SIMULATOR */
+.trigger-output{display:none;margin-top:16px}
+.trigger-block{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:16px;margin-bottom:10px}
+.trigger-block-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:8px}
+.trigger-block-content{font-size:13px;color:var(--txt);line-height:1.65;white-space:pre-line}
+.copy-btn{float:right;padding:4px 10px;background:var(--bg);border:1px solid var(--bdr);border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--mut)}
+.copy-btn:hover{border-color:var(--nvy);color:var(--nvy)}
+.urgency-badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;margin-bottom:12px}
+.ub-high{background:#fef2f2;color:var(--red)}
+.ub-medium{background:#fffbeb;color:var(--amb)}
+.ub-low{background:#f0fdf4;color:var(--grn)}
+/* PIPELINE KANBAN */
+.pipeline-kanban{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px;overflow-x:auto}
+.pipeline-stage{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);min-height:200px}
+.stage-header{padding:12px;background:linear-gradient(135deg,var(--nvy),var(--gld));border-radius:var(--r) var(--r) 0 0;text-align:center}
+.stage-name{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.5px}
+.stage-count{font-size:18px;font-weight:800;color:#fff;font-family:'Sora',sans-serif}
+.stage-leads{padding:10px;display:flex;flex-direction:column;gap:6px;min-height:140px}
+.stage-lead-card{background:#f9fbfc;border:1px solid var(--bdr);border-radius:8px;padding:10px;cursor:pointer;transition:border-color .15s}
+.stage-lead-card:hover{border-color:var(--nvy)}
+.slc-name{font-size:12px;font-weight:700;color:var(--txt);margin-bottom:2px}
+.slc-meta{font-size:11px;color:var(--mut)}
+.slc-actions{display:flex;gap:4px;margin-top:6px}
+.slc-btn{flex:1;padding:4px;border-radius:5px;font-size:10px;font-weight:700;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .15s}
+.slc-advance{background:var(--nvy);color:#fff}
+.slc-advance:hover{background:var(--nvy-l)}
+.slc-nurture{background:rgba(3,70,110,.08);color:var(--nvy)}
+.stage-empty{padding:16px;text-align:center;color:var(--mut);font-size:12px;font-style:italic}
+@media(max-width:1100px){.pipeline-kanban{grid-template-columns:repeat(3,1fr)}.score-grid{grid-template-columns:1fr 1fr}.score-card{grid-template-columns:1fr}}
+@media(max-width:768px){.pipeline-kanban{grid-template-columns:repeat(2,1fr)}.score-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -239,6 +307,7 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
       <div class="tab" onclick="document.getElementById('studio-section').scrollIntoView({behavior:'smooth'})">AI Studio</div>
       <div class="tab" onclick="document.getElementById('sched-section').scrollIntoView({behavior:'smooth'})">Schedule</div>
       <div class="tab" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence()">🧠 Intelligence</div>
+      <div class="tab" onclick="document.getElementById('nurture-section').scrollIntoView({behavior:'smooth'})">🎯 Nurturing</div>
     </div>
     <div class="live-dot"><span class="dot"></span>Live</div>
   </nav>
@@ -265,6 +334,11 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
       <div class="sb-item" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence('analytics')"><span class="sb-icon">📊</span>Performance</div>
       <div class="sb-item" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence('insights')"><span class="sb-icon">💡</span>AI Insights</div>
       <div class="sb-item" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence('leads')"><span class="sb-icon">🎯</span>Lead Attribution</div>
+      <div class="sb-sec" style="margin-top:12px">Nurturing <span style="font-size:9px;background:var(--grn);color:#fff;border-radius:4px;padding:1px 5px;font-weight:700">NEW</span></div>
+      <div class="sb-item" onclick="document.getElementById('nurture-section').scrollIntoView({behavior:'smooth'});switchNurture('score',document.querySelector('#nurture-section .intel-tab'))"><span class="sb-icon">🔥</span>Lead Scorer</div>
+      <div class="sb-item" onclick="document.getElementById('nurture-section').scrollIntoView({behavior:'smooth'});switchNurture('sequences',document.querySelectorAll('#nurture-section .intel-tab')[1])"><span class="sb-icon">📧</span>Sequences</div>
+      <div class="sb-item" onclick="document.getElementById('nurture-section').scrollIntoView({behavior:'smooth'});switchNurture('trigger',document.querySelectorAll('#nurture-section .intel-tab')[2])"><span class="sb-icon">⚡</span>Behavior Triggers</div>
+      <div class="sb-item" onclick="document.getElementById('nurture-section').scrollIntoView({behavior:'smooth'});switchNurture('pipeline',document.querySelectorAll('#nurture-section .intel-tab')[3])"><span class="sb-icon">🏗</span>Pipeline View</div>
     </aside>
 
     <main class="main">
@@ -537,6 +611,216 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
             <div class="lead-stat"><div class="lead-stat-val" id="ls-linkedin">0</div><div class="lead-stat-lbl">From LinkedIn</div></div>
           </div>
           <div id="lead-history" style="margin-top:14px"></div>
+        </div>
+      </div>
+
+      <!-- NURTURING LAYER (Goal #7) -->
+      <div id="nurture-section" style="margin-bottom:28px">
+        <div class="section-hd">
+          <div class="section-title">🎯 Lead Nurturing System</div>
+          <div style="font-size:12px;color:var(--mut)">Score every lead. Sequence automatically. Never lose a deal to poor follow-up.</div>
+        </div>
+        <div class="intel-tabs">
+          <button class="intel-tab on" onclick="switchNurture('score',this)">🔥 Lead Scorer</button>
+          <button class="intel-tab" onclick="switchNurture('sequences',this)">📧 Sequences</button>
+          <button class="intel-tab" onclick="switchNurture('trigger',this)">⚡ Behavioral Triggers</button>
+          <button class="intel-tab" onclick="switchNurture('pipeline',this)">🏗 Pipeline View</button>
+        </div>
+
+        <!-- 7a: Lead Scorer -->
+        <div id="nurture-score" class="intel-panel on">
+          <div class="score-form">
+            <div style="font-size:14px;font-weight:700;margin-bottom:4px">AI Lead Scoring — Instant Quality Rating</div>
+            <div style="font-size:13px;color:var(--mut);margin-bottom:14px">Fill in what you know → AI scores 0–100 and tells you exactly what to do next.</div>
+            <div class="score-grid">
+              <input class="score-input" id="sc-name" placeholder="Lead name (required)" />
+              <input class="score-input" id="sc-phone" placeholder="Phone number" type="tel" />
+              <select class="score-input" id="sc-platform">
+                <option value="instagram">📸 Instagram</option>
+                <option value="facebook">👥 Facebook</option>
+                <option value="linkedin">💼 LinkedIn</option>
+                <option value="youtube">▶️ YouTube</option>
+              </select>
+            </div>
+            <div class="score-grid">
+              <select class="score-input" id="sc-content-type">
+                <option value="listing inquiry">🏠 Listing Inquiry</option>
+                <option value="price question">💰 Price Question</option>
+                <option value="schedule showing">📅 Schedule Showing</option>
+                <option value="market update">📊 Market Update</option>
+                <option value="investment">📈 Investment</option>
+                <option value="open house">🚪 Open House</option>
+                <option value="community">🌴 Community Content</option>
+                <option value="lifestyle">✨ Lifestyle/Waterfront</option>
+                <option value="general">💬 General Comment</option>
+              </select>
+              <select class="score-input" id="sc-engagement-type">
+                <option value="dm with question">💬 DM with Question</option>
+                <option value="dm">📩 Direct Message</option>
+                <option value="comment with question">❓ Comment + Question</option>
+                <option value="multiple comments">💬💬 Multiple Comments</option>
+                <option value="share">↗️ Share</option>
+                <option value="comment">💬 Comment</option>
+                <option value="like">❤️ Like</option>
+                <option value="save">🔖 Save</option>
+              </select>
+              <select class="score-input" id="sc-response-time">
+                <option value="3">Within 5 min ⚡</option>
+                <option value="15">Within 30 min</option>
+                <option value="60">Within 2 hours</option>
+                <option value="240">Same day</option>
+                <option value="1440">Next day</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px">
+              <select class="score-input" id="sc-touches" style="max-width:200px">
+                <option value="0">0 prior touches</option>
+                <option value="1">1 prior touch</option>
+                <option value="2">2 prior touches</option>
+                <option value="3">3+ prior touches</option>
+              </select>
+              <select class="score-input" id="sc-agent-sel" style="max-width:220px">
+                <option value="team">The Anchor Group (Team)</option>
+              </select>
+              <button class="btn btn-primary" id="sc-btn" onclick="scoreLead()" style="padding:10px 24px;font-family:'Sora',sans-serif;font-weight:700">🔥 Score Lead →</button>
+            </div>
+            <div id="sc-status" style="margin-top:8px;font-size:13px;color:var(--mut)"></div>
+          </div>
+          <div id="sc-output" style="display:none">
+            <div class="score-card" id="sc-card">
+              <div class="score-gauge">
+                <div class="score-num" id="sc-num">—</div>
+                <div class="score-label">Lead Score</div>
+                <div class="tier-badge" id="sc-tier">—</div>
+                <div style="margin-top:8px;font-size:12px;color:var(--mut)" id="sc-timeline"></div>
+                <div style="margin-top:4px;font-size:11px;color:var(--mut)" id="sc-confidence"></div>
+              </div>
+              <div class="score-details">
+                <div style="font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Score Breakdown</div>
+                <div class="score-breakdown" id="sc-breakdown"></div>
+                <div style="font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Recommended Actions</div>
+                <div class="score-actions" id="sc-actions"></div>
+                <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+                  <button class="btn btn-primary btn-sm" onclick="useScoreForSequence()">📧 Start Sequence →</button>
+                  <button class="btn btn-ghost btn-sm" onclick="useScoreForTrigger()">⚡ Generate Response</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7b: Sequences -->
+        <div id="nurture-sequences" class="intel-panel">
+          <div class="score-form">
+            <div style="font-size:14px;font-weight:700;margin-bottom:4px">Build 30-Day Nurture Sequence</div>
+            <div style="font-size:13px;color:var(--mut);margin-bottom:14px">Generates a personalized touchpoint plan with FUB tasks. HOT = 8 steps. WARM = 6 steps. COLD = 4 steps.</div>
+            <div class="score-grid">
+              <input class="score-input" id="nr-name" placeholder="Lead name (required)" />
+              <input class="score-input" id="nr-phone" placeholder="Phone number" type="tel" />
+              <input class="score-input" id="nr-email" placeholder="Email address" type="email" />
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <select class="score-input" id="nr-tier" style="min-width:160px">
+                <option value="HOT">🔥 HOT — 0-30 days</option>
+                <option value="WARM" selected>🌡️ WARM — 30-90 days</option>
+                <option value="COLD">❄️ COLD — 90+ days</option>
+              </select>
+              <select class="score-input" id="nr-platform" style="min-width:150px">
+                <option value="instagram">📸 Instagram</option>
+                <option value="facebook">👥 Facebook</option>
+                <option value="linkedin">💼 LinkedIn</option>
+              </select>
+              <select class="score-input" id="nr-agent-sel" style="min-width:200px">
+                <option value="team">The Anchor Group (Team)</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="nr-btn" onclick="buildSequence()" style="padding:10px 24px;font-family:'Sora',sans-serif;font-weight:700">📧 Build Sequence + FUB Tasks →</button>
+            <div id="nr-status" style="margin-top:8px;font-size:13px;color:var(--mut)"></div>
+          </div>
+          <div id="nr-output" style="display:none">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+              <div>
+                <div class="section-title" id="nr-seq-title">Sequence</div>
+                <div style="font-size:12px;color:var(--mut)" id="nr-seq-meta"></div>
+              </div>
+              <div id="nr-fub-badge" style="font-size:12px;padding:6px 12px;border-radius:8px;background:#f0fdf4;color:var(--grn);font-weight:700;border:1px solid #bbf7d0"></div>
+            </div>
+            <div class="seq-steps" id="nr-steps"></div>
+          </div>
+          <div id="nr-history" style="margin-top:14px"></div>
+        </div>
+
+        <!-- 7c: Behavioral Triggers -->
+        <div id="nurture-trigger" class="intel-panel">
+          <div class="score-form">
+            <div style="font-size:14px;font-weight:700;margin-bottom:4px">Behavioral Trigger Simulator</div>
+            <div style="font-size:13px;color:var(--mut);margin-bottom:14px">Describe any social engagement → AI generates the perfect public reply, DM, and FUB note in ~20 seconds via Ollama.</div>
+            <div class="score-grid">
+              <input class="score-input" id="bt-name" placeholder="Lead first name" />
+              <select class="score-input" id="bt-platform">
+                <option value="instagram">📸 Instagram</option>
+                <option value="facebook">👥 Facebook</option>
+                <option value="linkedin">💼 LinkedIn</option>
+              </select>
+              <select class="score-input" id="bt-agent-sel">
+                <option value="team">The Anchor Group (Team)</option>
+              </select>
+            </div>
+            <div class="score-grid">
+              <select class="score-input" id="bt-content-type">
+                <option value="listing">🏠 Listing Post</option>
+                <option value="market update">📊 Market Update</option>
+                <option value="lifestyle">🌴 Lifestyle/Waterfront</option>
+                <option value="investment">📈 Investment Content</option>
+                <option value="open house">🚪 Open House</option>
+                <option value="community">🌊 Community Post</option>
+              </select>
+              <select class="score-input" id="bt-engagement-type">
+                <option value="commented">Commented</option>
+                <option value="DM'd">DM'd you</option>
+                <option value="shared">Shared your post</option>
+                <option value="asked a question in comments">Asked a question</option>
+                <option value="saved">Saved your post</option>
+              </select>
+              <input class="score-input" id="bt-agent-phone" placeholder="Agent phone (for DM signature)" type="tel" />
+            </div>
+            <textarea class="score-input" id="bt-comment" placeholder="Their comment or message (optional — add for personalized response)" style="width:100%;min-height:60px;resize:vertical;margin-bottom:10px"></textarea>
+            <button class="btn btn-primary" id="bt-btn" onclick="generateTriggerResponse()" style="padding:10px 24px;font-family:'Sora',sans-serif;font-weight:700">⚡ Generate Response (~20s) →</button>
+            <div id="bt-status" style="margin-top:8px;font-size:13px;color:var(--mut)"></div>
+          </div>
+          <div class="trigger-output" id="bt-output">
+            <div style="margin-bottom:12px;display:flex;align-items:center;gap:10px">
+              <span class="urgency-badge ub-high" id="bt-urgency">High Urgency</span>
+              <span style="font-size:12px;color:var(--mut)" id="bt-signal"></span>
+            </div>
+            <div class="trigger-block">
+              <div class="trigger-block-label">📢 Public Reply <button class="copy-btn" onclick="copyTrigger('bt-reply')">Copy</button></div>
+              <div class="trigger-block-content" id="bt-reply"></div>
+            </div>
+            <div class="trigger-block">
+              <div class="trigger-block-label">💬 DM Message <button class="copy-btn" onclick="copyTrigger('bt-dm')">Copy</button></div>
+              <div class="trigger-block-content" id="bt-dm"></div>
+            </div>
+            <div class="trigger-block">
+              <div class="trigger-block-label">📋 FUB Note <button class="copy-btn" onclick="copyTrigger('bt-note')">Copy</button></div>
+              <div class="trigger-block-content" id="bt-note"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7d: Pipeline View -->
+        <div id="nurture-pipeline" class="intel-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div>
+              <div class="section-title">Deal Pipeline</div>
+              <div style="font-size:12px;color:var(--mut)">Leads from Lead Attribution tracker — click to advance stages</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="renderPipeline()">↻ Refresh</button>
+          </div>
+          <div class="pipeline-kanban" id="pipeline-kanban"></div>
+          <div style="padding:14px 18px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);font-size:13px;color:var(--mut)">
+            💡 <strong>How it works:</strong> Leads you log in Lead Attribution appear here automatically. Click a lead to advance their pipeline stage — this calls anchor-pipeline, creates a FUB task, and logs the progression. <a href="#" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence('leads')" style="color:var(--nvy);font-weight:600">Log a lead →</a>
+          </div>
         </div>
       </div>
 
@@ -1239,6 +1523,316 @@ function onAgentChange(){
 
 // Initialize lead stats on load
 updateLeadStats();
+
+// ── GOAL #7: NURTURING LAYER ─────────────────────────────────────────────────
+const SCORE_URL='https://n8n.joelycannoli.com/webhook/anchor-score';
+const NURTURE_URL='https://n8n.joelycannoli.com/webhook/anchor-nurture';
+const BEHAVIORAL_URL='https://n8n.joelycannoli.com/webhook/anchor-behavioral-trigger';
+const PIPELINE_URL='https://n8n.joelycannoli.com/webhook/anchor-pipeline';
+
+// Pipeline stage order
+const PIPELINE_STAGES=[
+  {key:'new_lead',label:'New Lead',emoji:'🆕'},
+  {key:'contacted',label:'Contacted',emoji:'📞'},
+  {key:'nurturing',label:'Nurturing',emoji:'🌱'},
+  {key:'appointment_set',label:'Appt Set',emoji:'📅'},
+  {key:'closed',label:'Closed',emoji:'🏆'}
+];
+
+// Lead pipeline progress stored in localStorage
+let pipelineLeads=JSON.parse(localStorage.getItem('anchor_pipeline')||'{}');
+// Tracks last score result for cross-panel use
+let lastScore=null;
+
+function switchNurture(panel,btn){
+  document.querySelectorAll('#nurture-section .intel-tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('#nurture-section .intel-panel').forEach(p=>p.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  const el=document.getElementById('nurture-'+panel);
+  if(el)el.classList.add('on');
+  if(panel==='pipeline')renderPipeline();
+  if(panel==='sequences')renderSequenceHistory();
+}
+
+// ── 7a: LEAD SCORER ──────────────────────────────────────────────────────────
+async function scoreLead(){
+  const name=document.getElementById('sc-name').value.trim();
+  if(!name){document.getElementById('sc-status').textContent='Enter lead name.';return}
+  const btn=document.getElementById('sc-btn');
+  const status=document.getElementById('sc-status');
+  btn.disabled=true;
+  const agentSel=document.getElementById('sc-agent-sel');
+  status.innerHTML='<div class="ai-loading"><div class="spinner"></div>Scoring lead...</div>';
+  try{
+    const r=await fetch(SCORE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      name,
+      phone:document.getElementById('sc-phone').value,
+      platform:document.getElementById('sc-platform').value,
+      content_type:document.getElementById('sc-content-type').value,
+      engagement_type:document.getElementById('sc-engagement-type').value,
+      response_time_minutes:document.getElementById('sc-response-time').value,
+      prior_touches:document.getElementById('sc-touches').value,
+      agent_name:agentSel.options[agentSel.selectedIndex]?.text.split(' — ')[0]||'Team'
+    })});
+    const d=await r.json();
+    lastScore=d;
+    renderScoreCard(d);
+    status.textContent='';
+  }catch(e){
+    status.textContent='⚠ Scoring failed — check n8n connection.';
+  }finally{btn.disabled=false;}
+}
+
+function renderScoreCard(d){
+  const out=document.getElementById('sc-output');
+  const score=d.score||0;
+  const tier=d.tier||'WARM';
+  const tierClass={HOT:'tier-hot',WARM:'tier-warm',COLD:'tier-cold',UNQUALIFIED:'tier-unq'}[tier]||'tier-warm';
+
+  document.getElementById('sc-num').textContent=score;
+  document.getElementById('sc-num').style.color=tier==='HOT'?'var(--red)':tier==='WARM'?'var(--amb)':tier==='COLD'?'#1d4ed8':'var(--mut)';
+  const tierEl=document.getElementById('sc-tier');
+  tierEl.textContent=d.tier_emoji+' '+tier;
+  tierEl.className='tier-badge '+tierClass;
+  document.getElementById('sc-timeline').textContent='🗓 '+d.buying_timeline;
+  document.getElementById('sc-confidence').textContent='Confidence: '+d.confidence;
+
+  const bd=d.breakdown||{};
+  const maxes={platform:10,content_type:25,engagement_type:35,response_time:15,prior_touches:15};
+  document.getElementById('sc-breakdown').innerHTML=Object.entries(bd).map(([k,v])=>`
+    <div class="score-row">
+      <span class="score-row-label">${k.replace(/_/g,' ')}</span>
+      <div class="score-bar-track"><div class="score-bar-fill" style="width:${Math.round(v/(maxes[k]||10)*100)}%"></div></div>
+      <span class="score-row-val">+${v}</span>
+    </div>`).join('');
+
+  document.getElementById('sc-actions').innerHTML=(d.recommended_actions||[]).map(a=>`<div class="score-action">${esc(a)}</div>`).join('');
+  out.style.display='block';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function useScoreForSequence(){
+  if(!lastScore)return;
+  document.getElementById('nr-name').value=lastScore.name||'';
+  document.getElementById('nr-phone').value=lastScore.phone||'';
+  document.getElementById('nr-tier').value=lastScore.tier||'WARM';
+  document.getElementById('nr-platform').value=lastScore.platform||'instagram';
+  switchNurture('sequences',document.querySelectorAll('#nurture-section .intel-tab')[1]);
+}
+
+function useScoreForTrigger(){
+  if(!lastScore)return;
+  document.getElementById('bt-name').value=(lastScore.name||'').split(' ')[0];
+  document.getElementById('bt-platform').value=lastScore.platform||'instagram';
+  switchNurture('trigger',document.querySelectorAll('#nurture-section .intel-tab')[2]);
+}
+
+// ── 7b: SEQUENCES ────────────────────────────────────────────────────────────
+let savedSequences=JSON.parse(localStorage.getItem('anchor_sequences')||'[]');
+
+async function buildSequence(){
+  const name=document.getElementById('nr-name').value.trim();
+  if(!name){document.getElementById('nr-status').textContent='Enter lead name.';return}
+  const btn=document.getElementById('nr-btn');
+  const status=document.getElementById('nr-status');
+  btn.disabled=true;
+  const agentSel=document.getElementById('nr-agent-sel');
+  const agentOpt=agentSel.options[agentSel.selectedIndex];
+  status.innerHTML='<div class="ai-loading"><div class="spinner"></div>Building sequence + FUB tasks...</div>';
+  try{
+    const r=await fetch(NURTURE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      name,
+      phone:document.getElementById('nr-phone').value,
+      email:document.getElementById('nr-email').value,
+      tier:document.getElementById('nr-tier').value,
+      platform:document.getElementById('nr-platform').value,
+      agent_name:agentOpt.text.split(' — ')[0],
+      agent_phone:agentOpt.dataset.phone||''
+    })});
+    const d=await r.json();
+    // Save to history
+    savedSequences.unshift({...d,saved_at:new Date().toISOString()});
+    if(savedSequences.length>20)savedSequences=savedSequences.slice(0,20);
+    localStorage.setItem('anchor_sequences',JSON.stringify(savedSequences));
+    renderSequenceOutput(d);
+    status.textContent=d.fub_message||'Sequence built.';
+  }catch(e){
+    status.textContent='⚠ Failed — check n8n connection.';
+  }finally{btn.disabled=false;}
+}
+
+const seqBadgeClass={call:'sb-call',text:'sb-text',email:'sb-email',dm:'sb-dm',market_update:'sb-market',listing:'sb-email'};
+
+function renderSequenceOutput(d){
+  const tier=d.lead?.tier||'WARM';
+  const tierEmoji={HOT:'🔥',WARM:'🌡️',COLD:'❄️'}[tier]||'🌡️';
+  document.getElementById('nr-seq-title').textContent=(d.lead?.name||'Lead')+' — '+tier+' Nurture Sequence';
+  document.getElementById('nr-seq-meta').textContent=d.sequence_id+' · '+d.total_steps+' touchpoints · '+d.total_days+' days';
+
+  const fubBadge=document.getElementById('nr-fub-badge');
+  if(d.fub_synced){fubBadge.textContent='✅ FUB Tasks Created';fubBadge.style.display='block';}
+  else if(d.fub_status==='setup_required'){fubBadge.textContent='⚠ FUB API not configured';fubBadge.style.background='#fffbeb';fubBadge.style.color='var(--amb)';fubBadge.style.border='1px solid #fde68a';fubBadge.style.display='block';}
+  else{fubBadge.style.display='none';}
+
+  document.getElementById('nr-steps').innerHTML=(d.steps||[]).map(s=>`
+    <div class="seq-step">
+      <div class="seq-day"><div>Day</div><div style="font-size:15px;font-weight:800">${s.day}</div></div>
+      <div class="seq-body">
+        <div class="seq-action">${esc(s.action||'')}</div>
+        <div class="seq-detail">${esc((s.detail||'').slice(0,200))}${s.detail&&s.detail.length>200?'…':''}</div>
+        <div class="seq-meta">
+          <span class="seq-badge ${seqBadgeClass[s.type]||'sb-email'}">${esc(s.type||'')}</span>
+          <span>${esc(s.channel||'')}</span>
+          ${s.priority?`<span>${esc(s.priority)}</span>`:''}
+        </div>
+      </div>
+    </div>`).join('');
+  document.getElementById('nr-output').style.display='block';
+  document.getElementById('nr-output').scrollIntoView({behavior:'smooth',block:'nearest'});
+  renderSequenceHistory();
+}
+
+function renderSequenceHistory(){
+  const container=document.getElementById('nr-history');
+  if(!savedSequences.length){container.innerHTML='';return;}
+  container.innerHTML='<div class="section-title" style="margin-bottom:8px">Recent Sequences</div><div class="queue">'+
+    savedSequences.slice(0,5).map(s=>`
+    <div class="q-item">
+      <span class="q-ico">${{HOT:'🔥',WARM:'🌡️',COLD:'❄️'}[s.lead?.tier]||'📧'}</span>
+      <div class="q-body">
+        <div class="q-text">${esc(s.lead?.name||'Lead')} — ${esc(s.lead?.tier||'')} (${s.total_steps} steps)</div>
+        <div class="q-meta">${s.sequence_id} · ${fmt(s.saved_at)} · ${s.fub_status==='synced'?'✅ FUB synced':'🔒 Local only'}</div>
+      </div>
+      <span class="q-status ${s.fub_synced?'qs-live':'qs-draft'}">${s.fub_synced?'FUB SYNC':'LOCAL'}</span>
+    </div>`).join('')+'</div>';
+}
+
+// ── 7c: BEHAVIORAL TRIGGER ───────────────────────────────────────────────────
+async function generateTriggerResponse(){
+  const name=document.getElementById('bt-name').value.trim()||'there';
+  const btn=document.getElementById('bt-btn');
+  const status=document.getElementById('bt-status');
+  const agentSel=document.getElementById('bt-agent-sel');
+  const agentOpt=agentSel.options[agentSel.selectedIndex];
+  btn.disabled=true;
+  status.innerHTML='<div class="ai-loading"><div class="spinner"></div>Generating responses via Ollama (~20s)...</div>';
+  document.getElementById('bt-output').style.display='none';
+  try{
+    const r=await fetch(BEHAVIORAL_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      lead_name:name,
+      platform:document.getElementById('bt-platform').value,
+      content_type:document.getElementById('bt-content-type').value,
+      engagement_type:document.getElementById('bt-engagement-type').value,
+      comment_text:document.getElementById('bt-comment').value,
+      agent_name:agentOpt.text.split(' — ')[0],
+      agent_phone:document.getElementById('bt-agent-phone').value||agentOpt.dataset.phone||''
+    })});
+    const d=await r.json();
+    // Render output
+    const urgency=d.urgency||'Medium';
+    const urgEl=document.getElementById('bt-urgency');
+    urgEl.textContent=urgency;
+    urgEl.className='urgency-badge '+(urgency.toLowerCase().includes('high')?'ub-high':urgency.toLowerCase().includes('low')?'ub-low':'ub-medium');
+    document.getElementById('bt-signal').textContent='Signal: '+(d.score_signal||'');
+    document.getElementById('bt-reply').textContent=d.public_reply||'';
+    document.getElementById('bt-dm').textContent=d.dm_message||'';
+    document.getElementById('bt-note').textContent=d.fub_note||'';
+    document.getElementById('bt-output').style.display='block';
+    document.getElementById('bt-output').scrollIntoView({behavior:'smooth',block:'nearest'});
+    status.textContent='✅ Generated · Copy and use within 5 minutes of the engagement';
+  }catch(e){
+    status.textContent='⚠ Generation failed — Pi may be busy. Try again in 30s.';
+  }finally{btn.disabled=false;}
+}
+
+function copyTrigger(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  navigator.clipboard.writeText(el.textContent||'').then(()=>{
+    const btn=el.parentElement.querySelector('.copy-btn');
+    if(btn){btn.textContent='✅ Copied!';setTimeout(()=>btn.textContent='Copy',2000);}
+  });
+}
+
+// ── 7d: PIPELINE VIEW ────────────────────────────────────────────────────────
+function renderPipeline(){
+  // Load leads from localStorage (lead attribution log)
+  const leads=JSON.parse(localStorage.getItem('anchor_leads')||'[]');
+  // Get pipeline stage for each lead
+  const stageMap={};
+  leads.forEach(l=>{
+    const stageKey=pipelineLeads[l.created_at]||'new_lead';
+    if(!stageMap[stageKey])stageMap[stageKey]=[];
+    stageMap[stageKey].push(l);
+  });
+
+  document.getElementById('pipeline-kanban').innerHTML=PIPELINE_STAGES.map(stage=>{
+    const stagLeads=stageMap[stage.key]||[];
+    return`<div class="pipeline-stage">
+      <div class="stage-header">
+        <div class="stage-count">${stagLeads.length}</div>
+        <div class="stage-name">${stage.emoji} ${stage.label}</div>
+      </div>
+      <div class="stage-leads">
+        ${stagLeads.length===0?`<div class="stage-empty">No leads</div>`:
+          stagLeads.slice(0,5).map(l=>{
+            const nextStageIdx=PIPELINE_STAGES.findIndex(s=>s.key===stage.key)+1;
+            const nextStage=PIPELINE_STAGES[nextStageIdx];
+            return`<div class="stage-lead-card">
+              <div class="slc-name">${esc(l.name||'Unknown')}</div>
+              <div class="slc-meta">${esc(l.platform||'')} · ${fmt(l.created_at)}</div>
+              ${nextStage?`<div class="slc-actions">
+                <button class="slc-btn slc-advance" onclick="advanceStage('${l.created_at}','${stage.key}','${nextStage.key}','${esc(l.name||'')}')">→ ${nextStage.label}</button>
+                <button class="slc-btn slc-nurture" onclick="quickNurture('${esc(l.name||'')}','${esc(l.phone||'')}','${esc(l.platform||'')}')">Nurture</button>
+              </div>`:'<div style="font-size:11px;color:var(--grn);font-weight:700;text-align:center;margin-top:6px">🏆 CLOSED</div>'}
+            </div>`;
+          }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function advanceStage(leadId,currentStage,newStage,leadName){
+  pipelineLeads[leadId]=newStage;
+  localStorage.setItem('anchor_pipeline',JSON.stringify(pipelineLeads));
+  renderPipeline();
+  // Call anchor-pipeline for FUB update
+  try{
+    const agentSel=document.getElementById('agent-select');
+    const agentOpt=agentSel.options[agentSel.selectedIndex];
+    await fetch(PIPELINE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      name:leadName,
+      current_stage:currentStage,
+      new_stage:newStage,
+      reason:'Manually advanced via Social Machine pipeline view',
+      agent_name:agentOpt.text.split(' — ')[0]
+    })});
+  }catch(e){console.warn('Pipeline webhook failed',e);}
+}
+
+function quickNurture(name,phone,platform){
+  document.getElementById('nr-name').value=name;
+  document.getElementById('nr-phone').value=phone||'';
+  document.getElementById('nr-platform').value=platform||'instagram';
+  switchNurture('sequences',document.querySelectorAll('#nurture-section .intel-tab')[1]);
+}
+
+// Sync agent dropdowns for nurturing panels
+(function syncNurtureAgentDropdowns(){
+  const agentSel=document.getElementById('agent-select');
+  if(!agentSel)return;
+  const observer=new MutationObserver(()=>{
+    const opts=agentSel.innerHTML;
+    ['sc-agent-sel','nr-agent-sel','bt-agent-sel'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el)el.innerHTML=opts;
+    });
+  });
+  observer.observe(agentSel,{childList:true,subtree:true});
+})();
+
+// Init pipeline on load
+renderPipeline();
 </script>
 </body>
 </html>
