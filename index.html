@@ -217,6 +217,57 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
 @media(max-width:768px){.sidebar{display:none}.main{padding:16px}.cta{flex-direction:column;gap:14px;text-align:center}.local-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.stats{grid-template-columns:1fr 1fr}}
 
+/* CLIENT EXPERIENCE (Goal #9) */
+.ce-journey{display:flex;gap:0;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;box-shadow:var(--sh);margin-bottom:16px;overflow-x:auto}
+.ce-stage{flex:1;text-align:center;position:relative;min-width:100px}
+.ce-stage::after{content:'';position:absolute;top:16px;right:-1px;width:calc(100% - 32px);height:2px;background:var(--bdr);z-index:0;left:50%}
+.ce-stage:last-child::after{display:none}
+.ce-dot{width:32px;height:32px;border-radius:50%;background:var(--bdr);border:3px solid var(--card);display:flex;align-items:center;justify-content:center;font-size:14px;margin:0 auto 8px;position:relative;z-index:1;transition:all .2s}
+.ce-stage.done .ce-dot{background:var(--grn);color:#fff}
+.ce-stage.current .ce-dot{background:var(--nvy);color:#fff;box-shadow:0 0 0 4px rgba(3,70,110,.15)}
+.ce-stage-lbl{font-size:11px;font-weight:600;color:var(--mut);line-height:1.3}
+.ce-stage.done .ce-stage-lbl,.ce-stage.current .ce-stage-lbl{color:var(--txt)}
+.ce-progress-bar{height:6px;background:var(--bdr);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.ce-progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--nvy),var(--gld));transition:width .4s}
+.ce-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;box-shadow:var(--sh);margin-bottom:16px}
+.ce-card h4{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--nvy);margin-bottom:12px}
+.ce-msg{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-left:3px solid var(--nvy);border-radius:0 8px 8px 0;padding:14px 16px;font-size:14px;line-height:1.65;color:var(--txt);margin-bottom:14px}
+.ce-checklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.ce-checklist li{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.4;padding:8px 12px;background:var(--bg);border-radius:7px}
+.ce-check{width:18px;height:18px;border-radius:50%;background:var(--grn);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px}
+.ce-x{background:var(--nvy)}
+.ce-tip{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px 14px;font-size:12px;color:#15803d;font-weight:600;margin-top:12px}
+.ce-activity{display:flex;flex-direction:column;gap:8px}
+.ce-act-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;padding:8px 12px;background:var(--bg);border-radius:7px}
+.ce-act-ico{font-size:14px;flex-shrink:0;margin-top:1px}
+.ce-act-time{font-size:11px;color:var(--mut);margin-top:2px}
+.ce-cma-val{font-family:'Sora',sans-serif;font-size:38px;font-weight:800;color:var(--nvy);line-height:1;margin-bottom:4px}
+.ce-cma-range{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:14px}
+.ce-cma-adj{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.ce-cma-adj-item{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:6px 12px;background:var(--bg);border-radius:6px}
+.ce-cma-pos{color:var(--grn);font-weight:700}
+.ce-cma-neg{color:var(--red);font-weight:700}
+.ce-comp-item{border:1px solid var(--bdr);border-radius:8px;padding:10px 14px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:4px;align-items:start}
+.ce-comp-addr{font-size:12px;font-weight:700;color:var(--txt)}
+.ce-comp-price{font-family:'Sora',sans-serif;font-size:16px;font-weight:800;color:var(--nvy)}
+.ce-comp-detail{font-size:11px;color:var(--mut)}
+.ce-ref-moment{background:linear-gradient(135deg,var(--nvy),var(--gld));border-radius:var(--r);padding:16px 20px;color:#fff;margin-bottom:16px}
+.ce-ref-moment h3{font-family:'Sora',sans-serif;font-size:16px;font-weight:800;margin-bottom:4px}
+.ce-ref-moment p{font-size:13px;opacity:.85}
+.ce-ref-priority{display:inline-block;padding:3px 10px;border-radius:10px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px}
+.prio-CRITICAL{background:#fef2f2;color:#b91c1c}
+.prio-HIGH{background:#f0fdf4;color:#15803d}
+.prio-MEDIUM{background:#fffbeb;color:#92400e}
+.ce-text-bubble{background:#dcfce7;border-radius:16px 16px 16px 4px;padding:14px 18px;font-size:14px;line-height:1.6;color:var(--txt);margin-bottom:10px;position:relative}
+.ce-email-preview{background:var(--bg);border:1px solid var(--bdr);border-radius:10px;padding:16px;margin-bottom:14px}
+.ce-email-subject{font-weight:700;color:var(--txt);font-size:13px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--bdr)}
+.ce-email-body{font-size:13px;line-height:1.7;color:var(--txt);white-space:pre-wrap}
+.ce-timeline-dots{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.ce-timeline-dot{padding:6px 14px;background:rgba(3,70,110,.08);border:1px solid rgba(3,70,110,.15);border-radius:20px;font-size:11px;font-weight:700;color:var(--nvy)}
+.ce-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.ce-inp{width:100%;padding:10px 14px;border:1.5px solid var(--bdr);border-radius:9px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--txt);background:#f9fbfc;outline:none}
+.ce-inp:focus{border-color:var(--nvy)}
+
 /* MARKET INTELLIGENCE (Goal #8) */
 .mi-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
 .mi-headline{font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--nvy);line-height:1.3;margin-bottom:10px}
@@ -340,6 +391,7 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
       <div class="tab" onclick="document.getElementById('intel-section').scrollIntoView({behavior:'smooth'});loadIntelligence()">🧠 Intelligence</div>
       <div class="tab" onclick="document.getElementById('nurture-section').scrollIntoView({behavior:'smooth'})">🎯 Nurturing</div>
       <div class="tab" onclick="document.getElementById('market-intel-section').scrollIntoView({behavior:'smooth'})">📊 Market Intel</div>
+      <div class="tab" onclick="document.getElementById('client-exp-section').scrollIntoView({behavior:'smooth'})">🤝 Client Experience</div>
     </div>
     <div class="live-dot"><span class="dot"></span>Live</div>
   </nav>
@@ -376,6 +428,11 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
       <div class="sb-item" onclick="document.getElementById('market-intel-section').scrollIntoView({behavior:'smooth'});switchMarket('competitor',document.querySelectorAll('#market-intel-section .intel-tab')[1])"><span class="sb-icon">🔍</span>Competitor Intel</div>
       <div class="sb-item" onclick="document.getElementById('market-intel-section').scrollIntoView({behavior:'smooth'});switchMarket('buyers',document.querySelectorAll('#market-intel-section .intel-tab')[2])"><span class="sb-icon">🧠</span>Buyer Analytics</div>
       <div class="sb-item" onclick="document.getElementById('market-intel-section').scrollIntoView({behavior:'smooth'});switchMarket('scanner',document.querySelectorAll('#market-intel-section .intel-tab')[3])"><span class="sb-icon">💎</span>Opportunity Scan</div>
+      <div class="sb-sec">Client Experience</div>
+      <div class="sb-item" onclick="document.getElementById('client-exp-section').scrollIntoView({behavior:'smooth'});switchClient('portal',document.querySelector('#client-exp-section .intel-tab'))"><span class="sb-icon">🏠</span>Client Portal</div>
+      <div class="sb-item" onclick="document.getElementById('client-exp-section').scrollIntoView({behavior:'smooth'});switchClient('checkin',document.querySelectorAll('#client-exp-section .intel-tab')[1])"><span class="sb-icon">📬</span>Auto Check-ins</div>
+      <div class="sb-item" onclick="document.getElementById('client-exp-section').scrollIntoView({behavior:'smooth'});switchClient('cma',document.querySelectorAll('#client-exp-section .intel-tab')[2])"><span class="sb-icon">📊</span>Instant CMA</div>
+      <div class="sb-item" onclick="document.getElementById('client-exp-section').scrollIntoView({behavior:'smooth'});switchClient('referral',document.querySelectorAll('#client-exp-section .intel-tab')[3])"><span class="sb-icon">🌟</span>Referral Engine</div>
     </aside>
 
     <main class="main">
@@ -983,6 +1040,175 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
               <div style="font-size:32px;margin-bottom:10px">💎</div>
               <div style="font-weight:700;margin-bottom:6px">Investment Opportunity Scanner</div>
               <div style="font-size:13px">AI identifies undervalued properties, emerging neighborhoods, and best-fit strategies for investor clients. Set criteria and click Scan.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLIENT EXPERIENCE (Goal #9) -->
+      <div id="client-exp-section" style="margin-bottom:28px">
+        <div class="section-hd">
+          <div class="section-title">🤝 Client Experience System</div>
+          <div style="font-size:12px;color:var(--mut)">Personalized portals. Automated touchpoints. Instant analysis. Referral engine that never sleeps.</div>
+        </div>
+        <div class="intel-tabs">
+          <button class="intel-tab on" onclick="switchClient('portal',this)">🏠 Client Portal</button>
+          <button class="intel-tab" onclick="switchClient('checkin',this)">📬 Auto Check-ins</button>
+          <button class="intel-tab" onclick="switchClient('cma',this)">📊 Instant CMA</button>
+          <button class="intel-tab" onclick="switchClient('referral',this)">🌟 Referral Engine</button>
+        </div>
+
+        <!-- 9a: Smart Client Portal -->
+        <div id="ce-portal" class="intel-panel on">
+          <div class="ce-card">
+            <h4>Client Portal — Personalized Journey Dashboard</h4>
+            <div class="ce-form-row">
+              <input class="ce-inp" id="cp-name" placeholder="Client name (e.g. Sarah Johnson)">
+              <input class="ce-inp" id="cp-address" placeholder="Property address (optional)">
+            </div>
+            <div class="ce-form-row">
+              <select class="ce-inp" id="cp-type">
+                <option value="buyer">🔑 Buyer</option>
+                <option value="seller">🏷 Seller</option>
+              </select>
+              <select class="ce-inp" id="cp-stage">
+                <option value="searching">🔍 Active Search</option>
+                <option value="showing">🏠 Viewing Properties</option>
+                <option value="offer">📝 Making Offer</option>
+                <option value="under_contract">🤝 Under Contract</option>
+                <option value="clear_to_close">✅ Clear to Close</option>
+                <option value="closed">🏆 Closed</option>
+                <option value="pre_listing">🔨 Pre-Listing (Seller)</option>
+                <option value="active">📣 Active Listing (Seller)</option>
+                <option value="pending">⏳ Pending (Seller)</option>
+              </select>
+            </div>
+            <div class="ce-form-row">
+              <input class="ce-inp" id="cp-days" placeholder="Days in current stage (e.g. 8)" type="number" min="0">
+              <input class="ce-inp" id="cp-neighborhood" placeholder="Target neighborhood (e.g. Grand Haven)">
+            </div>
+            <button class="btn btn-primary" onclick="generateClientPortal()" id="cp-btn" style="padding:10px 22px;font-family:'Sora',sans-serif;font-weight:700">🏠 Generate Portal →</button>
+          </div>
+          <div id="cp-out">
+            <div style="text-align:center;padding:40px;color:var(--mut)">
+              <div style="font-size:32px;margin-bottom:10px">🏠</div>
+              <div style="font-weight:700;margin-bottom:6px">Smart Client Portal</div>
+              <div style="font-size:13px">Enter client details to generate their personalized dashboard — complete journey map, AI status message, market data, and next steps.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9b: Automated Check-ins -->
+        <div id="ce-checkin" class="intel-panel">
+          <div class="ce-card">
+            <h4>Automated Check-ins — AI-Powered Touchpoints</h4>
+            <div class="ce-form-row">
+              <input class="ce-inp" id="ci-name" placeholder="Client name">
+              <input class="ce-inp" id="ci-day" placeholder="Days since transaction start" type="number" min="1" value="7">
+            </div>
+            <div class="ce-form-row">
+              <select class="ce-inp" id="ci-type">
+                <option value="buyer">🔑 Buyer</option>
+                <option value="seller">🏷 Seller</option>
+              </select>
+              <select class="ce-inp" id="ci-stage">
+                <option value="searching">Active Search</option>
+                <option value="showing">Viewing Properties</option>
+                <option value="under_contract">Under Contract</option>
+                <option value="active">Active Listing</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+            <div class="ce-form-row">
+              <select class="ce-inp" id="ci-channel">
+                <option value="text">📱 Text Message</option>
+                <option value="email">📧 Email</option>
+              </select>
+              <input class="ce-inp" id="ci-address" placeholder="Property address (optional)">
+            </div>
+            <button class="btn btn-primary" onclick="generateCheckin()" id="ci-btn" style="padding:10px 22px;font-family:'Sora',sans-serif;font-weight:700">📬 Generate Check-in →</button>
+          </div>
+          <div id="ci-out">
+            <div style="text-align:center;padding:40px;color:var(--mut)">
+              <div style="font-size:32px;margin-bottom:10px">📬</div>
+              <div style="font-weight:700;margin-bottom:6px">Automated Check-in Generator</div>
+              <div style="font-size:13px">AI generates the right message for the right moment — personalized by day, stage, and channel. Text or email, ready to send.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9c: Instant CMA -->
+        <div id="ce-cma" class="intel-panel">
+          <div class="ce-card">
+            <h4>Instant Market Analysis / CMA — Under 60 Seconds</h4>
+            <div class="ce-form-row">
+              <input class="ce-inp" id="cma-address" placeholder="Property address">
+              <select class="ce-inp" id="cma-neighborhood">
+                <option value="Palm Coast">Palm Coast (General)</option>
+                <option value="Palm Coast Plantation">Palm Coast Plantation</option>
+                <option value="Grand Haven">Grand Haven</option>
+                <option value="Belle Terre">Belle Terre</option>
+                <option value="Flagler Beach">Flagler Beach</option>
+              </select>
+            </div>
+            <div class="ce-form-row">
+              <input class="ce-inp" id="cma-beds" placeholder="Bedrooms" type="number" min="1" max="10" value="3">
+              <input class="ce-inp" id="cma-baths" placeholder="Bathrooms" type="number" min="1" max="10" value="2">
+            </div>
+            <div class="ce-form-row">
+              <input class="ce-inp" id="cma-sqft" placeholder="Square feet" type="number" value="1800">
+              <input class="ce-inp" id="cma-year" placeholder="Year built" type="number" value="2005">
+            </div>
+            <div class="ce-form-row" style="grid-template-columns:1fr 1fr 1fr">
+              <select class="ce-inp" id="cma-type">
+                <option value="seller">🏷 CMA for Seller</option>
+                <option value="buyer">🔑 Buyer Analysis</option>
+                <option value="investment">💰 Investment Analysis</option>
+                <option value="neighborhood">📍 Neighborhood Report</option>
+              </select>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;padding:0 4px;cursor:pointer"><input type="checkbox" id="cma-pool"> Pool</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;padding:0 4px;cursor:pointer"><input type="checkbox" id="cma-canal"> Canal Front</label>
+            </div>
+            <button class="btn btn-primary" onclick="generateCMA()" id="cma-btn" style="padding:10px 22px;font-family:'Sora',sans-serif;font-weight:700">📊 Run Analysis →</button>
+          </div>
+          <div id="cma-out">
+            <div style="text-align:center;padding:40px;color:var(--mut)">
+              <div style="font-size:32px;margin-bottom:10px">📊</div>
+              <div style="font-weight:700;margin-bottom:6px">Instant CMA Engine</div>
+              <div style="font-size:13px">AI-powered valuation with comparable sales, adjustment factors, and an AI narrative. Seller CMA, buyer analysis, or investment underwriting — under 60 seconds.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9d: Referral Engine -->
+        <div id="ce-referral" class="intel-panel">
+          <div class="ce-card">
+            <h4>Referral Engine — Turn Closed Clients Into Consistent Sources</h4>
+            <div class="ce-form-row">
+              <input class="ce-inp" id="ref-name" placeholder="Client name">
+              <input class="ce-inp" id="ref-days" placeholder="Days since closing" type="number" min="1" value="30">
+            </div>
+            <div class="ce-form-row">
+              <select class="ce-inp" id="ref-type">
+                <option value="buyer">🔑 Buyer (purchased)</option>
+                <option value="seller">🏷 Seller (sold)</option>
+              </select>
+              <select class="ce-inp" id="ref-channel">
+                <option value="text">📱 Text Message</option>
+                <option value="email">📧 Email</option>
+              </select>
+            </div>
+            <div class="ce-form-row">
+              <input class="ce-inp" id="ref-address" placeholder="Property address (e.g. 88 Ocean Breeze Lane)">
+              <input class="ce-inp" id="ref-count" placeholder="Prior referrals given (optional)" type="number" min="0" value="0">
+            </div>
+            <button class="btn btn-primary" onclick="generateReferral()" id="ref-btn" style="padding:10px 22px;font-family:'Sora',sans-serif;font-weight:700">🌟 Generate Outreach →</button>
+          </div>
+          <div id="ref-out">
+            <div style="text-align:center;padding:40px;color:var(--mut)">
+              <div style="font-size:32px;margin-bottom:10px">🌟</div>
+              <div style="font-weight:700;margin-bottom:6px">Referral Engine</div>
+              <div style="font-size:13px">AI generates the scientifically-timed referral outreach message — right touchpoint, right ask, right channel. Closes the loop from client to referral source.</div>
             </div>
           </div>
         </div>
@@ -1875,6 +2101,308 @@ async function generateOpportunityScanner(){
       </div>`;
   }catch(e){out.innerHTML=`<div class="error-msg">Failed: ${esc(e.message)}</div>`;}
   btn.disabled=false;btn.textContent='💎 Scan →';
+}
+
+// ── GOAL #9: CLIENT EXPERIENCE SYSTEM ────────────────────────────────────────
+const CLIENT_PORTAL_URL='https://n8n.joelycannoli.com/webhook/anchor-client-portal';
+const CHECKIN_URL='https://n8n.joelycannoli.com/webhook/anchor-checkin';
+const CMA_URL='https://n8n.joelycannoli.com/webhook/anchor-cma';
+const REFERRAL_URL='https://n8n.joelycannoli.com/webhook/anchor-referral';
+
+function switchClient(panel,btn){
+  document.querySelectorAll('#client-exp-section .intel-tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('#client-exp-section .intel-panel').forEach(p=>p.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  const el=document.getElementById('ce-'+panel);
+  if(el)el.classList.add('on');
+}
+
+// 9a — Smart Client Portal
+async function generateClientPortal(){
+  const btn=document.getElementById('cp-btn');
+  const out=document.getElementById('cp-out');
+  const name=document.getElementById('cp-name').value.trim();
+  if(!name){alert('Please enter a client name.');return;}
+  btn.disabled=true;btn.textContent='Generating...';
+  out.innerHTML='<div style="text-align:center;padding:40px;color:var(--mut)"><div class="spinner"></div><p>Building your client portal...</p></div>';
+  try{
+    const r=await fetch(CLIENT_PORTAL_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      client_name:name,
+      transaction_type:document.getElementById('cp-type').value,
+      current_stage:document.getElementById('cp-stage').value,
+      days_in_stage:parseInt(document.getElementById('cp-days').value)||0,
+      property_address:document.getElementById('cp-address').value||null,
+      target_neighborhood:document.getElementById('cp-neighborhood').value||'Palm Coast',
+      agent_name:'Joel',agent_phone:'(386) 555-0101'
+    })});
+    const d=await r.json();
+    if(!d.success)throw new Error(d.error||'Portal error');
+    renderClientPortal(d);
+  }catch(e){out.innerHTML=`<div class="error-msg">Failed: ${esc(e.message)}</div>`;}
+  btn.disabled=false;btn.textContent='🏠 Generate Portal →';
+}
+
+function renderClientPortal(d){
+  const out=document.getElementById('cp-out');
+  const s=d.current_stage||{};
+  const progress=s.progress||0;
+  const journey=d.journey_map||[];
+  const activity=d.recent_activity||[];
+  const mkt=d.market_data||{};
+
+  const journeyHTML=journey.map(j=>`
+    <div class="ce-stage ${j.is_current?'current':j.progress<=progress&&!j.is_current?'done':''}">
+      <div class="ce-dot">${j.is_current?'★':j.progress<progress?'✓':j.emoji}</div>
+      <div class="ce-stage-lbl">${esc(j.label)}</div>
+    </div>`).join('');
+
+  const completedHTML=(s.completed||[]).map(c=>`<li><span class="ce-check">✓</span>${esc(c)}</li>`).join('');
+  const nextHTML=(s.next||[]).map(n=>`<li><span class="ce-check ce-x">→</span>${esc(n)}</li>`).join('');
+  const actHTML=activity.map(a=>`
+    <div class="ce-act-item">
+      <div class="ce-act-ico">${a.type==='market'?'📈':a.type==='agent'?'👤':a.type==='update'?'📧':'🏁'}</div>
+      <div><div>${esc(a.event)}</div><div class="ce-act-time">${esc(a.time)}</div></div>
+    </div>`).join('');
+
+  out.innerHTML=`
+    <div class="ce-card">
+      <h4>${esc(d.first_name)}'s ${d.transaction_type==='seller'?'Seller':'Buyer'} Journey — ${esc(s.label||'')}</h4>
+      <div style="margin-bottom:6px;font-size:12px;color:var(--mut);font-weight:600">${progress}% Complete</div>
+      <div class="ce-progress-bar" style="margin-bottom:16px"><div class="ce-progress-fill" style="width:${progress}%"></div></div>
+      <div class="ce-journey">${journeyHTML}</div>
+    </div>
+    <div class="ce-msg">${esc(d.personalized_message)}</div>
+    ${d.property_address?`<div style="background:rgba(3,70,110,.06);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;color:var(--nvy);margin-bottom:14px">📍 ${esc(d.property_address)}</div>`:''}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+      <div class="ce-card" style="margin-bottom:0">
+        <h4>✅ Completed</h4>
+        <ul class="ce-checklist">${completedHTML}</ul>
+      </div>
+      <div class="ce-card" style="margin-bottom:0">
+        <h4>→ Next Steps</h4>
+        <ul class="ce-checklist">${nextHTML}</ul>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="ce-card" style="margin-bottom:0">
+        <h4>📈 Market Pulse</h4>
+        <div style="font-size:13px;line-height:1.6;color:var(--mut)">${esc(s.market_tip||'')}</div>
+        <div class="ce-tip" style="margin-top:10px">Your advantage: ${esc(mkt.your_advantage||'')}</div>
+      </div>
+      <div class="ce-card" style="margin-bottom:0">
+        <h4>🕐 Recent Activity</h4>
+        <div class="ce-activity">${actHTML}</div>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:var(--mut)">Generated ${new Date(d.generated_at||Date.now()).toLocaleString()} · Model: ${d.model_used||'built-in'}</div>`;
+}
+
+// 9b — Automated Check-ins
+async function generateCheckin(){
+  const btn=document.getElementById('ci-btn');
+  const out=document.getElementById('ci-out');
+  const name=document.getElementById('ci-name').value.trim();
+  if(!name){alert('Please enter a client name.');return;}
+  btn.disabled=true;btn.textContent='Generating...';
+  out.innerHTML='<div style="text-align:center;padding:40px;color:var(--mut)"><div class="spinner"></div><p>Writing your personalized check-in...</p></div>';
+  try{
+    const r=await fetch(CHECKIN_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      client_name:name,
+      checkin_day:parseInt(document.getElementById('ci-day').value)||7,
+      transaction_type:document.getElementById('ci-type').value,
+      current_stage:document.getElementById('ci-stage').value,
+      preferred_channel:document.getElementById('ci-channel').value,
+      property_address:document.getElementById('ci-address').value||null,
+      agent_name:'Joel',agent_phone:'(386) 555-0101'
+    })});
+    const d=await r.json();
+    if(!d.success)throw new Error(d.error||'Check-in error');
+    renderCheckin(d);
+  }catch(e){out.innerHTML=`<div class="error-msg">Failed: ${esc(e.message)}</div>`;}
+  btn.disabled=false;btn.textContent='📬 Generate Check-in →';
+}
+
+function renderCheckin(d){
+  const out=document.getElementById('ci-out');
+  const channel=d.send_via||'text';
+  const t=d.template_used||{};
+  out.innerHTML=`
+    <div class="ce-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <h4 style="margin:0">Day ${d.checkin_day} Check-in — ${esc(d.first_name)}</h4>
+        <span class="ce-ref-priority prio-HIGH">${esc((d.current_moment||{}).priority||'HIGH')}</span>
+      </div>
+      <div style="font-size:13px;color:var(--mut);margin-bottom:16px">${esc(t.key_message||'')}</div>
+      ${channel==='text'?`
+        <div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:8px">📱 Text Message</div>
+        <div class="ce-text-bubble">${esc(d.text_message)}</div>
+        <button onclick="navigator.clipboard.writeText('${(d.text_message||'').replace(/'/g,"\\'")}').then(()=>this.textContent='Copied ✓')" class="btn btn-ghost btn-sm">Copy Text</button>
+      `:`
+        <div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:8px">📧 Email</div>
+        <div class="ce-email-preview">
+          <div class="ce-email-subject">Subject: ${esc(d.email_subject)}</div>
+          <div class="ce-email-body">${esc(d.email_body)}</div>
+        </div>
+        <button onclick="navigator.clipboard.writeText(${JSON.stringify(d.email_body)}).then(()=>this.textContent='Copied ✓')" class="btn btn-ghost btn-sm">Copy Email Body</button>
+      `}
+    </div>
+    <div class="ce-card">
+      <h4>📊 Value Add in This Touch</h4>
+      <div style="font-size:13px;color:var(--txt);line-height:1.6;margin-bottom:10px">${esc(t.value_add||'')}</div>
+      <div style="font-size:13px;font-weight:700;color:var(--nvy)">${esc(t.call_to_action||'')}</div>
+      <div class="ce-tip" style="margin-top:10px">Market context: ${esc(t.market_insight||'')}</div>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--mut)">Generated ${new Date(d.generated_at||Date.now()).toLocaleString()} · Model: ${d.model_used||'built-in'}</div>`;
+}
+
+// 9c — Instant CMA
+async function generateCMA(){
+  const btn=document.getElementById('cma-btn');
+  const out=document.getElementById('cma-out');
+  const addr=document.getElementById('cma-address').value.trim();
+  btn.disabled=true;btn.textContent='Analyzing...';
+  out.innerHTML='<div style="text-align:center;padding:40px;color:var(--mut)"><div class="spinner"></div><p>Running AI market analysis...</p></div>';
+  try{
+    const r=await fetch(CMA_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      address:addr||'Palm Coast Property',
+      neighborhood:document.getElementById('cma-neighborhood').value,
+      bedrooms:parseInt(document.getElementById('cma-beds').value)||3,
+      bathrooms:parseInt(document.getElementById('cma-baths').value)||2,
+      sqft:parseInt(document.getElementById('cma-sqft').value)||1800,
+      year_built:parseInt(document.getElementById('cma-year').value)||2005,
+      has_pool:document.getElementById('cma-pool').checked,
+      canal_front:document.getElementById('cma-canal').checked,
+      analysis_type:document.getElementById('cma-type').value,
+      agent_name:'The Anchor Group'
+    })});
+    const d=await r.json();
+    if(!d.success)throw new Error(d.error||'CMA error');
+    renderCMA(d);
+  }catch(e){out.innerHTML=`<div class="error-msg">Failed: ${esc(e.message)}</div>`;}
+  btn.disabled=false;btn.textContent='📊 Run Analysis →';
+}
+
+function renderCMA(d){
+  const out=document.getElementById('cma-out');
+  const v=d.valuation||{};
+  const ai=d.ai_analysis||{};
+  const comps=d.comparable_sales||[];
+  const adjs=d.adjustments||[];
+  const nb=d.neighborhood_data||{};
+  const invest=d.investment_metrics;
+  const fmt=n=>'$'+n.toLocaleString();
+
+  const typeLabel={seller:'Seller CMA',buyer:'Buyer Analysis',investment:'Investment Analysis',neighborhood:'Neighborhood Report'};
+  const compHTML=comps.map(c=>`
+    <div class="ce-comp-item">
+      <div><div class="ce-comp-addr">${esc(c.address)}</div><div class="ce-comp-detail">${c.sqft?c.sqft.toLocaleString()+' sqft':''} · ${c.bed||''}BD/${c.bath||''}BA${c.pool?' · Pool':''} · ${c.dom} DOM</div></div>
+      <div class="ce-comp-price">${fmt(c.price)}</div>
+    </div>`).join('');
+
+  const adjHTML=adjs.map(a=>`
+    <div class="ce-cma-adj-item">
+      <span>${esc(a.item)}</span>
+      <span class="${a.amount>0?'ce-cma-pos':'ce-cma-neg'}">${a.amount>0?'+':''}${fmt(Math.round(a.amount))}</span>
+    </div>`).join('');
+
+  out.innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+      <div class="ce-card" style="margin-bottom:0">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:6px">${typeLabel[d.analysis_type]||'Analysis'}</div>
+        <div class="ce-cma-val">${fmt(v.estimated_value||0)}</div>
+        <div class="ce-cma-range">Range: ${fmt(v.range_low||0)} – ${fmt(v.range_high||0)}</div>
+        <div class="ce-cma-adj">${adjHTML}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
+          <div style="background:var(--bg);border-radius:6px;padding:8px 10px"><div style="color:var(--mut);margin-bottom:2px">Price/sqft</div><div style="font-weight:800;color:var(--nvy)">${'$'+(v.price_per_sqft||0)}</div></div>
+          <div style="background:var(--bg);border-radius:6px;padding:8px 10px"><div style="color:var(--mut);margin-bottom:2px">Predicted DOM</div><div style="font-weight:800;color:var(--nvy)">${v.predicted_dom||nb.avg_dom||52} days</div></div>
+          ${d.analysis_type==='seller'||d.analysis_type==='cma'?`<div style="background:#f0fdf4;border-radius:6px;padding:8px 10px"><div style="color:var(--mut);margin-bottom:2px">List Price Rec</div><div style="font-weight:800;color:var(--grn)">${fmt(v.list_price_recommendation||0)}</div></div>`:''}
+          ${d.analysis_type==='buyer'?`<div style="background:#f0fdf4;border-radius:6px;padding:8px 10px"><div style="color:var(--mut);margin-bottom:2px">Smart Offer</div><div style="font-weight:800;color:var(--grn)">${fmt(v.offer_price_recommendation||0)}</div></div>`:''}
+          ${invest?`<div style="background:#eff6ff;border-radius:6px;padding:8px 10px"><div style="color:var(--mut);margin-bottom:2px">Monthly Rent</div><div style="font-weight:800;color:var(--nvy)">${'$'+invest.estimated_monthly_rent}</div></div><div style="background:#eff6ff;border-radius:6px;padding:8px 10px"><div style="color:var(--mut);margin-bottom:2px">Gross Yield</div><div style="font-weight:800;color:var(--nvy)">${invest.gross_yield_pct}%</div></div>`:''}
+        </div>
+      </div>
+      <div class="ce-card" style="margin-bottom:0">
+        <h4>🏘 ${esc(d.neighborhood)} Comps</h4>
+        ${compHTML}
+        <div style="margin-top:10px;font-size:11px;color:var(--mut)">Neighborhood avg: ${fmt(nb.median_price||0)} median · $${nb.median_sqft_price}/sqft · ${nb.avg_dom} days DOM</div>
+      </div>
+    </div>
+    <div class="ce-card">
+      <h4>🤖 AI Analysis</h4>
+      <div class="ce-msg" style="margin-bottom:10px">${esc(ai.executive_summary||'')}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:var(--bg);border-radius:8px;padding:12px 14px"><div style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">Key Recommendation</div><div style="font-size:13px;line-height:1.5">${esc(ai.key_recommendation||'')}</div></div>
+        <div style="background:var(--bg);border-radius:8px;padding:12px 14px"><div style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">Risk Factor</div><div style="font-size:13px;line-height:1.5">${esc(ai.risk_factor||'')}</div></div>
+        <div style="background:var(--bg);border-radius:8px;padding:12px 14px"><div style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">Timing Advice</div><div style="font-size:13px;line-height:1.5">${esc(ai.timing_advice||'')}</div></div>
+        <div style="background:var(--bg);border-radius:8px;padding:12px 14px"><div style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">Value Narrative</div><div style="font-size:13px;line-height:1.5">${esc(ai.value_narrative||'')}</div></div>
+      </div>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--mut)">Generated ${new Date(d.generated_at||Date.now()).toLocaleString()} · Model: ${d.model_used||'built-in'}</div>`;
+}
+
+// 9d — Referral Engine
+async function generateReferral(){
+  const btn=document.getElementById('ref-btn');
+  const out=document.getElementById('ref-out');
+  const name=document.getElementById('ref-name').value.trim();
+  if(!name){alert('Please enter a client name.');return;}
+  btn.disabled=true;btn.textContent='Generating...';
+  out.innerHTML='<div style="text-align:center;padding:40px;color:var(--mut)"><div class="spinner"></div><p>Crafting your referral outreach...</p></div>';
+  try{
+    const r=await fetch(REFERRAL_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      client_name:name,
+      days_since_closing:parseInt(document.getElementById('ref-days').value)||30,
+      transaction_type:document.getElementById('ref-type').value,
+      preferred_channel:document.getElementById('ref-channel').value,
+      property_address:document.getElementById('ref-address').value||null,
+      referral_count:parseInt(document.getElementById('ref-count').value)||0,
+      agent_name:'Joel',agent_phone:'(386) 555-0101'
+    })});
+    const d=await r.json();
+    if(!d.success)throw new Error(d.error||'Referral error');
+    renderReferral(d);
+  }catch(e){out.innerHTML=`<div class="error-msg">Failed: ${esc(e.message)}</div>`;}
+  btn.disabled=false;btn.textContent='🌟 Generate Outreach →';
+}
+
+function renderReferral(d){
+  const out=document.getElementById('ref-out');
+  const channel=d.send_via||'text';
+  const m=d.current_moment||{};
+  const timing=d.timing_intelligence||{};
+  const next=(timing.next_three_touches||[]);
+
+  const nextTouchHTML=next.map(t=>`<div class="ce-timeline-dot">Day ${t.day} — ${esc(t.type.replace(/_/g,' '))} (${t.days_away}d away)</div>`).join('');
+
+  out.innerHTML=`
+    <div class="ce-ref-moment">
+      <div class="ce-ref-priority prio-${m.priority||'HIGH'}">${m.priority||'HIGH'} PRIORITY · ${m.window||'NOW'}</div>
+      <h3>${esc(m.headline||m.type||'Referral Outreach')}</h3>
+      <p>Day ${d.days_since_closing} post-closing. ${d.referral_ask_appropriate?'This is the right moment to ask for a referral.':'Focus on value and goodwill — not the right moment for a direct ask.'}</p>
+    </div>
+    <div class="ce-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <h4 style="margin:0">Message for ${esc(d.first_name)}</h4>
+        <span style="font-size:12px;color:var(--mut)">${channel==='text'?'📱 Text':'📧 Email'}</span>
+      </div>
+      ${channel==='text'?`
+        <div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:8px">📱 Text Message (send now)</div>
+        <div class="ce-text-bubble">${esc(d.text_message)}</div>
+        <button onclick="navigator.clipboard.writeText('${(d.text_message||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'")}').then(()=>this.textContent='Copied ✓')" class="btn btn-ghost btn-sm" style="margin-top:8px">Copy Text</button>
+      `:`
+        <div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:8px">📧 Email</div>
+        <div class="ce-email-preview">
+          <div class="ce-email-body">${esc(d.email_body)}</div>
+        </div>
+        <button onclick="navigator.clipboard.writeText(${JSON.stringify(d.email_body)}).then(()=>this.textContent='Copied ✓')" class="btn btn-ghost btn-sm" style="margin-top:8px">Copy Email</button>
+      `}
+    </div>
+    ${next.length?`
+    <div class="ce-card">
+      <h4>📅 Referral Timing Roadmap — ${esc(d.first_name)}</h4>
+      <div style="font-size:13px;color:var(--mut);margin-bottom:12px">Next high-priority touches for this client based on the referral science timing model.</div>
+      <div class="ce-timeline-dots">${nextTouchHTML}</div>
+    </div>`:''}
+    <div style="margin-top:8px;font-size:11px;color:var(--mut)">Generated ${new Date(d.generated_at||Date.now()).toLocaleString()} · Model: ${d.model_used||'built-in'}</div>`;
 }
 
 // ── GOAL #7: NURTURING LAYER ─────────────────────────────────────────────────
