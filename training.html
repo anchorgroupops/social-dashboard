@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anchor · Training Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--nvy:#03466e;--nvy-l:#054f80;--gld:#157676;--gld-l:#1d9090;--tel:#89ced1;--red:#E05252;--grn:#3CB371;--amb:#F59E0B;--bg:#EFF4F7;--card:#fff;--txt:#1A2540;--mut:#64748B;--bdr:#dde6ec;--sh:0 1px 3px rgba(0,0,0,.04),0 4px 14px rgba(3,70,110,.08);--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+#auth{position:fixed;inset:0;background:var(--nvy);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .35s}
+#auth.out{opacity:0;pointer-events:none}
+.auth-box{background:#fff;border-radius:20px;padding:48px 40px;width:100%;max-width:360px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.auth-logo{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--nvy);margin-bottom:6px}
+.auth-sub{color:var(--mut);font-size:13px;margin-bottom:32px}
+.auth-inp{width:100%;padding:14px 16px;border:1.5px solid var(--bdr);border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;outline:none;transition:border-color .2s}
+.auth-inp:focus{border-color:var(--nvy)}
+.auth-btn{margin-top:14px;width:100%;padding:14px;background:var(--nvy);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;transition:background .2s}
+.auth-btn:hover{background:var(--nvy-l)}
+.auth-err{margin-top:10px;color:var(--red);font-size:13px;min-height:18px}
+#app{display:none}
+#app.on{display:block;min-height:100vh}
+nav{background:var(--nvy);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Sora',sans-serif;font-size:17px;font-weight:800;color:#fff}
+.nav-brand span{color:var(--tel)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-link{color:rgba(255,255,255,.7);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+.nav-link:hover{color:#fff}
+.main{max-width:1200px;margin:0 auto;padding:28px 24px}
+h1{font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:var(--txt);margin-bottom:6px}
+.page-sub{color:var(--mut);font-size:13px;margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.stat{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.stat-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:6px}
+.stat-val{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--nvy)}
+.stat-chg{font-size:12px;color:var(--grn);margin-top:2px}
+/* TABS */
+.tab-bar{display:flex;gap:4px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:6px;margin-bottom:24px;box-shadow:var(--sh)}
+.tab-btn{flex:1;padding:10px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--mut);transition:all .15s;text-align:center;font-family:'DM Sans',sans-serif}
+.tab-btn:hover{background:var(--bg);color:var(--txt)}
+.tab-btn.on{background:var(--nvy);color:#fff}
+.panel{display:none}.panel.on{display:block}
+/* MODULES */
+.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.module-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;box-shadow:var(--sh);cursor:pointer;transition:all .2s;position:relative}
+.module-card:hover{border-color:var(--nvy);transform:translateY(-1px);box-shadow:0 4px 20px rgba(3,70,110,.12)}
+.module-card.completed{border-color:var(--grn);background:#f0fdf4}
+.module-icon{font-size:32px;margin-bottom:10px}
+.module-title{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.module-desc{font-size:12px;color:var(--mut);line-height:1.5;margin-bottom:12px}
+.module-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.prog-bar{height:5px;background:var(--bdr);border-radius:3px;margin-top:8px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;background:var(--nvy);transition:width .5s}
+.prog-label{font-size:11px;color:var(--mut);margin-top:4px}
+.badge-done{position:absolute;top:12px;right:12px;background:var(--grn);color:#fff;border-radius:20px;font-size:10px;font-weight:700;padding:3px 8px}
+/* LESSON VIEWER */
+#lesson-viewer{display:none;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:28px;box-shadow:var(--sh)}
+.lesson-nav{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.lesson-back{background:transparent;border:1.5px solid var(--bdr);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mut);font-family:'DM Sans',sans-serif}
+.lesson-back:hover{border-color:var(--nvy);color:var(--nvy)}
+.lesson-progress{flex:1;height:6px;background:var(--bdr);border-radius:3px;overflow:hidden}
+.lesson-prog-fill{height:100%;background:linear-gradient(90deg,var(--nvy),var(--gld));border-radius:3px;transition:width .4s}
+.lesson-counter{font-size:12px;color:var(--mut);white-space:nowrap}
+.lesson-title{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt);margin-bottom:8px}
+.lesson-module-badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--gld);margin-bottom:16px}
+.lesson-content{font-size:14px;line-height:1.8;color:var(--txt);margin-bottom:24px}
+.lesson-content h3{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--nvy);margin:16px 0 8px}
+.lesson-content ul{padding-left:18px;margin:8px 0}
+.lesson-content li{margin-bottom:6px}
+.lesson-content strong{color:var(--nvy)}
+.key-point{background:linear-gradient(135deg,rgba(3,70,110,.06),rgba(21,118,118,.06));border-left:3px solid var(--nvy);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;font-size:13px;font-weight:600;color:var(--txt)}
+.quiz-section{background:#f9fbfc;border:1px solid var(--bdr);border-radius:10px;padding:20px;margin-top:20px}
+.quiz-q{font-size:14px;font-weight:700;color:var(--txt);margin-bottom:14px}
+.quiz-options{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.quiz-opt{padding:11px 14px;border:1.5px solid var(--bdr);border-radius:9px;cursor:pointer;font-size:13px;transition:all .15s;background:#fff}
+.quiz-opt:hover{border-color:var(--nvy);background:rgba(3,70,110,.04)}
+.quiz-opt.correct{border-color:var(--grn);background:#f0fdf4;color:#15803d;font-weight:600}
+.quiz-opt.wrong{border-color:var(--red);background:#fef2f2;color:#b91c1c}
+.quiz-feedback{font-size:13px;padding:10px 14px;border-radius:8px;margin-top:8px;display:none}
+.quiz-feedback.show{display:block}
+.qf-correct{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.qf-wrong{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.lesson-btn-row{display:flex;gap:10px;margin-top:20px}
+.btn-lesson-next{padding:12px 24px;background:var(--nvy);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;transition:background .2s}
+.btn-lesson-next:hover{background:var(--nvy-l)}
+.btn-lesson-skip{padding:12px 16px;background:transparent;color:var(--mut);border:1.5px solid var(--bdr);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+/* SOP GENERATOR */
+.sop-quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sop-chip{padding:7px 14px;background:var(--card);border:1.5px solid var(--bdr);border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;color:var(--mut);transition:all .15s}
+.sop-chip:hover{border-color:var(--nvy);color:var(--nvy);background:rgba(3,70,110,.04)}
+.sop-generator{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:24px;box-shadow:var(--sh);margin-bottom:24px}
+.sop-inputs{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:start;margin-bottom:12px}
+.sop-input{padding:12px 16px;border:1.5px solid var(--bdr);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--txt);outline:none;width:100%;background:#f9fbfc}
+.sop-input:focus{border-color:var(--nvy)}
+.sop-context{width:100%;padding:10px 14px;border:1.5px solid var(--bdr);border-radius:10px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--txt);outline:none;background:#f9fbfc;resize:vertical;min-height:60px}
+.sop-context:focus{border-color:var(--gld)}
+.btn-gen-sop{padding:12px 24px;background:linear-gradient(135deg,var(--nvy),var(--gld));color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;white-space:nowrap}
+.btn-gen-sop:disabled{opacity:.6;cursor:wait}
+.sop-output{display:none;margin-top:20px}
+.sop-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sop-title{font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--nvy)}
+.sop-purpose{background:rgba(3,70,110,.06);border-left:3px solid var(--nvy);border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;color:var(--txt);margin-bottom:16px}
+.sop-meta{display:flex;gap:16px;margin-bottom:16px;font-size:12px;color:var(--mut)}
+.sop-meta strong{color:var(--txt)}
+.sop-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.sop-step{background:#f9fbfc;border:1px solid var(--bdr);border-radius:10px;padding:16px}
+.sop-step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--nvy);color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-bottom:8px}
+.sop-step-action{font-size:14px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.sop-step-detail{font-size:13px;color:var(--mut);line-height:1.6;margin-bottom:6px}
+.sop-step-footer{display:flex;gap:12px;font-size:11px}
+.sop-step-tool{color:var(--gld);font-weight:600}
+.sop-step-time{color:var(--mut)}
+.sop-step-tip{color:var(--nvy);font-style:italic}
+.sop-mistakes,.sop-metrics{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:14px;margin-bottom:10px}
+.sop-mistakes h4,.sop-metrics h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:8px}
+.sop-mistakes ul,.sop-metrics ul{padding-left:16px;font-size:13px;color:var(--txt)}
+.sop-mistakes li,.sop-metrics li{margin-bottom:4px;color:var(--mut)}
+.sop-anchor-note{background:linear-gradient(135deg,rgba(3,70,110,.08),rgba(21,118,118,.08));border:1px solid rgba(3,70,110,.15);border-radius:10px;padding:14px;font-size:13px;color:var(--nvy);font-style:italic;margin-bottom:10px}
+/* PERFORMANCE */
+.perf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.perf-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.perf-name{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--txt);margin-bottom:2px}
+.perf-title{font-size:11px;color:var(--mut);margin-bottom:12px}
+.perf-stat-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;align-items:center}
+.perf-stat-label{color:var(--mut)}
+.perf-stat-val{font-weight:700;color:var(--txt)}
+.perf-bar-mini{height:4px;background:var(--bdr);border-radius:2px;flex:1;margin:0 8px;overflow:hidden}
+.perf-bar-fill{height:100%;border-radius:2px;background:var(--nvy)}
+.coaching-tag{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700}
+.ct-strong{background:#f0fdf4;color:#15803d}
+.ct-coaching{background:#fffbeb;color:#92400e}
+.ct-focus{background:#eff6ff;color:#1d4ed8}
+/* ONBOARDING */
+.onboard-form{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:24px;box-shadow:var(--sh);margin-bottom:24px}
+.onboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.onboard-input{padding:11px 14px;border:1.5px solid var(--bdr);border-radius:10px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--txt);background:#f9fbfc;outline:none;width:100%}
+.onboard-input:focus{border-color:var(--gld)}
+.checklist-phase{margin-bottom:20px}
+.phase-header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(135deg,var(--nvy),var(--gld));border-radius:10px;color:#fff;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;margin-bottom:10px}
+.checklist-tasks{display:flex;flex-direction:column;gap:6px}
+.checklist-task{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--bdr);border-radius:9px;cursor:pointer;transition:border-color .15s}
+.checklist-task:hover{border-color:var(--nvy)}
+.checklist-task.done{background:#f0fdf4;border-color:#bbf7d0}
+.task-check{width:20px;height:20px;border:2px solid var(--bdr);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .15s;margin-top:1px}
+.checklist-task.done .task-check{background:var(--grn);border-color:var(--grn);color:#fff}
+.task-content{flex:1;min-width:0}
+.task-name{font-size:13px;font-weight:600;color:var(--txt)}
+.checklist-task.done .task-name{text-decoration:line-through;color:var(--mut)}
+.task-detail{font-size:12px;color:var(--mut);margin-top:2px}
+.task-priority{font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:2px}
+.tp-critical{background:#fef2f2;color:var(--red)}
+.tp-high{background:#fffbeb;color:var(--amb)}
+.tp-medium{background:#f0fdf4;color:var(--grn)}
+.tp-milestone{background:linear-gradient(135deg,var(--nvy),var(--gld));color:#fff}
+.welcome-box{background:linear-gradient(135deg,rgba(3,70,110,.05),rgba(21,118,118,.05));border:1px solid rgba(3,70,110,.15);border-radius:var(--r);padding:20px;margin-bottom:20px;display:none}
+.welcome-agent{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--nvy);margin-bottom:8px}
+.welcome-msg{font-size:13px;color:var(--txt);line-height:1.75;white-space:pre-line}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+.spinner-dark{border-color:var(--bdr);border-top-color:var(--nvy)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn{padding:10px 20px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-primary{background:var(--nvy);color:#fff}
+.btn-ghost{background:transparent;color:var(--mut);border:1.5px solid var(--bdr)}
+.btn-ghost:hover{border-color:var(--nvy);color:var(--nvy)}
+.print-btn{padding:8px 16px;background:var(--card);border:1.5px solid var(--bdr);border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;color:var(--mut);font-family:'DM Sans',sans-serif}
+@media print{#auth,nav,.tab-bar,.sop-generator .sop-inputs,.lesson-nav{display:none!important}.panel{display:block!important}.main{padding:0}}
+@media(max-width:900px){.module-grid,.perf-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.sop-inputs{grid-template-columns:1fr}.onboard-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.module-grid,.perf-grid,.stats{grid-template-columns:1fr}.tab-btn{font-size:11px;padding:8px 4px}}
+</style>
+</head>
+<body>
+
+<div id="auth">
+  <div class="auth-box">
+    <div class="auth-logo">Anchor<span style="color:var(--gld)">.</span></div>
+    <div class="auth-sub">Training Platform</div>
+    <input type="password" class="auth-inp" id="pw" placeholder="Password" autocomplete="current-password">
+    <button class="auth-btn" onclick="login()">Enter</button>
+    <div class="auth-err" id="err"></div>
+  </div>
+</div>
+
+<div id="app">
+  <nav>
+    <div class="nav-brand">Anchor<span>Training</span></div>
+    <div class="nav-right">
+      <a href="/" class="nav-link">← Social Machine</a>
+      <span style="color:rgba(255,255,255,.3)">|</span>
+      <span style="color:rgba(255,255,255,.6);font-size:12px">Goal: Complete all 5 modules</span>
+    </div>
+  </nav>
+
+  <div class="main">
+    <h1>Training Platform</h1>
+    <p class="page-sub">Clone the top performers. Master the systems. Every agent operating at the same high level.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-lbl">Modules Available</div><div class="stat-val">5</div><div class="stat-chg" id="st-completed">0 completed</div></div>
+      <div class="stat"><div class="stat-lbl">Lessons Completed</div><div class="stat-val" id="st-lessons">0</div><div class="stat-chg">of 17 total</div></div>
+      <div class="stat"><div class="stat-lbl">SOPs Generated</div><div class="stat-val" id="st-sops">0</div><div class="stat-chg">This session</div></div>
+      <div class="stat"><div class="stat-lbl">Agents Onboarded</div><div class="stat-val" id="st-onboarded">0</div><div class="stat-chg" id="st-onboarded-names">via this platform</div></div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn on" onclick="switchTab('modules',this)">🎓 Training Modules</button>
+      <button class="tab-btn" onclick="switchTab('sop',this)">📋 SOP Generator</button>
+      <button class="tab-btn" onclick="switchTab('performance',this)">📊 Agent Performance</button>
+      <button class="tab-btn" onclick="switchTab('onboard',this)">🚀 New Agent Onboarding</button>
+    </div>
+
+    <!-- 6c: TRAINING MODULES -->
+    <div id="panel-modules" class="panel on">
+      <div id="module-list">
+        <div class="module-grid" id="module-grid"></div>
+      </div>
+      <div id="lesson-viewer">
+        <div class="lesson-nav">
+          <button class="lesson-back" onclick="backToModules()">← Back to Modules</button>
+          <div class="lesson-progress"><div class="lesson-prog-fill" id="lesson-prog" style="width:0%"></div></div>
+          <span class="lesson-counter" id="lesson-counter">1 of 3</span>
+        </div>
+        <div class="lesson-module-badge" id="lesson-module-badge"></div>
+        <div class="lesson-title" id="lesson-title"></div>
+        <div class="lesson-content" id="lesson-content"></div>
+        <div class="quiz-section" id="quiz-section">
+          <div class="quiz-q" id="quiz-q"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div>
+        <div class="lesson-btn-row">
+          <button class="btn-lesson-next" id="lesson-next-btn" onclick="nextLesson()">Next Lesson →</button>
+          <button class="btn-lesson-skip" onclick="nextLesson(true)">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6a: SOP GENERATOR -->
+    <div id="panel-sop" class="panel">
+      <div class="sop-generator">
+        <div style="font-size:15px;font-weight:700;margin-bottom:4px">Dynamic SOP Generator</div>
+        <div style="font-size:13px;color:var(--mut);margin-bottom:16px">Enter any real estate process → AI generates a step-by-step Anchor Group SOP in 20 seconds.</div>
+        <div class="sop-quick">
+          <span class="sop-chip" onclick="useSopTopic('Lead Follow-Up (Social Lead)')">📱 Social Lead Follow-Up</span>
+          <span class="sop-chip" onclick="useSopTopic('New Listing Launch')">🏠 New Listing Launch</span>
+          <span class="sop-chip" onclick="useSopTopic('Open House Setup & Execution')">🚪 Open House</span>
+          <span class="sop-chip" onclick="useSopTopic('Buyer Consultation')">🤝 Buyer Consultation</span>
+          <span class="sop-chip" onclick="useSopTopic('Contract to Close Checklist')">📝 Contract to Close</span>
+          <span class="sop-chip" onclick="useSopTopic('Social Media Posting Workflow')">📸 Social Posting</span>
+          <span class="sop-chip" onclick="useSopTopic('Price Reduction Conversation with Seller')">💬 Price Reduction Talk</span>
+          <span class="sop-chip" onclick="useSopTopic('Expired Listing Outreach')">🎯 Expired Listing</span>
+        </div>
+        <div class="sop-inputs">
+          <input class="sop-input" id="sop-topic" placeholder="Process name (e.g. 'Buyer Consultation' or 'Open House Setup')" />
+          <select class="sop-input" id="sop-agent-sel" style="min-width:180px">
+            <option value="team">Team Standard</option>
+          </select>
+          <button class="btn-gen-sop" id="sop-btn" onclick="generateSOP()">✨ Generate SOP</button>
+        </div>
+        <textarea class="sop-context" id="sop-context" placeholder="Optional: add context (e.g. 'for waterfront listings' or 'for first-time buyers')"></textarea>
+        <div id="sop-status" style="margin-top:10px;font-size:13px;color:var(--mut)"></div>
+      </div>
+
+      <div class="sop-output" id="sop-output">
+        <div class="sop-header">
+          <div class="sop-title" id="sop-title"></div>
+          <button class="print-btn" onclick="window.print()">🖨 Print SOP</button>
+        </div>
+        <div class="sop-purpose" id="sop-purpose"></div>
+        <div class="sop-meta">
+          <div>⏱ <strong id="sop-time"></strong></div>
+          <div>👤 <strong id="sop-best-for"></strong></div>
+          <div>✅ <span id="sop-step-count"></span> steps</div>
+        </div>
+        <div class="sop-steps" id="sop-steps"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+          <div class="sop-mistakes"><h4>⚠ Common Mistakes</h4><ul id="sop-mistakes"></ul></div>
+          <div class="sop-metrics"><h4>✅ Success Metrics</h4><ul id="sop-metrics"></ul></div>
+        </div>
+        <div class="sop-anchor-note" id="sop-anchor-note"></div>
+        <div style="font-size:12px;color:var(--mut)">Next SOP to review: <strong id="sop-next"></strong></div>
+      </div>
+    </div>
+
+    <!-- 6b: AGENT PERFORMANCE -->
+    <div id="panel-performance" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div style="font-size:15px;font-weight:700">Agent Performance Overview</div>
+        <button class="btn btn-ghost" onclick="fetchPerformance()">↻ Refresh</button>
+      </div>
+      <div id="perf-loading" style="padding:32px;text-align:center;color:var(--mut)">
+        <div class="spinner spinner-dark"></div> Loading agent performance data...
+      </div>
+      <div id="perf-content" style="display:none">
+        <div class="perf-grid" id="perf-grid"></div>
+        <div style="margin-top:16px;padding:14px 18px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);font-size:13px;color:var(--mut)">
+          📊 <strong>Performance Note:</strong> Agent-level social metrics improve as agents include their phone numbers in posts (enables agent detection in analytics). Lead counts pull from the Lead Attribution tracker in the Social Machine.
+        </div>
+      </div>
+    </div>
+
+    <!-- 6d: NEW AGENT ONBOARDING -->
+    <div id="panel-onboard" class="panel">
+      <div class="onboard-form">
+        <div style="font-size:15px;font-weight:700;margin-bottom:4px">New Agent 24-Hour Onboarding</div>
+        <div style="font-size:13px;color:var(--mut);margin-bottom:16px">Fill in agent details → AI generates personalized welcome + complete 24-hour checklist → agent gets added to Notion roster.</div>
+        <div class="onboard-grid">
+          <input class="onboard-input" id="ob-name" placeholder="Full name *" />
+          <input class="onboard-input" id="ob-phone" placeholder="Phone number" type="tel" />
+          <input class="onboard-input" id="ob-email" placeholder="Email address" type="email" />
+          <select class="onboard-input" id="ob-specialty">
+            <option value="Buyer Specialist">Buyer Specialist</option>
+            <option value="Listing Agent">Listing Agent</option>
+            <option value="Buyer & Seller">Buyer & Seller (Generalist)</option>
+            <option value="Investment Specialist">Investment Specialist</option>
+            <option value="Luxury Specialist">Luxury Specialist</option>
+            <option value="New Construction">New Construction</option>
+          </select>
+          <input class="onboard-input" id="ob-area" placeholder="Primary area (e.g. Palm Coast, FL)" value="Palm Coast, FL" />
+          <input class="onboard-input" id="ob-license" placeholder="FL License # (optional)" />
+        </div>
+        <button class="btn btn-primary" id="ob-btn" onclick="startOnboarding()" style="padding:12px 28px;font-family:'Sora',sans-serif;font-size:14px;font-weight:700">🚀 Generate 24-Hour Onboarding Plan</button>
+        <div id="ob-status" style="margin-top:10px;font-size:13px;color:var(--mut)"></div>
+      </div>
+
+      <div class="welcome-box" id="welcome-box">
+        <div class="welcome-agent" id="welcome-agent-name"></div>
+        <div class="welcome-msg" id="welcome-msg"></div>
+      </div>
+
+      <div id="checklist-output" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div style="font-size:15px;font-weight:700" id="checklist-agent-label">Onboarding Checklist</div>
+          <div style="display:flex;gap:8px">
+            <button class="print-btn" onclick="window.print()">🖨 Print</button>
+            <button class="btn btn-ghost btn-sm" onclick="resetChecklist()">↺ New Agent</button>
+          </div>
+        </div>
+        <div style="margin-bottom:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+            <span style="font-size:12px;color:var(--mut)">Overall Progress</span>
+            <span style="font-size:12px;font-weight:700;color:var(--nvy)" id="checklist-pct">0%</span>
+          </div>
+          <div style="height:8px;background:var(--bdr);border-radius:4px;overflow:hidden">
+            <div id="checklist-prog" style="height:100%;background:linear-gradient(90deg,var(--nvy),var(--gld));border-radius:4px;transition:width .4s;width:0%"></div>
+          </div>
+        </div>
+        <div id="checklist-phases"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const K='anchor_training',P='Anchor98';
+const SOP_URL='https://n8n.joelycannoli.com/webhook/anchor-sop';
+const ONBOARD_URL='https://n8n.joelycannoli.com/webhook/anchor-onboard';
+const AGENTS_URL='https://n8n.joelycannoli.com/webhook/anchor-agents';
+const ANALYTICS_URL='https://n8n.joelycannoli.com/webhook/anchor-analytics';
+
+// Progress store
+let progress=JSON.parse(localStorage.getItem('anchor_training_progress')||'{}');
+let onboarded=JSON.parse(localStorage.getItem('anchor_onboarded')||'[]');
+let sopsGenerated=parseInt(localStorage.getItem('anchor_sops_count')||'0');
+let currentModule=null,currentLessonIdx=0,quizAnswered=false;
+
+// AUTH
+function login(){
+  const v=document.getElementById('pw').value;
+  if(v===P){sessionStorage.setItem(K,'1');show()}
+  else{const e=document.getElementById('err');e.textContent='Incorrect password.';document.getElementById('pw').value='';setTimeout(()=>e.textContent='',3e3)}
+}
+function show(){
+  document.getElementById('auth').classList.add('out');
+  document.getElementById('app').style.display='block';
+  setTimeout(()=>{document.getElementById('auth').style.display='none';init();},400);
+}
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+if(sessionStorage.getItem(K)){document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';init();}
+else{document.getElementById('pw').focus();}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('panel-'+id).classList.add('on');
+  if(id==='performance')fetchPerformance();
+}
+
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+// ── TRAINING MODULES DATA (6c) ──────────────────────────────────────────────
+const MODULES=[
+  {
+    id:'social-selling',
+    title:'Social Selling Foundation',
+    icon:'📱',
+    color:'var(--nvy)',
+    desc:'The A.C.E. framework, platform positioning, and the 80/20 content rule that drives qualified leads.',
+    lessons:[
+      {
+        title:'The A.C.E. Framework',
+        content:`<h3>Attract. Convert. Engage.</h3>
+<p>Top-performing real estate agents on social media follow one framework: <strong>A.C.E.</strong></p>
+<ul>
+<li><strong>Attract</strong>: Content that educates, entertains, or inspires. Market updates, waterfront lifestyle, school rankings. People follow because you give them value.</li>
+<li><strong>Convert</strong>: Clear, low-friction CTAs. Not "call me!" — instead: "Text [name] to see this home" or "DM for your free market report." One action, one step.</li>
+<li><strong>Engage</strong>: Respond to EVERY comment within 1 hour. Instagram and Facebook algorithms reward engagement velocity. More engagement = more reach = more leads.</li>
+</ul>
+<div class="key-point">The agents who win are not the ones with the best content. They are the ones who respond fastest. First responder wins 80% of leads.</div>
+<h3>The Platform Hierarchy</h3>
+<p>Each platform serves a different role in your funnel:</p>
+<ul>
+<li><strong>Instagram</strong>: Top of funnel. Lifestyle, aspirational content. Builds desire. Best for brand awareness and waterfront content.</li>
+<li><strong>Facebook</strong>: Middle of funnel. Community, listings, market updates. Where buyers actually inquire. Best for local groups and direct leads.</li>
+<li><strong>LinkedIn</strong>: Investor and relocation audience. Professional tone. Best for investment content and out-of-state buyer targeting.</li>
+</ul>`,
+        quiz:{q:'A prospect comments on your Instagram post: "Love this home! What\\'s the price?" What do you do first?',options:['Reply publicly with the price','"Love your question! Sending you a DM now 👇" then DM immediately','Wait and DM them later when you have time','Send them to your Zillow page'],correct:1,feedback:'Reply publicly first — it signals to everyone watching that you engage. Then take the conversation to DM where you can qualify and convert.'}
+      },
+      {
+        title:'The 80/20 Content Rule',
+        content:`<h3>80% Value. 20% Promotion.</h3>
+<p>The #1 mistake new agents make: posting too many listings. Nobody follows an agent to see listings. They follow for expertise, lifestyle inspiration, and market insight.</p>
+<div class="key-point">80% of your posts should give value with no ask. 20% can promote your services or listings.</div>
+<h3>The Palm Coast Content Mix</h3>
+<ul>
+<li><strong>30% Market Updates</strong>: "Palm Coast median price this month: $X. Here\\'s what it means for buyers." These get the most saves and shares.</li>
+<li><strong>25% Lifestyle/Aspirational</strong>: Canal life, sunrise photos, "morning in Palm Coast" reels. These get the most reach.</li>
+<li><strong>25% Listings & Just Sold</strong>: New listings, open houses, just sold announcements with the story behind the sale.</li>
+<li><strong>20% Community</strong>: Local events, business spotlights, school news. Builds trust with people who are not buyers yet.</li>
+</ul>
+<h3>The Social Machine Advantage</h3>
+<p>You have a system that generates market updates, lifestyle content, and listings in seconds. Your job is to personalize and post. The AI writes the first draft. You make it sound like you.</p>`,
+        quiz:{q:'You have time to post once today. Which type of content typically gets the most REACH (new people seeing your content)?',options:['A listing announcement','A local market update stat','An aspirational lifestyle/waterfront photo','A testimonial from a past client'],correct:2,feedback:'Lifestyle and aspirational content consistently gets the highest organic reach because people share it. "I want to live there" is more shareable than "here\\'s a listing."'}
+      },
+      {
+        title:'CTAs That Convert',
+        content:`<h3>The Anatomy of a High-Converting CTA</h3>
+<p>A CTA (Call to Action) is the bridge between content and lead. Most agents use weak CTAs like "Contact me!" Here\\'s what actually works:</p>
+<div class="key-point">Best CTA formula: ONE specific action + WHY they should do it now + HOW (easiest method)</div>
+<h3>High-Converting CTAs for Palm Coast</h3>
+<ul>
+<li>✅ "Curious what your Palm Coast home is worth right now? Text HOME to [phone] for a free 60-second estimate."</li>
+<li>✅ "Thinking about buying? I\\'ll show you 3 canal-front homes under $400K this weekend. Reply YES to this post."</li>
+<li>✅ "Rate update: your buying power just changed. DM me your budget and I\\'ll calculate your new max price."</li>
+<li>❌ "Contact me for more info!" (Weak — no specific reason, no easy action)</li>
+<li>❌ "Visit my website" (Too many steps — loses 80% of prospects)</li>
+</ul>
+<h3>Platform-Specific CTA Tactics</h3>
+<ul>
+<li><strong>Instagram</strong>: "Reply YES in the comments" or "DM the word CANAL" — triggers their inbox, not yours</li>
+<li><strong>Facebook</strong>: "Drop your zip code in the comments" — drives engagement AND qualifies location</li>
+<li><strong>LinkedIn</strong>: "Connect with me for the full report" — professional network building</li>
+</ul>`,
+        quiz:{q:'Which CTA will generate the most responses?',options:['"Contact me for more info!"','"Visit my website for listings"','"Text your zip code to [phone] for a free Palm Coast market report — I respond within 1 hour"','"Follow me for daily real estate tips"'],correct:2,feedback:'Specific action + specific value + specific timeframe = conversions. Every element of that CTA reduces friction and builds trust.'}
+      }
+    ]
+  },
+  {
+    id:'lead-followup',
+    title:'Lead Follow-Up Mastery',
+    icon:'🎯',
+    color:'var(--grn)',
+    desc:'The Golden Hour rule, the 5-touch sequence, and the 30-day nurture that converts social leads into closed deals.',
+    lessons:[
+      {
+        title:'The Golden Hour Rule',
+        content:`<h3>First Responder Wins</h3>
+<p>Research across 100,000+ real estate leads proves one thing: <strong>the agent who responds first wins the lead 80% of the time.</strong></p>
+<div class="key-point">A lead contacted within 5 minutes is 100x more likely to convert than a lead contacted after 30 minutes. The clock starts the moment they engage.</div>
+<h3>Setting Up Your Golden Hour System</h3>
+<ul>
+<li><strong>Phone alerts ON</strong>: Every Instagram comment, Facebook message, and DM needs an immediate notification. Go to notification settings now.</li>
+<li><strong>Saved responses</strong>: Pre-write 5 opening DM templates in your phone\\'s notes app. When a lead comes in, you paste and personalize in 30 seconds.</li>
+<li><strong>FollowUp Boss alerts</strong>: Set SMS notification for every new lead. You should know within 60 seconds when a new lead enters the system.</li>
+</ul>
+<h3>The 5-Minute Response Script</h3>
+<p>When someone comments or DMs about a listing or market question:</p>
+<ol>
+<li>Reply PUBLICLY first: "Love your question! Sending you a DM now 👇"</li>
+<li>DM: "Hey [name]! [Their name] here from The Anchor Group. [Answer their specific question in 2 sentences]. Would a quick 10-min call this week be helpful? I know this market inside out."</li>
+<li>Log in FUB: Source = Social - Instagram, note their question</li>
+</ol>`,
+        quiz:{q:'A buyer comments on your listing post at 9pm on a Friday: "Is this still available?" What is the right response?',options:['Wait until Monday morning to respond professionally','Send a detailed email with all the property info','Reply publicly "Yes! Sending you details now 👇" and DM them immediately','Post the price in the comments and tag them'],correct:2,feedback:'9pm Friday might be inconvenient for you, but it\\'s a motivated buyer. The Golden Hour applies 24/7. Your competition is sleeping — that\\'s your advantage.'}
+      },
+      {
+        title:'The 5-Touch Sequence',
+        content:`<h3>Most Leads Need 5+ Touches</h3>
+<p>The average buyer or seller needs to be contacted 5-8 times before they engage. Most agents give up after 2. This is the gap where deals are made.</p>
+<div class="key-point">The 5-Touch Sequence: Call → Text → Email → Voicemail → Text. All within 24 hours of first contact. Yes, really.</div>
+<h3>The Sequence in Detail</h3>
+<ul>
+<li><strong>Touch 1 (0-5 min)</strong>: DM reply + public comment response</li>
+<li><strong>Touch 2 (5-15 min)</strong>: Direct call — "Hey [name], I saw your message about [topic], do you have 30 seconds?"</li>
+<li><strong>Touch 3 (30 min)</strong>: Text if no answer — "Hey [name], tried to call! Happy to answer your question about [topic]. Text me back anytime: [phone]"</li>
+<li><strong>Touch 4 (2 hours)</strong>: Voicemail if still no answer — Warm, brief, specific: "Hey [name], this is [name] from Anchor Group, calling about the Palm Coast home you asked about. Would love to get you some info. [phone] — talk soon!"</li>
+<li><strong>Touch 5 (24 hours)</strong>: Final text — "Hey [name] — last try! I\\'ve got some info on [topic] ready for you whenever you\\'re free. No pressure. — [name] 📱 [phone]"</li>
+</ul>
+<h3>After the 5-Touch Sequence</h3>
+<p>Move them into a 30-day nurture in FollowUp Boss. 75% of real estate leads convert within 3-12 months, not immediately.</p>`,
+        quiz:{q:'After your 5-touch sequence, a lead goes silent. What do you do?',options:['Delete them from your CRM — they are not interested','Add them to a 30-day nurture sequence in FollowUp Boss','Reach out every day until they respond','Give it one more week then give up'],correct:1,feedback:'Most leads are not ready NOW — they are getting ready. A 30-day nurture (Day 7, 14, 30 touchpoints with market updates) keeps you top of mind when they ARE ready.'}
+      },
+      {
+        title:'FUB Lead Management',
+        content:`<h3>Your CRM Is Your Commission</h3>
+<p>FollowUp Boss is not optional. If it\\'s not in FUB, it doesn\\'t exist. Leads not tracked are leads that disappear and show up as someone else\\'s closed deal next year.</p>
+<div class="key-point">Every social lead gets logged in FUB within 5 minutes of first contact. Source = Social - [Platform]. Tag = social-[platform] + agent-[your name].</div>
+<h3>The FUB Power Workflow</h3>
+<ul>
+<li><strong>Source tagging</strong>: Always use "Social - Instagram" or "Social - Facebook" as the source. This tracks which platform generates your best leads over time.</li>
+<li><strong>Notes</strong>: What did they ask about? What did they say? A 2-sentence note is worth $10,000 when you talk to them 6 months later.</li>
+<li><strong>Smart Lists</strong>: Create a "Social Leads This Month" smart list. Review it every Monday. Who is ready to move?</li>
+<li><strong>Tasks</strong>: Set a follow-up task for every lead. Day 7: "Send Palm Coast market update." Day 14: "Send new listing that matches their criteria." Day 30: "Check in — any questions?"</li>
+</ul>
+<h3>Using the Social Machine Lead Attribution</h3>
+<p>When a social media lead books a consultation or closes — go back to the Social Machine, open Lead Attribution, and log it. This tracks your social ROI and helps us optimize content for YOU specifically.</p>`,
+        quiz:{q:'You get a text from someone who saw your Facebook post 6 months ago. They are ready to buy now. What does having them in FUB enable you to do?',options:['Nothing — you would have forgotten about them anyway','See their history: what they asked about, when you last talked, what neighborhoods they liked','Automatically close the deal','Send them a mass email'],correct:1,feedback:'This is why we track everything. That history note — "looking for canal front under $400K, has Golden Retriever, retiring from NJ" — makes you look like a mind reader. That context closes deals.'}
+      }
+    ]
+  },
+  {
+    id:'market-expert',
+    title:'Palm Coast Market Expert',
+    icon:'🌴',
+    color:'var(--gld)',
+    desc:'Neighborhood breakdowns, buyer profiles, market stats, and the elevator pitch that wins every conversation.',
+    lessons:[
+      {
+        title:'The Palm Coast Elevator Pitch',
+        content:`<h3>Own the Conversation About Palm Coast</h3>
+<p>Every buyer you talk to needs to feel like Palm Coast is obviously the right choice. Your elevator pitch does this in 60 seconds.</p>
+<div class="key-point">The Pitch: "Palm Coast is the best-kept secret in Florida. 70+ miles of canals, ocean access, 5 miles of beach — and home prices are still 40-60% below Miami, Orlando, or Jacksonville. It\\'s growing faster than any city in Florida, and the people who buy now are going to look like geniuses in 5 years."</div>
+<h3>Key Facts Every Agent Must Know</h3>
+<ul>
+<li><strong>Location</strong>: Flagler County, FL. 30 min north of Daytona Beach, 45 min south of St. Augustine, 90 min from Orlando.</li>
+<li><strong>Canal system</strong>: 70+ miles of canals — most in any Florida city. Many properties have direct saltwater/ICW access.</li>
+<li><strong>Growth</strong>: One of the fastest-growing cities in Florida by % population growth. Drives price appreciation and rental demand.</li>
+<li><strong>Schools</strong>: Flagler County schools consistently rated above FL average — a key driver for family relocation buyers.</li>
+<li><strong>No state income tax</strong>: Combined with lower property taxes than South FL, the effective cost of living is dramatically lower.</li>
+</ul>`,
+        quiz:{q:'A buyer from New Jersey asks why Palm Coast instead of Orlando. What is your strongest opening argument?',options:['We have a beach','"Palm Coast gives you waterfront lifestyle — 70+ miles of canals, ocean access — at prices 40-60% below Miami or Orlando, and it\\'s growing faster than anywhere in Florida."','The weather is nice','We have good schools'],correct:1,feedback:'Lead with price-value and lifestyle comparison, not individual features. Buyers from NJ are comparing to other FL markets — give them the contrast that makes the decision obvious.'}
+      },
+      {
+        title:'Neighborhood & Buyer Profiles',
+        content:`<h3>Know Your Neighborhoods</h3>
+<ul>
+<li><strong>Palm Harbor</strong>: Most established, older canals, mix of retired couples and long-term residents. Price range: $200K-$500K canal front.</li>
+<li><strong>Palm Coast Plantation</strong>: Gated, luxury, golf and water access. High-end buyers, $500K-$2M+. Great for investment/vacation home buyers.</li>
+<li><strong>Flagler Beach</strong>: Actual beachfront community, quirky and artsy. Strong vacation rental market. Buyers: investors + beach lifestyle seekers.</li>
+<li><strong>Town Center area</strong>: New development, commercial growth, retail. Younger buyers, families. Better for non-waterfront first-time buyers.</li>
+<li><strong>Hammock Dunes</strong>: Private oceanfront community, highly exclusive. One of the most desirable addresses in the county.</li>
+</ul>
+<div class="key-point">Match the buyer to the neighborhood BEFORE showing properties. Wrong neighborhood = wasted showings = frustrated buyer.</div>
+<h3>The 4 Buyer Profiles</h3>
+<ul>
+<li><strong>The Northerner Retiree (55+)</strong>: Escaping NY/NJ/CT/MA winters. Wants: waterfront, low maintenance, community amenities. Budget: $350K-$700K cash or near-cash.</li>
+<li><strong>South FL Escapee</strong>: Moving from Miami/Broward for value. Wants: more space, less traffic, same weather. Budget: $300K-$600K, equity-rich.</li>
+<li><strong>Young Family Relocator</strong>: Moving for schools and space. Wants: 4+ beds, good school zone, yard. Budget: $250K-$450K, financing.</li>
+<li><strong>Investor</strong>: Buying for appreciation + rental income. Wants: strong rental demand, HOA-free preferred, below-market price. Budget: $150K-$400K per unit.</li>
+</ul>`,
+        quiz:{q:'A caller says: "We are a family of 5 moving from Broward. We need 4 bedrooms and good schools." Which neighborhood do you recommend first?',options:['Palm Harbor (older canals, established)','Flagler Beach (beach lifestyle, vacation rentals)','Town Center area (newer development, family-friendly, good school zones)','Hammock Dunes (luxury oceanfront)'],correct:2,feedback:'Town Center area hits all 3 requirements: new construction options for 4+ beds, family-focused, and in the better school zones. Save the waterfront conversation for Phase 2 after they see price comparisons.'}
+      },
+      {
+        title:'Market Stats & Price Conversations',
+        content:`<h3>Data Wins Every Conversation</h3>
+<p>Buyers trust agents who know numbers. Sellers respect agents who can back up pricing recommendations with data. Here\\'s how to be the most informed agent in the room.</p>
+<div class="key-point">Every market conversation starts with: "Let me show you what the actual data says." Then cite 3 specific numbers. Opinions lose. Data wins.</div>
+<h3>The 5 Numbers You Always Know</h3>
+<ul>
+<li><strong>Median home price</strong>: Know it for Palm Coast and Flagler County. Update monthly.</li>
+<li><strong>Days on Market (DOM)</strong>: Average time from list to contract. Tells buyers how fast to move.</li>
+<li><strong>List-to-Sale Ratio</strong>: Are homes selling above or below list price? This sets negotiation expectations.</li>
+<li><strong>Inventory Level</strong>: Months of supply. Under 3 months = seller\\'s market. Over 6 months = buyer\\'s market.</li>
+<li><strong>Year-over-Year Appreciation</strong>: How much did prices move in the last 12 months? This is your investment argument.</li>
+</ul>
+<h3>The Social Machine Market Update Posts</h3>
+<p>Use the Social Machine to generate a market update post monthly. These posts do two things: (1) educate buyers and sellers, and (2) position you as the local expert. When someone is ready to list, they call the agent whose market updates they\\'ve been reading for 6 months.</p>`,
+        quiz:{q:'A seller says "I want to list at $450K but similar homes sold for $390K last month." How do you respond?',options:['OK, we can try $450K and reduce later','I understand your goal. The data shows comparable sales at $380-$400K. An above-market price will sit longer and ultimately sell for less. Let me show you the numbers.','$390K it is','Let me check with my broker'],correct:1,feedback:'Lead with empathy, back it with data, redirect to their TRUE goal (maximum net proceeds, not maximum list price). Sellers who understand the data almost always accept the recommendation.'}
+      }
+    ]
+  },
+  {
+    id:'listing-mastery',
+    title:'Listing Presentation Mastery',
+    icon:'🏆',
+    color:'var(--red)',
+    desc:'Win listings with the Anchor Group value proposition, data-backed pricing, and the social amplification advantage.',
+    lessons:[
+      {
+        title:'The Anchor Group Value Proposition',
+        content:`<h3>Why Sellers Choose The Anchor Group</h3>
+<p>Every listing presentation comes down to: "Why you over every other agent in Palm Coast?" You have a real answer that most agents cannot match.</p>
+<div class="key-point">The Anchor Group Advantage: We have an automated social media system that amplifies every listing to qualified buyers across Instagram, Facebook, and LinkedIn — generating 3-5x more views than traditional MLS-only marketing.</div>
+<h3>The 4-Part Value Presentation</h3>
+<ul>
+<li><strong>1. Market Expertise</strong>: "I\\'ve analyzed the last 90 days of sales in [their neighborhood]. Here\\'s exactly where your home prices out."</li>
+<li><strong>2. Digital Marketing Reach</strong>: "When I list your home, it goes to our 1,400+ YouTube subscribers, our Instagram and Facebook audiences, and LinkedIn investors — the same day it hits MLS."</li>
+<li><strong>3. Systems & Communication</strong>: "You\\'ll get weekly updates on views, showing requests, and market feedback. No guessing games."</li>
+<li><strong>4. Track Record</strong>: "Here are 3 homes I sold in [their price range] in the last 90 days, and what they sold for vs. list price."</li>
+</ul>`,
+        quiz:{q:'A seller says "Your commission is too high. The other agent is doing it for 1% less." How do you respond?',options:['OK I\\'ll match it','Let me explain why: if our marketing system gets you one additional competing offer, that\\'s typically $10,000+ more on your sale price — which more than covers the commission difference. The question isn\\'t my fee. It\\'s your net proceeds.','I can\\'t discount','Call my broker'],correct:1,feedback:'Never defend the commission. Reframe to ROI. "What do you net?" is always more important than "what is the rate?" One extra offer from our social reach typically adds $10K-$30K to the sale price.'}
+      },
+      {
+        title:'Pricing Strategy & Closing the Listing',
+        content:`<h3>The Three-Price Problem</h3>
+<p>Every listing conversation involves three numbers: what the seller wants, what the market will bear, and what you recommend. Your job is to get all three aligned.</p>
+<div class="key-point">Never "buy a listing" by agreeing to an unrealistic price. An overpriced listing sits, gets stigmatized, and ultimately sells for less than a correctly-priced listing would have.</div>
+<h3>The CMA Presentation Framework</h3>
+<ol>
+<li><strong>Active competition</strong>: "Here\\'s what buyers will be comparing your home to right now."</li>
+<li><strong>Recent sold data</strong>: "Here\\'s what buyers actually paid for similar homes in the last 90 days."</li>
+<li><strong>Failed listings</strong>: "Here\\'s what happened to homes that priced too high." (Days on market + final sale price or expired)</li>
+<li><strong>Your recommendation</strong>: "Based on this data, I recommend [price range]. Here\\'s why this maximizes your net proceeds."</li>
+</ol>
+<h3>Closing the Listing Appointment</h3>
+<p>At the end of the presentation, the close is not a sales pitch — it\\'s a logical next step:</p>
+<p><em>"Based on everything we\\'ve reviewed, does [price] feel like the right starting point? If so, I can have the listing agreement ready by tomorrow morning and we\\'d be live on MLS and all our social channels by [date]."</em></p>`,
+        quiz:{q:'A seller insists on listing $40K above your CMA recommendation. You have tried twice to realign. What is the professional move?',options:['List at their price — a listing is a listing','Explain clearly: "I can only represent you effectively if we price within market range. I\\'d rather not list it and have it expire than have your home sit for 6 months and sell for less than my recommendation. Can we try [$X] with a 30-day price review?"','Walk away immediately without discussion','Call the seller\\'s spouse to convince them'],correct:1,feedback:'A professional sets a boundary respectfully. "Price it right or I pass" is the hardest thing new agents learn to say — and the most important. Expired listings hurt everyone.'}
+      }
+    ]
+  },
+  {
+    id:'social-machine-playbook',
+    title:'Social Machine Playbook',
+    icon:'⚡',
+    color:'var(--gld)',
+    desc:'Master every feature of the Social Machine dashboard — from agent defaults to the Intelligence layer.',
+    lessons:[
+      {
+        title:'Dashboard Overview & Agent Setup',
+        content:`<h3>Your Mission Control for Social Media</h3>
+<p>The Social Machine at <a href="https://social.joelycannoli.com" target="_blank" style="color:var(--nvy)">social.joelycannoli.com</a> is your automated social media system. Password: Anchor98.</p>
+<div class="key-point">First thing every time you log in: Select YOUR name in the Agent Bar at the top. This auto-populates your phone number and CTA into every generated post.</div>
+<h3>The Agent Bar — Why It Matters</h3>
+<p>When you select your name, every AI-generated post ends with YOUR call to action:</p>
+<p><em>"📞 Call/Text [Your Name]: [Your Phone]"</em></p>
+<p>This is what turns a team post into a personal lead generator. Agents who skip this step generate content for the team. Agents who set their defaults generate leads for themselves.</p>
+<h3>Quick Stats Overview</h3>
+<ul>
+<li><strong>Automations Active</strong>: Number of live n8n workflows powering the system</li>
+<li><strong>Runs Today</strong>: How many times the AI has been used today</li>
+<li><strong>YouTube Subs</strong>: The Anchor Group channel subscriber count</li>
+<li><strong>Posts Queued</strong>: How many posts you have ready to go</li>
+</ul>`,
+        quiz:{q:'You generate a post without selecting your name in the Agent Bar. What happens?',options:['The post includes your contact info automatically','The post uses the Team\\'s generic CTA — no personal phone number','The system won\\'t let you generate','The post goes to a random agent'],correct:1,feedback:'Always set your agent defaults first. The system uses whoever is selected in the Agent Bar. Team posts build team awareness. Personal defaults build your personal pipeline.'}
+      },
+      {
+        title:'AI Studio & Local Content Discovery',
+        content:`<h3>Generate Content in 20 Seconds</h3>
+<p>The AI Studio generates platform-specific real estate content in under 30 seconds via the Pi Ollama AI model.</p>
+<h3>Getting the Best Results</h3>
+<ul>
+<li><strong>Topic</strong>: Be specific. "Palm Coast waterfront homes under $400K" beats "real estate." Specific topics get specific content.</li>
+<li><strong>Platform</strong>: Select the platform you\\'re posting to — the AI adjusts length, tone, and hashtags automatically.</li>
+<li><strong>Tone</strong>: Match your personality. "Warm & Community-Focused" for Facebook. "Professional & Motivational" for LinkedIn. "Urgent & Exciting" for time-sensitive listings.</li>
+</ul>
+<div class="key-point">The image URL field is REQUIRED for Instagram posts. Use an actual photo of the property, neighborhood, or a high-quality stock photo from Unsplash.</div>
+<h3>Local Content Discovery — Your Secret Weapon</h3>
+<p>The Local Feed section automatically surfaces real estate news from FL Realtors, Palm Coast Observer, and market data sources. For each story:</p>
+<ul>
+<li><strong>"Use Topic →"</strong>: Loads the story title into AI Studio as your post topic</li>
+<li><strong>"⚡ Auto-Post"</strong>: Generates content AND posts it automatically — literally 1 click</li>
+</ul>
+<p>Use this to share 2-3 pieces of local content per week without any writing.</p>`,
+        quiz:{q:'You want to post about a local news story: "Flagler County schools ranked #2 in Florida." What is the fastest workflow?',options:['Write your own post from scratch','Find the story in Local Content Discovery → click "Use Topic" → AI Studio generates → Post Now','Email the article to your leads','Ignore it — focus only on listings'],correct:1,feedback:'Local Content Discovery → Use Topic → Generate → Post Now is a 4-click workflow that takes 30 seconds. This is how you become the community expert without spending hours on content.'}
+      },
+      {
+        title:'Scheduler & Intelligence Layer',
+        content:`<h3>Post Scheduler — Plan Your Week in 10 Minutes</h3>
+<p>The Scheduler lets you pre-plan your posts and set exact publish times. Best practice: every Monday, schedule 3 posts for the week.</p>
+<ul>
+<li><strong>Monday</strong>: Market update (from Local Content Discovery or AI-generated)</li>
+<li><strong>Wednesday</strong>: Lifestyle or listing post</li>
+<li><strong>Friday</strong>: Community story or weekend event</li>
+</ul>
+<div class="key-point">Consistent posting beats sporadic posting every time. 3 posts per week, every week, is worth more than 10 posts one week and nothing for 3 weeks.</div>
+<h3>The Intelligence Layer — Data-Driven Decisions</h3>
+<p>The Intelligence tab (🧠 in the nav) contains 4 power tools:</p>
+<ul>
+<li><strong>Demographics</strong>: Who follows you and when they are most active</li>
+<li><strong>Content Performance</strong>: Which posts generated the most engagement — so you know what to post MORE of</li>
+<li><strong>AI Suggestions</strong>: Ollama analyzes your top posts and recommends topics, posting times, and CTAs specific to your performance data</li>
+<li><strong>Lead Attribution</strong>: Log which social interactions become real leads. This proves ROI.</li>
+</ul>
+<h3>Lead Attribution — Your Most Important Habit</h3>
+<p>Every time a social media comment or DM converts to a consultation booking or FUB lead — log it in Lead Attribution. After 90 days, you will have proof of exactly which content types generate your best leads.</p>`,
+        quiz:{q:'After 3 months of using the Social Machine, you check the Intelligence → Content Performance tab. You see waterfront lifestyle posts get 3x more engagement than market updates. What do you do?',options:['Ignore the data and keep posting the same mix','Shift your content mix to 40% lifestyle/waterfront, keep market updates at 25%, test for another 30 days','Stop posting market updates entirely','Nothing — it\\'s just engagement, not leads'],correct:1,feedback:'Data-driven iteration is how you 10X your results. Adjust toward what works, but never eliminate the content type that builds authority (market updates). Test and optimize over 30-day cycles.'}
+      },
+      {
+        title:'Posting SOPs & Your Personal System',
+        content:`<h3>Build Your Personal Social SOP</h3>
+<p>The best agents on the team have a personal SOP for their social media. Here is the template used by top performers:</p>
+<div class="key-point">Monday 9am: Log in → Check Intelligence → Schedule week\\'s posts (20 min). Total weekly social media time with the Social Machine: under 45 minutes.</div>
+<h3>Daily Habit Stack (10 min/day)</h3>
+<ul>
+<li><strong>8:00am</strong>: Check Instagram/Facebook notifications. Reply to every comment within 5 minutes. Log any leads in FUB.</li>
+<li><strong>12:00pm</strong>: Check DMs. Reply and qualify. One message exchange can book a consultation.</li>
+<li><strong>5:00pm</strong>: Quick check. Any listing engagement? Any market post saves? Save each to analyze on Monday.</li>
+</ul>
+<h3>Weekly Habit Stack (30 min/week)</h3>
+<ul>
+<li><strong>Monday 9am</strong>: Review last week\\'s performance. Schedule this week\\'s 3 posts. Check Local Content Discovery for anything shareable.</li>
+<li><strong>Friday</strong>: Generate next Monday\\'s market update post. Schedule it in advance.</li>
+</ul>
+<h3>When You Are Stuck</h3>
+<p>Use the SOP Generator in the Training Platform for any process you are unsure about. If you are ever confused about what to post: Local Content Discovery → Auto-Post. Done.</p>`,
+        quiz:{q:'You have 10 minutes total per day for social media. What is the highest-ROI use of that 10 minutes?',options:['Scroll Instagram to get inspiration','Reply to every comment and DM within 5 minutes of them arriving','Create new content from scratch','Post 5 new listings'],correct:1,feedback:'Engagement response is 10x more valuable than content creation time. The Social Machine handles creation in 20 seconds. Your time is most valuable in the conversion layer — turning comments into conversations into closed deals.'}
+      }
+    ]
+  }
+];
+
+// ── TRAINING MODULE FUNCTIONS ────────────────────────────────────────────────
+function init(){
+  renderModuleGrid();
+  updateStats();
+  syncAgentsToDropdowns();
+}
+
+function getModuleProgress(mid){
+  const mod=MODULES.find(m=>m.id===mid);
+  if(!mod)return{done:0,total:0,pct:0};
+  const done=mod.lessons.filter((_,i)=>progress[mid+'_'+i]).length;
+  return{done,total:mod.lessons.length,pct:Math.round(done/mod.lessons.length*100)};
+}
+
+function renderModuleGrid(){
+  document.getElementById('module-grid').innerHTML=MODULES.map(m=>{
+    const p=getModuleProgress(m.id);
+    const isComplete=p.done===p.total;
+    return`<div class="module-card${isComplete?' completed':''}" onclick="openModule('${m.id}')">
+      ${isComplete?'<span class="badge-done">✓ Done</span>':''}
+      <div class="module-icon">${m.icon}</div>
+      <div class="module-title">${esc(m.title)}</div>
+      <div class="module-desc">${esc(m.desc)}</div>
+      <div class="module-meta">
+        <span style="font-size:12px;color:var(--mut)">${m.lessons.length} lessons</span>
+        <span style="font-size:12px;color:var(--mut)">${p.done}/${p.total} complete</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${p.pct}%"></div></div>
+      <div class="prog-label">${p.pct}% complete</div>
+    </div>`;
+  }).join('');
+}
+
+function openModule(id){
+  currentModule=MODULES.find(m=>m.id===id);
+  if(!currentModule)return;
+  currentLessonIdx=0;
+  // Find first incomplete lesson
+  for(let i=0;i<currentModule.lessons.length;i++){
+    if(!progress[currentModule.id+'_'+i]){currentLessonIdx=i;break}
+  }
+  showLesson();
+  document.getElementById('module-list').style.display='none';
+  document.getElementById('lesson-viewer').style.display='block';
+}
+
+function showLesson(){
+  if(!currentModule)return;
+  const lesson=currentModule.lessons[currentLessonIdx];
+  quizAnswered=false;
+  const total=currentModule.lessons.length;
+  const done=currentLessonIdx;
+  document.getElementById('lesson-prog').style.width=Math.round(done/total*100)+'%';
+  document.getElementById('lesson-counter').textContent=(currentLessonIdx+1)+' of '+total;
+  document.getElementById('lesson-module-badge').textContent=currentModule.icon+' '+currentModule.title;
+  document.getElementById('lesson-title').textContent=lesson.title;
+  document.getElementById('lesson-content').innerHTML=lesson.content;
+  const q=lesson.quiz;
+  document.getElementById('quiz-q').textContent=q.q;
+  document.getElementById('quiz-options').innerHTML=q.options.map((opt,i)=>`<div class="quiz-opt" onclick="answerQuiz(${i})">${opt}</div>`).join('');
+  document.getElementById('quiz-feedback').className='quiz-feedback';
+  document.getElementById('quiz-feedback').innerHTML='';
+  document.getElementById('lesson-next-btn').textContent=currentLessonIdx<currentModule.lessons.length-1?'Next Lesson →':'Complete Module ✓';
+  window.scrollTo(0,0);
+}
+
+function answerQuiz(idx){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  const lesson=currentModule.lessons[currentLessonIdx];
+  const correct=lesson.quiz.correct;
+  const opts=document.querySelectorAll('.quiz-opt');
+  opts.forEach((opt,i)=>{
+    if(i===correct)opt.classList.add('correct');
+    else if(i===idx&&idx!==correct)opt.classList.add('wrong');
+    opt.style.cursor='default';
+  });
+  const fb=document.getElementById('quiz-feedback');
+  fb.innerHTML=idx===correct?'✅ '+lesson.quiz.feedback:'❌ Not quite. '+lesson.quiz.feedback;
+  fb.className='quiz-feedback show '+(idx===correct?'qf-correct':'qf-wrong');
+}
+
+function nextLesson(skip){
+  if(!quizAnswered&&!skip){
+    document.getElementById('quiz-feedback').innerHTML='⚠ Answer the quiz question to continue.';
+    document.getElementById('quiz-feedback').className='quiz-feedback show qf-wrong';
+    return;
+  }
+  // Mark current lesson complete
+  progress[currentModule.id+'_'+currentLessonIdx]=true;
+  localStorage.setItem('anchor_training_progress',JSON.stringify(progress));
+
+  if(currentLessonIdx<currentModule.lessons.length-1){
+    currentLessonIdx++;
+    showLesson();
+  }else{
+    // Module complete
+    backToModules();
+    renderModuleGrid();
+    updateStats();
+  }
+}
+
+function backToModules(){
+  renderModuleGrid();
+  updateStats();
+  document.getElementById('lesson-viewer').style.display='none';
+  document.getElementById('module-list').style.display='block';
+}
+
+function updateStats(){
+  const completedMods=MODULES.filter(m=>getModuleProgress(m.id).done===m.lessons.length).length;
+  const completedLessons=Object.keys(progress).filter(k=>progress[k]).length;
+  document.getElementById('st-completed').textContent=completedMods+' of 5 completed';
+  document.getElementById('st-lessons').textContent=completedLessons;
+  document.getElementById('st-sops').textContent=sopsGenerated;
+  document.getElementById('st-onboarded').textContent=onboarded.length;
+  document.getElementById('st-onboarded-names').textContent=onboarded.length>0?'Last: '+onboarded[onboarded.length-1]:'via this platform';
+}
+
+// ── SOP GENERATOR (6a) ──────────────────────────────────────────────────────
+let sopStatus=document.getElementById('sop-status');
+function useSopTopic(topic){
+  document.getElementById('sop-topic').value=topic;
+  document.getElementById('sop-topic').focus();
+}
+
+async function generateSOP(){
+  const topic=document.getElementById('sop-topic').value.trim();
+  if(!topic){sopStatus.textContent='Enter a process name.';return}
+  const agentSel=document.getElementById('sop-agent-sel');
+  const agentName=agentSel.options[agentSel.selectedIndex]?.text.split(' — ')[0]||'Agent';
+  const context=document.getElementById('sop-context').value.trim();
+  const btn=document.getElementById('sop-btn');
+  btn.disabled=true;sopStatus.innerHTML='<span class="spinner"></span> Generating via Ollama (~20s)...';
+  document.getElementById('sop-output').style.display='none';
+  try{
+    const r=await fetch(SOP_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({process:topic,agent_name:agentName,context})});
+    const d=await r.json();
+    renderSOP(d);
+    sopsGenerated++;
+    localStorage.setItem('anchor_sops_count',sopsGenerated);
+    updateStats();
+    sopStatus.textContent='✅ SOP generated — scroll down to review';
+  }catch(e){
+    sopStatus.textContent='⚠ Generation failed — Pi may be busy. Try again in 30s.';
+  }finally{btn.disabled=false;}
+}
+
+function renderSOP(d){
+  document.getElementById('sop-title').textContent=d.title||'SOP: '+d.process;
+  document.getElementById('sop-purpose').textContent=d.purpose||'';
+  document.getElementById('sop-time').textContent=d.time_estimate||'—';
+  document.getElementById('sop-best-for').textContent=d.best_for||'All agents';
+  const steps=d.steps||[];
+  document.getElementById('sop-step-count').textContent=steps.length;
+  document.getElementById('sop-steps').innerHTML=steps.map(s=>`
+    <div class="sop-step">
+      <div class="sop-step-num">${s.step}</div>
+      <div class="sop-step-action">${esc(s.action||'')}</div>
+      <div class="sop-step-detail">${esc(s.detail||'')}</div>
+      <div class="sop-step-footer">
+        ${s.tools?`<span class="sop-step-tool">🔧 ${esc(s.tools)}</span>`:''}
+        ${s.time?`<span class="sop-step-time">⏱ ${esc(s.time)}</span>`:''}
+        ${s.pro_tip?`<span class="sop-step-tip">💡 ${esc(s.pro_tip)}</span>`:''}
+      </div>
+    </div>`).join('');
+  document.getElementById('sop-mistakes').innerHTML=(d.common_mistakes||[]).map(m=>`<li>${esc(m)}</li>`).join('');
+  document.getElementById('sop-metrics').innerHTML=(d.success_metrics||[]).map(m=>`<li>${esc(m)}</li>`).join('');
+  document.getElementById('sop-anchor-note').textContent='📌 Anchor Group Note: '+(d.anchor_group_note||'Document it. Do it. Measure it.');
+  document.getElementById('sop-next').textContent=d.next_sop||'Lead Follow-Up';
+  document.getElementById('sop-output').style.display='block';
+  document.getElementById('sop-output').scrollIntoView({behavior:'smooth'});
+}
+
+// ── AGENT PERFORMANCE (6b) ──────────────────────────────────────────────────
+async function fetchPerformance(){
+  document.getElementById('perf-loading').style.display='block';
+  document.getElementById('perf-content').style.display='none';
+  try{
+    const [agentsR,analyticsR]=await Promise.all([fetch(AGENTS_URL),fetch(ANALYTICS_URL)]);
+    const agents=await agentsR.json();
+    const analytics=await analyticsR.json();
+    renderPerformance(agents.agents||[],analytics);
+  }catch(e){
+    document.getElementById('perf-loading').innerHTML='⚠ Could not load data. Check n8n connection.';
+  }
+}
+
+function renderPerformance(agents,analytics){
+  document.getElementById('perf-loading').style.display='none';
+  document.getElementById('perf-content').style.display='block';
+  const localLeads=JSON.parse(localStorage.getItem('anchor_leads')||'[]');
+  const defaultAgents=[
+    {id:'team',name:'The Anchor Group',title:'Team Account',area:'Palm Coast, FL'},
+    ...agents.slice(0,5)
+  ];
+  const getPlatformEmoji=p=>({instagram:'📸',facebook:'👥',linkedin:'💼',twitter:'𝕏'})[p]||'📝';
+  document.getElementById('perf-grid').innerHTML=defaultAgents.slice(0,6).map(a=>{
+    const agentLeads=localLeads.filter(l=>l.agent&&l.agent.includes(a.name.split(' ')[0])).length;
+    const avgEng=analytics.avg_engagement||0;
+    const posts=analytics.total_posts||0;
+    const postScore=Math.min(100,posts*10);
+    const leadsScore=Math.min(100,agentLeads*20);
+    const coaching=agentLeads>2&&posts>5?'Strong':'Needs Coaching';
+    const tagClass=coaching==='Strong'?'ct-strong':agentLeads>0?'ct-focus':'ct-coaching';
+    return`<div class="perf-card">
+      <div class="perf-name">${esc(a.name)}</div>
+      <div class="perf-title">${esc(a.title||'Agent')} · ${esc(a.area||'Palm Coast')}</div>
+      <div class="perf-stat-row"><span class="perf-stat-label">Posts Tracked</span><div class="perf-bar-mini"><div class="perf-bar-fill" style="width:${postScore}%"></div></div><span class="perf-stat-val">${posts}</span></div>
+      <div class="perf-stat-row"><span class="perf-stat-label">Avg Engagement</span><div class="perf-bar-mini"><div class="perf-bar-fill" style="width:${Math.min(100,avgEng)}%;background:var(--gld)"></div></div><span class="perf-stat-val">${avgEng}</span></div>
+      <div class="perf-stat-row"><span class="perf-stat-label">Leads Attributed</span><div class="perf-bar-mini"><div class="perf-bar-fill" style="width:${leadsScore}%;background:var(--grn)"></div></div><span class="perf-stat-val">${agentLeads}</span></div>
+      <span class="coaching-tag ${tagClass}">${coaching==='Strong'?'✅ Strong':'coaching==='Needs Coaching'?'📚 Coaching':''} ${coaching}</span>
+    </div>`;
+  }).join('');
+}
+
+// ── ONBOARDING (6d) ─────────────────────────────────────────────────────────
+let currentChecklist=null;
+let currentOnboardId=null;
+
+async function startOnboarding(){
+  const name=document.getElementById('ob-name').value.trim();
+  if(!name){document.getElementById('ob-status').textContent='Enter agent name.';return}
+  const btn=document.getElementById('ob-btn');
+  const status=document.getElementById('ob-status');
+  btn.disabled=true;
+  status.innerHTML='<span class="spinner spinner-dark"></span> Generating onboarding plan + welcome message (~30s)...';
+  try{
+    const r=await fetch(ONBOARD_URL,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        name,phone:document.getElementById('ob-phone').value,
+        email:document.getElementById('ob-email').value,
+        specialty:document.getElementById('ob-specialty').value,
+        area:document.getElementById('ob-area').value||'Palm Coast, FL',
+        license:document.getElementById('ob-license').value
+      })
+    });
+    const d=await r.json();
+    currentChecklist=d.checklist;
+    currentOnboardId=d.onboarding_id;
+    // Welcome box
+    document.getElementById('welcome-agent-name').textContent='Welcome to The Anchor Group, '+name.split(' ')[0]+'! 🎉';
+    document.getElementById('welcome-msg').textContent=d.welcome_message;
+    document.getElementById('welcome-box').style.display='block';
+    // Render checklist
+    renderChecklist(d,name);
+    // Save
+    onboarded.push(name);
+    localStorage.setItem('anchor_onboarded',JSON.stringify(onboarded));
+    updateStats();
+    status.textContent=d.notion_status||'Onboarding plan generated.';
+  }catch(e){
+    status.textContent='⚠ Error generating plan. Check n8n connection.';
+  }finally{btn.disabled=false;}
+}
+
+function renderChecklist(data,agentName){
+  const phases=data.checklist||[];
+  const savedProgress=JSON.parse(localStorage.getItem('ob_progress_'+currentOnboardId)||'{}');
+  document.getElementById('checklist-agent-label').textContent=agentName+' — 24-Hour Onboarding Checklist (ID: '+data.onboarding_id+')';
+  document.getElementById('checklist-phases').innerHTML=phases.map(phase=>`
+    <div class="checklist-phase">
+      <div class="phase-header"><span>${phase.icon}</span>${esc(phase.phase)}</div>
+      <div class="checklist-tasks">
+        ${phase.tasks.map(task=>`
+          <div class="checklist-task${savedProgress[task.id]?' done':''}" onclick="toggleTask('${task.id}',this)" id="ct-${task.id}">
+            <div class="task-check">${savedProgress[task.id]?'✓':''}</div>
+            <div class="task-content">
+              <div class="task-name">${esc(task.task)}</div>
+              <div class="task-detail">${esc(task.detail)}${task.link?` <a href="${esc(task.link)}" target="_blank" style="color:var(--nvy)">Open →</a>`:''}</div>
+            </div>
+            <span class="task-priority tp-${task.priority}">${task.priority}</span>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+  document.getElementById('checklist-output').style.display='block';
+  document.getElementById('checklist-output').scrollIntoView({behavior:'smooth'});
+  updateChecklistProgress();
+}
+
+function toggleTask(id,el){
+  const saved=JSON.parse(localStorage.getItem('ob_progress_'+currentOnboardId)||'{}');
+  const isDone=!saved[id];
+  saved[id]=isDone||undefined;
+  if(!isDone)delete saved[id];
+  localStorage.setItem('ob_progress_'+currentOnboardId,JSON.stringify(saved));
+  el.classList.toggle('done',isDone);
+  el.querySelector('.task-check').textContent=isDone?'✓':'';
+  updateChecklistProgress();
+}
+
+function updateChecklistProgress(){
+  if(!currentChecklist)return;
+  const saved=JSON.parse(localStorage.getItem('ob_progress_'+currentOnboardId)||'{}');
+  const total=currentChecklist.reduce((s,p)=>s+p.tasks.length,0);
+  const done=Object.values(saved).filter(Boolean).length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('checklist-pct').textContent=pct+'%';
+  document.getElementById('checklist-prog').style.width=pct+'%';
+}
+
+function resetChecklist(){
+  currentChecklist=null;currentOnboardId=null;
+  document.getElementById('checklist-output').style.display='none';
+  document.getElementById('welcome-box').style.display='none';
+  ['ob-name','ob-phone','ob-email','ob-license'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('ob-area').value='Palm Coast, FL';
+  document.getElementById('ob-status').textContent='';
+}
+
+// ── SYNC AGENT DROPDOWNS ────────────────────────────────────────────────────
+async function syncAgentsToDropdowns(){
+  try{
+    const r=await fetch(AGENTS_URL);const d=await r.json();
+    const agents=d.agents||[];
+    const defaultOpt='<option value="team">Team Standard</option>';
+    const agentOpts=agents.map(a=>`<option value="${a.id}">${esc(a.name)} — ${esc(a.title)}</option>`).join('');
+    const sopSel=document.getElementById('sop-agent-sel');
+    if(sopSel)sopSel.innerHTML=defaultOpt+agentOpts;
+  }catch(e){}
+}
+</script>
+</body>
+</html>
