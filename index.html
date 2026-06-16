@@ -56,7 +56,7 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
 .stat-chg{font-size:12px;color:var(--grn)}
 .stat-chg.dn{color:var(--red)}
 
-/* PLATFORMS */
+/* SECTION */
 .section-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .section-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--txt)}
 .btn{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:'DM Sans',sans-serif}
@@ -64,15 +64,18 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
 .btn-primary:hover{background:var(--nvy-l)}
 .btn-ghost{background:transparent;color:var(--mut);border:1.5px solid var(--bdr)}
 .btn-ghost:hover{border-color:var(--nvy);color:var(--nvy)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.badge{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-off{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
+.badge-on{background:#f0fdf4;color:var(--grn);border:1px solid #bbf7d0}
+.badge-yt{background:#fff0f0;color:#CC0000;border:1px solid #ffcdd2}
 
+/* PLATFORMS */
 .platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
 .platform{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
 .plat-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .plat-name{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;color:var(--txt)}
 .plat-ico{font-size:18px}
-.badge{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
-.badge-off{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
-.badge-on{background:#f0fdf4;color:var(--grn);border:1px solid #bbf7d0}
 .plat-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bdr);font-size:13px}
 .plat-row:last-child{border-bottom:none}
 .plat-k{color:var(--mut)}
@@ -90,6 +93,32 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
 .qs-sched{background:#fffbeb;color:var(--amb)}
 .qs-live{background:#f0fdf4;color:var(--grn)}
 
+/* AI STUDIO */
+.ai-studio{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:24px;box-shadow:var(--sh);margin-bottom:28px}
+.ai-controls{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;margin-bottom:16px}
+.ai-input{width:100%;padding:12px 16px;border:1.5px solid var(--bdr);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;color:var(--txt);background:#f9fbfc;transition:border-color .2s}
+.ai-input:focus{border-color:var(--nvy)}
+.ai-select{padding:12px 14px;border:1.5px solid var(--bdr);border-radius:10px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--txt);background:#f9fbfc;outline:none;cursor:pointer;min-width:130px}
+.ai-generate-btn{padding:12px 20px;background:linear-gradient(135deg,var(--nvy),var(--gld));color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;white-space:nowrap;transition:opacity .2s}
+.ai-generate-btn:disabled{opacity:.6;cursor:wait}
+.ai-result{background:#f9fbfc;border:1px solid var(--bdr);border-radius:10px;padding:20px;margin-top:4px}
+.ai-result-header{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ai-caption-text{font-size:14px;line-height:1.65;color:var(--txt);margin-bottom:12px;white-space:pre-wrap}
+.ai-hashtags{font-size:13px;color:var(--gld);font-weight:600;margin-bottom:16px;word-break:break-all}
+.ai-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ai-status{font-size:13px;color:var(--mut);margin-top:8px;min-height:20px}
+.ai-loading{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+.spinner{width:16px;height:16px;border:2px solid var(--bdr);border-top-color:var(--nvy);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* AI QUEUE */
+.ai-queue-section{margin-bottom:28px}
+.ai-q-item{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:16px;box-shadow:var(--sh);position:relative}
+.ai-q-platform{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:6px}
+.ai-q-text{font-size:13px;color:var(--txt);line-height:1.6;margin-bottom:6px}
+.ai-q-tags{font-size:12px;color:var(--gld);font-weight:600}
+.ai-q-time{font-size:11px;color:var(--mut);margin-top:6px}
+
 /* CTA */
 .cta{margin-top:24px;padding:20px 24px;background:linear-gradient(135deg,var(--nvy),var(--gld));border-radius:var(--r);color:#fff;display:flex;align-items:center;justify-content:space-between}
 .cta-txt h3{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px}
@@ -97,7 +126,7 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
 .btn-white{background:#fff;color:var(--nvy);font-weight:700;padding:10px 20px;border-radius:8px;border:none;cursor:pointer;font-family:'Sora',sans-serif;font-size:13px;white-space:nowrap}
 
 /* MOBILE */
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.platforms{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.platforms{grid-template-columns:repeat(2,1fr)}.ai-controls{grid-template-columns:1fr;gap:8px}}
 @media(max-width:768px){.sidebar{display:none}.main{padding:16px}.cta{flex-direction:column;gap:14px;text-align:center}}
 @media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.platforms{grid-template-columns:1fr}.nav-tabs{display:none}}
 </style>
@@ -147,27 +176,72 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
 
     <main class="main">
       <h1>Social Command Center</h1>
-      <p class="page-sub">Your automated content pipeline. Connect platforms → Generate → Ship.</p>
+      <p class="page-sub">AI-powered content pipeline. Generate → Queue → Ship.</p>
 
       <div class="stats">
         <div class="stat"><div class="stat-lbl">Automations Active</div><div class="stat-val" id="st-agents">—</div><div class="stat-chg" id="st-agents-sub">Loading...</div></div>
         <div class="stat"><div class="stat-lbl">Runs Today</div><div class="stat-val" id="st-tasks">—</div><div class="stat-chg" id="st-tasks-sub">Loading...</div></div>
-        <div class="stat"><div class="stat-lbl">Success Rate</div><div class="stat-val" id="st-rate">—</div><div class="stat-chg" id="st-rate-sub">Loading...</div></div>
-        <div class="stat"><div class="stat-lbl">Total Workflows</div><div class="stat-val" id="st-total">—</div><div class="stat-chg">n8n stack</div></div>
+        <div class="stat"><div class="stat-lbl">YouTube Subs</div><div class="stat-val" id="st-yt-subs">—</div><div class="stat-chg" id="st-yt-sub">Loading...</div></div>
+        <div class="stat"><div class="stat-lbl">YT Total Views</div><div class="stat-val" id="st-yt-views">—</div><div class="stat-chg">The Anchor Group by LPT</div></div>
       </div>
 
+      <!-- Platform cards: automations + YouTube -->
       <div class="section-hd"><div class="section-title">Automation Pipeline</div><button class="btn btn-ghost" id="refresh-btn" onclick="fetchData()">↻ Refresh</button></div>
       <div class="platforms" id="pipeline-grid">
         <div class="platform" style="grid-column:1/-1;text-align:center;color:var(--mut);padding:32px">Loading automation data...</div>
       </div>
 
+      <!-- AI CONTENT STUDIO -->
+      <div class="section-hd">
+        <div class="section-title">🤖 AI Content Studio</div>
+        <span class="badge badge-on" id="ai-badge">Pi Ollama · Live</span>
+      </div>
+      <div class="ai-studio">
+        <div class="ai-controls">
+          <input type="text" class="ai-input" id="ai-topic" placeholder="What to post about? e.g. 'buying your first home in 2026'" />
+          <select class="ai-select" id="ai-platform">
+            <option value="instagram">📸 Instagram</option>
+            <option value="twitter">𝕏 Twitter/X</option>
+            <option value="linkedin">💼 LinkedIn</option>
+            <option value="facebook">👥 Facebook</option>
+          </select>
+          <button class="ai-generate-btn" id="gen-btn" onclick="generateContent()">✨ Generate</button>
+        </div>
+        <div id="ai-result" style="display:none">
+          <div class="ai-result">
+            <div class="ai-result-header">
+              <span>Generated for <strong id="res-platform"></strong></span>
+              <span class="badge badge-on" style="font-size:10px" id="res-model">qwen2.5</span>
+            </div>
+            <div class="ai-caption-text" id="res-caption"></div>
+            <div class="ai-hashtags" id="res-hashtags"></div>
+            <div class="ai-actions">
+              <button class="btn btn-ghost btn-sm" onclick="copyContent()">📋 Copy Full Post</button>
+              <button class="btn btn-primary btn-sm" onclick="addToQueue()">+ Add to Queue</button>
+              <button class="btn btn-ghost btn-sm" onclick="generateContent()">↻ Regenerate</button>
+            </div>
+          </div>
+        </div>
+        <div id="ai-status" class="ai-status"></div>
+      </div>
+
+      <!-- AI-GENERATED QUEUE -->
+      <div class="ai-queue-section" id="ai-queue-section" style="display:none">
+        <div class="section-hd">
+          <div class="section-title">📋 Generated Queue</div>
+          <button class="btn btn-ghost btn-sm" onclick="clearQueue()">Clear All</button>
+        </div>
+        <div class="queue" id="ai-queue-list"></div>
+      </div>
+
+      <!-- LIVE ACTIVITY FEED -->
       <div class="section-hd"><div class="section-title">Live Activity Feed</div><button class="btn btn-primary" id="trigger-btn" onclick="triggerPost()">⚡ Trigger Automation</button></div>
       <div class="queue" id="activity-feed">
         <div class="q-item"><span class="q-ico">🔄</span><div class="q-body"><div class="q-text" style="color:var(--mut);font-style:italic">Connecting to n8n automation stack...</div><div class="q-meta">n8n.joelycannoli.com · LIVE</div></div></div>
       </div>
 
       <div class="cta">
-        <div class="cta-txt"><h3>Your Automation Stack is Live</h3><p id="cta-sub">Loading pipeline status...</p></div>
+        <div class="cta-txt"><h3>AI Content Machine — Active</h3><p id="cta-sub">Loading pipeline status...</p></div>
         <button class="btn-white" onclick="window.open('https://n8n.joelycannoli.com','_blank')">Open n8n →</button>
       </div>
     </main>
@@ -178,15 +252,22 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
 const K='anchor_social';const P='Anchor98';
 const API='https://n8n.joelycannoli.com/webhook/anchor-dashboard';
 const TRIGGER_URL='https://n8n.joelycannoli.com/webhook/anchor-trigger';
+const GENERATE_URL='https://n8n.joelycannoli.com/webhook/anchor-generate';
+const YOUTUBE_URL='https://n8n.joelycannoli.com/webhook/anchor-youtube';
+
+let generatedQueue=[];
+let lastGenerated=null;
 
 function login(){const v=document.getElementById('pw').value;if(v===P){sessionStorage.setItem(K,'1');show()}else{const e=document.getElementById('err');e.textContent='Incorrect password.';document.getElementById('pw').value='';document.getElementById('pw').focus();setTimeout(()=>e.textContent='',3e3)}}
-function show(){document.getElementById('auth').classList.add('out');document.getElementById('app').classList.add('on');setTimeout(()=>{document.getElementById('auth').style.display='none';fetchData()},400)}
+function show(){document.getElementById('auth').classList.add('out');document.getElementById('app').classList.add('on');setTimeout(()=>{document.getElementById('auth').style.display='none';fetchData();fetchYouTube()},400)}
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-if(sessionStorage.getItem(K)){document.getElementById('auth').style.display='none';document.getElementById('app').classList.add('on');fetchData()}
+document.getElementById('ai-topic').addEventListener('keydown',e=>{if(e.key==='Enter')generateContent()});
+if(sessionStorage.getItem(K)){document.getElementById('auth').style.display='none';document.getElementById('app').classList.add('on');fetchData();fetchYouTube()}
 else{document.getElementById('pw').focus()}
 document.querySelectorAll('.tab,.sb-item').forEach(el=>el.addEventListener('click',function(){this.closest('nav,aside')?.querySelectorAll('.tab,.sb-item').forEach(i=>i.classList.remove('on'));this.classList.add('on')}));
 
 function fmt(ts){const d=new Date(ts),now=new Date();const diff=Math.round((now-d)/1e3);if(diff<60)return diff+'s ago';if(diff<3600)return Math.floor(diff/60)+'m ago';return Math.floor(diff/3600)+'h ago'}
+function fmtNum(n){if(n>=1000000)return(n/1000000).toFixed(1)+'M';if(n>=1000)return(n/1000).toFixed(1)+'K';return n}
 
 async function fetchData(){
   const btn=document.getElementById('refresh-btn');
@@ -200,15 +281,11 @@ async function fetchData(){
     document.getElementById('st-agents-sub').textContent=a.active+' workflows firing';
     document.getElementById('st-agents-sub').style.color='var(--grn)';
     document.getElementById('st-tasks').textContent=act.today;
-    document.getElementById('st-tasks-sub').textContent='automations today';
-    document.getElementById('st-rate').textContent=act.successRate+'%';
-    document.getElementById('st-rate-sub').textContent='success rate';
-    document.getElementById('st-rate-sub').style.color=act.successRate>=90?'var(--grn)':'var(--amb)';
-    document.getElementById('st-total').textContent=a.total;
+    document.getElementById('st-tasks-sub').textContent=act.successRate+'% success rate';
+    document.getElementById('st-tasks-sub').style.color=act.successRate>=90?'var(--grn)':'var(--amb)';
     document.getElementById('cta-sub').textContent=a.active+' active workflows · '+act.today+' runs today · '+act.successRate+'% success';
 
-    // Pipeline grid — show top 3 active workflows as "platform automations"
-    const icons=['🤖','⚡','🔄'];
+    const icons=['🤖','⚡','🔄','🔧'];
     document.getElementById('pipeline-grid').innerHTML=wfs.slice(0,3).map((w,i)=>`
       <div class="platform">
         <div class="plat-hd"><div class="plat-name"><span class="plat-ico">${icons[i]||'🔧'}</span>${w.name.slice(0,28).replace(/^[✅⚡🤖⚓⚠️🌙🔄▶️]+\s*/u,'')}</div><span class="badge badge-on">ACTIVE</span></div>
@@ -217,7 +294,6 @@ async function fetchData(){
         <div class="plat-row"><span class="plat-k">Platform</span><span class="plat-v">n8n Automation</span></div>
       </div>`).join('');
 
-    // Activity feed
     document.getElementById('activity-feed').innerHTML=act.recent.slice(0,5).map(e=>`
       <div class="q-item">
         <span class="q-ico">${e.status==='success'?'✅':'❌'}</span>
@@ -229,12 +305,106 @@ async function fetchData(){
       </div>`).join('');
 
   }catch(err){
-    console.error('Social dashboard fetch error',err);
+    console.error('Dashboard fetch error',err);
     document.getElementById('cta-sub').textContent='Could not connect to automation stack. Check n8n.';
   }finally{
     if(btn)btn.textContent='↻ Refresh';
   }
 }
+
+async function fetchYouTube(){
+  try{
+    const r=await fetch(YOUTUBE_URL);
+    const d=await r.json();
+    const s=d.stats||{};
+    document.getElementById('st-yt-subs').textContent=fmtNum(s.subscribers||0);
+    const vids=d.recentVideos||[];
+    const ytSub=document.getElementById('st-yt-sub');
+    ytSub.textContent=s.videos+' videos · '+(vids[0]?'Latest: '+vids[0].title.slice(0,22)+'…':'No videos yet');
+    ytSub.style.color='var(--mut)';
+    document.getElementById('st-yt-views').textContent=fmtNum(s.views||0);
+  }catch(e){
+    document.getElementById('st-yt-subs').textContent='—';
+    document.getElementById('st-yt-sub').textContent='Could not load YouTube stats';
+  }
+}
+
+async function generateContent(){
+  const topic=document.getElementById('ai-topic').value.trim();
+  const platform=document.getElementById('ai-platform').value;
+  if(!topic){document.getElementById('ai-status').textContent='Enter a topic first.';return}
+
+  const btn=document.getElementById('gen-btn');
+  const status=document.getElementById('ai-status');
+  btn.disabled=true;
+  document.getElementById('ai-result').style.display='none';
+  status.innerHTML='<div class="ai-loading"><div class="spinner"></div>Generating via Pi Ollama (qwen2.5:1.5b) — this takes ~20s…</div>';
+
+  try{
+    const r=await fetch(GENERATE_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({topic,platform,tone:'professional and motivational'})
+    });
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+
+    lastGenerated={...d,topic,platform};
+
+    document.getElementById('res-platform').textContent=platform.charAt(0).toUpperCase()+platform.slice(1);
+    document.getElementById('res-caption').textContent=d.caption||d.post||'';
+    document.getElementById('res-hashtags').textContent=d.hashtags||'';
+    document.getElementById('res-model').textContent=d.model||'qwen2.5';
+    document.getElementById('ai-result').style.display='block';
+    status.textContent='Generated in ~20s · Click "Add to Queue" to save';
+  }catch(err){
+    console.error('Generate error',err);
+    status.textContent='⚠ Generation failed — Pi may be busy. Try again.';
+  }finally{
+    btn.disabled=false;
+  }
+}
+
+function copyContent(){
+  if(!lastGenerated)return;
+  const text=(lastGenerated.caption||'')+'\n\n'+(lastGenerated.hashtags||'');
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=event.target;
+    btn.textContent='✅ Copied!';
+    setTimeout(()=>btn.textContent='📋 Copy Full Post',2000);
+  }).catch(()=>{
+    const ta=document.createElement('textarea');
+    ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+  });
+}
+
+function addToQueue(){
+  if(!lastGenerated)return;
+  generatedQueue.unshift({...lastGenerated,queued_at:new Date().toISOString()});
+  renderQueue();
+  document.getElementById('ai-status').textContent='✅ Added to queue!';
+  setTimeout(()=>document.getElementById('ai-status').textContent='',2000);
+}
+
+function renderQueue(){
+  const section=document.getElementById('ai-queue-section');
+  const list=document.getElementById('ai-queue-list');
+  if(generatedQueue.length===0){section.style.display='none';return}
+  section.style.display='block';
+  const icons={instagram:'📸',twitter:'𝕏',linkedin:'💼',facebook:'👥'};
+  list.innerHTML=generatedQueue.map((item,i)=>`
+    <div class="q-item">
+      <span class="q-ico">${icons[item.platform]||'📝'}</span>
+      <div class="q-body">
+        <div class="q-text">${(item.caption||item.post||'').slice(0,120)}${(item.caption||'').length>120?'…':''}</div>
+        <div class="q-meta">${item.platform} · ${item.hashtags||''} · ${fmt(item.queued_at)}</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="removeFromQueue(${i})">✕</button>
+    </div>`).join('');
+}
+
+function removeFromQueue(i){generatedQueue.splice(i,1);renderQueue()}
+function clearQueue(){generatedQueue=[];renderQueue()}
 
 async function triggerPost(){
   const btn=document.getElementById('trigger-btn');
@@ -247,6 +417,7 @@ async function triggerPost(){
 }
 
 setInterval(fetchData,60000);
+setInterval(fetchYouTube,300000);
 </script>
 </body>
 </html>
