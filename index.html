@@ -150,49 +150,25 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
       <p class="page-sub">Your automated content pipeline. Connect platforms → Generate → Ship.</p>
 
       <div class="stats">
-        <div class="stat"><div class="stat-lbl">Total Reach</div><div class="stat-val">—</div><div class="stat-chg">Connect platforms</div></div>
-        <div class="stat"><div class="stat-lbl">Posts This Week</div><div class="stat-val">0</div><div class="stat-chg">Queue content →</div></div>
-        <div class="stat"><div class="stat-lbl">Engagement Rate</div><div class="stat-val">—</div><div class="stat-chg">Awaiting data</div></div>
-        <div class="stat"><div class="stat-lbl">AI Generated</div><div class="stat-val">0</div><div class="stat-chg">Start creating →</div></div>
+        <div class="stat"><div class="stat-lbl">Automations Active</div><div class="stat-val" id="st-agents">—</div><div class="stat-chg" id="st-agents-sub">Loading...</div></div>
+        <div class="stat"><div class="stat-lbl">Runs Today</div><div class="stat-val" id="st-tasks">—</div><div class="stat-chg" id="st-tasks-sub">Loading...</div></div>
+        <div class="stat"><div class="stat-lbl">Success Rate</div><div class="stat-val" id="st-rate">—</div><div class="stat-chg" id="st-rate-sub">Loading...</div></div>
+        <div class="stat"><div class="stat-lbl">Total Workflows</div><div class="stat-val" id="st-total">—</div><div class="stat-chg">n8n stack</div></div>
       </div>
 
-      <div class="section-hd"><div class="section-title">Platform Status</div><button class="btn btn-ghost">+ Connect</button></div>
-      <div class="platforms">
-        <div class="platform">
-          <div class="plat-hd"><div class="plat-name"><span class="plat-ico">𝕏</span>X / Twitter</div><span class="badge badge-off">Disconnected</span></div>
-          <div class="plat-row"><span class="plat-k">Followers</span><span class="plat-v">—</span></div>
-          <div class="plat-row"><span class="plat-k">Posts/month</span><span class="plat-v">—</span></div>
-          <div class="plat-row"><span class="plat-k">Impressions</span><span class="plat-v">—</span></div>
-        </div>
-        <div class="platform">
-          <div class="plat-hd"><div class="plat-name"><span class="plat-ico">📸</span>Instagram</div><span class="badge badge-off">Disconnected</span></div>
-          <div class="plat-row"><span class="plat-k">Followers</span><span class="plat-v">—</span></div>
-          <div class="plat-row"><span class="plat-k">Posts/month</span><span class="plat-v">—</span></div>
-          <div class="plat-row"><span class="plat-k">Avg Reach</span><span class="plat-v">—</span></div>
-        </div>
-        <div class="platform">
-          <div class="plat-hd"><div class="plat-name"><span class="plat-ico">💼</span>LinkedIn</div><span class="badge badge-off">Disconnected</span></div>
-          <div class="plat-row"><span class="plat-k">Connections</span><span class="plat-v">—</span></div>
-          <div class="plat-row"><span class="plat-k">Posts/month</span><span class="plat-v">—</span></div>
-          <div class="plat-row"><span class="plat-k">Impressions</span><span class="plat-v">—</span></div>
-        </div>
+      <div class="section-hd"><div class="section-title">Automation Pipeline</div><button class="btn btn-ghost" id="refresh-btn" onclick="fetchData()">↻ Refresh</button></div>
+      <div class="platforms" id="pipeline-grid">
+        <div class="platform" style="grid-column:1/-1;text-align:center;color:var(--mut);padding:32px">Loading automation data...</div>
       </div>
 
-      <div class="section-hd"><div class="section-title">Content Queue</div><button class="btn btn-primary">+ New Post</button></div>
-      <div class="queue">
-        <div class="q-item">
-          <span class="q-ico">🤖</span>
-          <div class="q-body">
-            <div class="q-text" style="color:var(--mut);font-style:italic">No content queued yet. Connect your platforms and use AI Generate to build your first batch.</div>
-            <div class="q-meta">Connect → Generate → Schedule → Ship</div>
-          </div>
-          <button class="btn btn-primary" style="font-size:12px">Generate Now</button>
-        </div>
+      <div class="section-hd"><div class="section-title">Live Activity Feed</div><button class="btn btn-primary" id="trigger-btn" onclick="triggerPost()">⚡ Trigger Automation</button></div>
+      <div class="queue" id="activity-feed">
+        <div class="q-item"><span class="q-ico">🔄</span><div class="q-body"><div class="q-text" style="color:var(--mut);font-style:italic">Connecting to n8n automation stack...</div><div class="q-meta">n8n.joelycannoli.com · LIVE</div></div></div>
       </div>
 
       <div class="cta">
-        <div class="cta-txt"><h3>Connect Your First Platform</h3><p>Every automated post compounds. One platform fully automated beats five half-done.</p></div>
-        <button class="btn-white">Connect Now →</button>
+        <div class="cta-txt"><h3>Your Automation Stack is Live</h3><p id="cta-sub">Loading pipeline status...</p></div>
+        <button class="btn-white" onclick="window.open('https://n8n.joelycannoli.com','_blank')">Open n8n →</button>
       </div>
     </main>
   </div>
@@ -200,11 +176,77 @@ h1{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt)
 
 <script>
 const K='anchor_social';const P='Anchor98';
+const API='https://n8n.joelycannoli.com/webhook/anchor-dashboard';
+const TRIGGER_URL='https://n8n.joelycannoli.com/webhook/anchor-trigger';
+
 function login(){const v=document.getElementById('pw').value;if(v===P){sessionStorage.setItem(K,'1');show()}else{const e=document.getElementById('err');e.textContent='Incorrect password.';document.getElementById('pw').value='';document.getElementById('pw').focus();setTimeout(()=>e.textContent='',3e3)}}
-function show(){document.getElementById('auth').classList.add('out');document.getElementById('app').classList.add('on');setTimeout(()=>document.getElementById('auth').style.display='none',400)}
+function show(){document.getElementById('auth').classList.add('out');document.getElementById('app').classList.add('on');setTimeout(()=>{document.getElementById('auth').style.display='none';fetchData()},400)}
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-if(sessionStorage.getItem(K)){document.getElementById('auth').style.display='none';document.getElementById('app').classList.add('on')}else{document.getElementById('pw').focus()}
+if(sessionStorage.getItem(K)){document.getElementById('auth').style.display='none';document.getElementById('app').classList.add('on');fetchData()}
+else{document.getElementById('pw').focus()}
 document.querySelectorAll('.tab,.sb-item').forEach(el=>el.addEventListener('click',function(){this.closest('nav,aside')?.querySelectorAll('.tab,.sb-item').forEach(i=>i.classList.remove('on'));this.classList.add('on')}));
+
+function fmt(ts){const d=new Date(ts),now=new Date();const diff=Math.round((now-d)/1e3);if(diff<60)return diff+'s ago';if(diff<3600)return Math.floor(diff/60)+'m ago';return Math.floor(diff/3600)+'h ago'}
+
+async function fetchData(){
+  const btn=document.getElementById('refresh-btn');
+  if(btn)btn.textContent='Loading...';
+  try{
+    const r=await fetch(API);
+    const d=await r.json();
+    const a=d.agents,act=d.activity,wfs=d.workflows||[];
+
+    document.getElementById('st-agents').textContent=a.active;
+    document.getElementById('st-agents-sub').textContent=a.active+' workflows firing';
+    document.getElementById('st-agents-sub').style.color='var(--grn)';
+    document.getElementById('st-tasks').textContent=act.today;
+    document.getElementById('st-tasks-sub').textContent='automations today';
+    document.getElementById('st-rate').textContent=act.successRate+'%';
+    document.getElementById('st-rate-sub').textContent='success rate';
+    document.getElementById('st-rate-sub').style.color=act.successRate>=90?'var(--grn)':'var(--amb)';
+    document.getElementById('st-total').textContent=a.total;
+    document.getElementById('cta-sub').textContent=a.active+' active workflows · '+act.today+' runs today · '+act.successRate+'% success';
+
+    // Pipeline grid — show top 3 active workflows as "platform automations"
+    const icons=['🤖','⚡','🔄'];
+    document.getElementById('pipeline-grid').innerHTML=wfs.slice(0,3).map((w,i)=>`
+      <div class="platform">
+        <div class="plat-hd"><div class="plat-name"><span class="plat-ico">${icons[i]||'🔧'}</span>${w.name.slice(0,28).replace(/^[✅⚡🤖⚓⚠️🌙🔄▶️]+\s*/u,'')}</div><span class="badge badge-on">ACTIVE</span></div>
+        <div class="plat-row"><span class="plat-k">Status</span><span class="plat-v" style="color:var(--grn)">Running</span></div>
+        <div class="plat-row"><span class="plat-k">Workflow ID</span><span class="plat-v" style="font-size:11px">${w.id.slice(0,14)}…</span></div>
+        <div class="plat-row"><span class="plat-k">Platform</span><span class="plat-v">n8n Automation</span></div>
+      </div>`).join('');
+
+    // Activity feed
+    document.getElementById('activity-feed').innerHTML=act.recent.slice(0,5).map(e=>`
+      <div class="q-item">
+        <span class="q-ico">${e.status==='success'?'✅':'❌'}</span>
+        <div class="q-body">
+          <div class="q-text">Automation run #${e.id} — ${e.status}</div>
+          <div class="q-meta">${fmt(e.time)} · n8n.joelycannoli.com</div>
+        </div>
+        <span class="q-status ${e.status==='success'?'qs-live':'qs-draft'}">${e.status.toUpperCase()}</span>
+      </div>`).join('');
+
+  }catch(err){
+    console.error('Social dashboard fetch error',err);
+    document.getElementById('cta-sub').textContent='Could not connect to automation stack. Check n8n.';
+  }finally{
+    if(btn)btn.textContent='↻ Refresh';
+  }
+}
+
+async function triggerPost(){
+  const btn=document.getElementById('trigger-btn');
+  btn.textContent='Triggering...';btn.disabled=true;
+  try{
+    await fetch(TRIGGER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'social-dashboard',action:'trigger',ts:new Date().toISOString()})});
+    btn.textContent='✅ Triggered!';
+  }catch(e){btn.textContent='⚡ Trigger Automation';}
+  setTimeout(()=>{btn.textContent='⚡ Trigger Automation';btn.disabled=false},3000);
+}
+
+setInterval(fetchData,60000);
 </script>
 </body>
 </html>
