@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-anchor-dark: #0A1A1A;
+  --color-anchor-dark-light: #112222;
+  --color-anchor-teal: #046568;
+  --color-anchor-teal-light: #0a7d81;
+  --color-anchor-aqua: #82C8C3;
+  --color-anchor-sand: #F7ECE1;
+  --color-anchor-sand-dim: #c4b8ad;
+  --color-white: #FFFFFF;
+
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-anchor-dark);
+  color: var(--color-anchor-sand);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-anchor-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-anchor-teal);
+  border-radius: 3px;
+}
